@@ -1,0 +1,1 @@
+[{"kind":"explanation","origin":"explanation","html":"<p>要把抽象圖問題用到真實系統，先說清楚權重代表什麼，再決定可否採用貪心策略。檢查<a href=\"#invariant\" data-node=\"invariant\">上界不變量</a>能找出錯誤更新，接著<a href=\"#complexity\" data-node=\"complexity\">比較成本</a>，最後評估資料取得方式與變動頻率。</p>"}]

@@ -1,0 +1,1 @@
+[{"kind":"explanation","origin":"explanation","html":"<p>三個觀念連成一條推理鏈。</p>\n<ol>\n<li><a href=\"#optimal-substructure\" data-node=\"optimal-substructure\">最佳子結構</a>保證最短路徑的前綴也最短。</li>\n<li><a href=\"#triangle\" data-node=\"triangle\">三角不等式</a>描述真實距離應滿足的局部限制。</li>\n<li><a href=\"#relaxation\" data-node=\"relaxation\">鬆弛操作</a>用已知路徑嘗試改善估計，逐步逼近這些限制。</li>\n</ol>"}]
