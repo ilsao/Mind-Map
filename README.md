@@ -1,5 +1,7 @@
 # MindAtlas 知識地圖
 
+[開啟 MindAtlas 線上版](https://ilsao.github.io/Mind-Map/) · [GitHub Pages 發布紀錄](docs/decisions/GitHubPages_decision.md)
+
 將教材寫入獨立的 YAML 節點，即可產生繁體中文的互動心智圖、依賴圖、線性閱讀和考試範圍。內容使用 Markdown、KaTeX、程式碼與圖解。網站為靜態檔案，無需後端、帳戶、資料庫或模型金鑰。
 
 **教材作者或外部代理**請先讀 [AGENTS.md](AGENTS.md) 和 [教材合約 v1](docs/knowledge-spec.md)。這兩份文件涵蓋完整建課流程。網站供探索、閱讀與自評，新增與修改教材在檔案中進行。

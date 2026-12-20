@@ -1,0 +1,6 @@
+# 靜態交付
+
+- SITE-1　`npm run build` 產生 `dist/`，Vite 使用相對路徑，支援專案子目錄與雜湊路由。無效教材須使建置失敗。`npm run offline` 將同一批資料嵌入獨立 HTML。
+- SITE-2　`main` 是預設原始碼分支。GitHub Pages 從 `gh-pages` 根目錄部署，只發布通過檢查的靜態建置與空白 `.nojekyll`。更新保留分支歷史。原始碼推送和站點發布是分開的操作。
+
+驗收用 `tests/authoring.spec.ts`、`tests/browser.spec.ts`（SITE-1）。SITE-2 在子路徑掛載建置後執行 `npm run smoke -- <網站根網址含尾斜線>`，開啟 `#/algorithms/map/dijkstra` 確認圖解與節點。發布後核對 GitHub Pages 來源、部署版本及工作結果。
