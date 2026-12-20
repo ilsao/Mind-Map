@@ -11,3 +11,4 @@
 - 首頁和期末內容的新增測試在實作前各自失敗。改版後 npm run check 通過，原示例中的 complexity、routing 仍是刻意保留的未完整節點。
 - npm run smoke -- http://127.0.0.1:4356/Mind-Map/ 核對 3 門教材、64 份資料。首輪 Actions 50587716716 與 Pages 50587820884 成功。
 - 複測發現連續新增節點時可能未等到上一輪熱載入，另一輪測試也碰到 4173 埠衝突。改為逐節點斷言並循序執行。最終 npm run check 通過 15 項 Node、13 項 Playwright。另以 390px 寬開啟 31 個知識點與 25 個虛擬碼區塊，無頁面例外。
+- GitHub 50588688594 的 check 步驟失敗，publish 正確跳過。環境無法存取日誌下載主機，故在 Actions 中加入 Playwright github reporter，使失敗斷言直接出現在提交註解。保留全部測試。
