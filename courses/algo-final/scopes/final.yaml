@@ -1,0 +1,42 @@
+version: 1
+id: final
+title: 演算法期末
+description: 依手寫考點編排，含附件延伸練習。
+objectives:
+- title: 證明貪心選擇，從 Matroid 到 Kruskal
+  nodes:
+  - matroid
+  - activity
+  - huffman
+  - union-find
+  - kruskal
+- title: 定義 subproblem、寫出 recurrence 與填表順序
+  nodes:
+  - rod
+  - matrix
+  - knapsack
+  - lcs
+  - bst
+- title: 手算 BFS、DFS 時戳，證明拓撲排序及 SCC
+  nodes:
+  - bfs
+  - dfs
+  - topological
+  - scc
+  - bcc
+- title: 比較負權限制、鬆弛不變量與全點對 DP
+  nodes:
+  - bellman
+  - dijkstra
+  - floyd
+- title: 建立殘餘圖，證明 Max-Flow Min-Cut Theorem
+  nodes:
+  - max-flow
+  - min-cut
+- title: 正確選擇歸約方向，證明 iff、編碼長度及 NP 成員資格
+  nodes:
+  - clique
+  - independent
+  - cover
+  - subset-sum
+  - partition

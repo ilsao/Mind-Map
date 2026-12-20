@@ -1,0 +1,59 @@
+version: 1
+id: scc
+title: Strongly Connected Components
+parent: traversal
+order: 4
+type: algorithm
+summary: 先在原圖算完成順序，再在轉置圖按完成時間遞減走訪。
+status: complete
+verification: unverified
+references:
+- source: pdf-9
+  page: 10–13
+blocks:
+- kind: explanation
+  origin: source
+  body: |-
+    A strongly connected component (SCC) is a maximal vertex subset 𝐶 ⊆ 𝑉 such that for any 𝑢, 𝑣 ∈ 𝐶, vertices 𝑢 and 𝑣 are reachable from each other.
+
+    A. Call DFS 𝐺, and use a queue to maintain the vertices in decreasing order of their finish times.
+
+    B. Call DFS 𝐺ᵀ, but in the main loop of the algorithm, consider the vertices in decreasing order of their finish times.
+
+    C. Report each tree in the DFS forest created by DFS 𝐺ᵀ as an SCC.
+  references:
+  - source: pdf-9
+    page: 10–13
+  title: Slides · 原文
+- kind: pseudocode
+  origin: explanation
+  body: |-
+    ```pseudocode
+    L ← empty list
+    DFS(G), prepending each vertex to L when it finishes
+    mark every vertex unvisited
+    for u in L:
+        if unvisited(u):
+            output the tree of DFS-VISIT(transpose(G),u)
+    ```
+  title: Pseudocode · 虛擬碼
+- kind: proof
+  origin: derivation
+  body: |-
+    將互相可達的極大頂點集合縮成點，縮圖不含環，否則應合併。對跨分量邊 C→D，設 F 為分量內最大完成時間。先發現 C 時可走完 D 才返回；先發現 D 時無法到達 C，必先完成 D。故 F(C)>F(D)。
+
+    第二趟每次從尚未處理、F 最大的分量開始，它在剩餘原縮圖中沒有入邊，在轉置圖就無法走向其他未訪分量。內部仍互相可達，故一棵樹恰為一個 SCC。
+  title: 正確性證明 · 中文推導
+  collapsed: false
+- kind: complexity
+  origin: explanation
+  body: 轉置與兩趟 DFS 共 O(V+E) 時間，含轉置圖空間 O(V+E)。
+- kind: assessment
+  origin: explanation
+  body: a↔b，b→c，c↔d 有幾個 SCC？
+  answer: 兩個，{a,b} 與 {c,d}。單向的 b→c 無法讓後者回到前者。
+relations:
+- type: requires
+  target: dfs
+- type: requires
+  target: topological

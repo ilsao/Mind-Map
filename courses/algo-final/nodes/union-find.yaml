@@ -1,0 +1,72 @@
+version: 1
+id: union-find
+title: Disjoint Set · Union–Find
+parent: greedy
+order: 4
+type: algorithm
+summary: 用代表元判斷是否同一連通分量。
+status: complete
+verification: unverified
+references:
+- source: pdf-7
+  page: 1–5
+blocks:
+- kind: explanation
+  origin: source
+  body: 'Representation invariant. At every moment: 1. each element belongs to exactly one rooted tree; 2.
+    following parent pointers from any node eventually reaches a unique root; 3. two elements are in the same
+    abstract set if and only if they have the same root.'
+  references:
+  - source: pdf-7
+    page: 1–5
+  title: Handout · 原文
+- kind: pseudocode
+  origin: source
+  body: |-
+    ```pseudocode
+    MAKE-SET(x):
+        parent[x] = x
+        rank[x] = 0
+    FIND-SET(x):
+        if x != parent[x]:
+            parent[x] = FIND-SET(parent[x])
+        return parent[x]
+    UNION(x, y):
+        LINK(FIND-SET(x), FIND-SET(y))
+    LINK(x, y):               // x and y are roots
+        if rank[x] > rank[y]:
+            parent[y] = x
+        else:
+            parent[x] = y
+            if rank[x] == rank[y]:
+                rank[y] = rank[y] + 1
+    ```
+  title: Pseudocode · 虛擬碼
+  references:
+  - source: pdf-7
+    page: 1–5
+- kind: proof
+  origin: source
+  body: We prove the invariant by induction on the sequence of operations. MAKE-SET. A singleton root x with
+    parent[x]= x clearly represents the one-element set {x}. FIND-SET. The operation changes only parent pointers
+    along one path, redirecting them to the root of the same tree. It never connects two previously different
+    trees and never changes which root is reached. Therefore the represented partition is unchanged. UNION.
+    FIND-SET locates the two roots rx, ry. If they differ, LINK makes one root a child of the other. This creates
+    one rooted tree containing exactly the union of the two former trees and does not affect any other tree.
+    Hence the partition is updated exactly as required.
+  references:
+  - source: pdf-7
+    page: 1–5
+  title: Correctness proof · 講義原文
+- kind: proof
+  origin: derivation
+  body: 每個單元素自成根。Find 沿父指標走到唯一根，路徑壓縮只把同一棵樹的指標改向原根。Union 僅對相異根執行 Link，連接兩棵樹，故不產生環且恰好合併這兩個集合。相同代表元時直接跳過 Union。
+  title: 正確性證明 · 中文推導
+  collapsed: false
+- kind: complexity
+  origin: explanation
+  body: 按秩合併使秩 r 的根至少有 2ʳ 個元素，樹高至多 log₂ n。再加路徑壓縮，含 n 次建集合的 m 次操作總計 O(m α(n))。
+- kind: assessment
+  origin: explanation
+  body: 壓縮路徑後，rank 還等於高度嗎？
+  answer: 未必。高度可能下降，rank 不回退。

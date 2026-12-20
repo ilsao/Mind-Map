@@ -1,0 +1,69 @@
+version: 1
+id: min-cut
+title: Min Cut · 最佳性證書
+parent: flow
+order: 2
+type: algorithm
+summary: 從殘餘圖可達集合構造最小割。
+status: complete
+verification: unverified
+references:
+- source: pdf-13
+  page: 2–5
+blocks:
+- kind: explanation
+  origin: source
+  body: 'Theorem. For any feasible flow f, the following are equivalent: 1. f is a maximum flow. 2. The residual
+    graph Gf contains no s–t path. 3. There exists an s–t cut (S, T) such that |f | = c(S, T).'
+  references:
+  - source: pdf-13
+    page: 2–5
+  title: Handout · 原文
+- kind: pseudocode
+  origin: explanation
+  body: |-
+    ```pseudocode
+    CUT(G,f,s,t):
+        S ← BFS from s along positive residual arcs
+        if t ∈ S: return "flow can be increased"
+        T ← V − S
+        return (S,T), sum(c[u,v] for original edges S→T)
+    ```
+  title: Pseudocode · 虛擬碼
+- kind: proof
+  origin: source
+  body: |-
+    Proof of (1) ⇒ (2). If an augmenting path existed, the augmentation lemma would produce a feasible flow of strictly larger value, contradicting maximality of the flow value. Proof of (2) ⇒ (3). Let S be the set of vertices reachable from s in Gf, and let T = V \ S. Since no augmenting path exists, t ∈ T. By definition of reachability, no positive-capacity residual arc goes from S to T.
+
+    - For every original edge e from S to T, its forward residual capacity is zero: otherwise its endpoint in T would be reachable. Hence f (e) = c(e).
+
+    - For every original edge e from T to S, its reverse residual capacity is zero, for the same reason. Hence f (e) = 0.
+  references:
+  - source: pdf-13
+    page: 2–5
+  title: Correctness proof · 講義原文
+- kind: proof
+  origin: derivation
+  body: |-
+    **弱對偶。** 對任何割，將 S 內各點的淨流出相加。內部邊抵消，除 s 外由守恆皆為零，故
+    $$
+    |f|=f(S,T)-f(T,S)\le c(S,T).
+    $$
+
+    **最大流 ⇒ 無增廣路。** 若仍有路就能嚴格增加流值。
+
+    **無增廣路 ⇒ 存在相等的割。** 取殘餘圖從 s 可達的 S，則 t 不在其中。從 S 到 T 的原邊必飽和，從 T 到 S 的原邊流量必是零，否則可經正向或反向弧再到達新點。故流值等於割容量。
+
+    **相等 ⇒ 最佳。** 任意流都不超過此割，任意割都不低於此流，兩者同時最佳。
+  title: 正確性證明 · 中文推導
+  collapsed: false
+- kind: complexity
+  origin: explanation
+  body: 給定可行流與殘餘圖，搜尋和加總共 O(V+E)，搜尋額外空間 O(V)。
+- kind: assessment
+  origin: explanation
+  body: 若有容量 8 的割和流值 8 的可行流，還要跑增廣嗎？
+  answer: 不用，弱對偶已證明兩者都是最佳解。
+relations:
+- type: requires
+  target: max-flow

@@ -1,0 +1,47 @@
+version: 1
+id: independent
+title: Clique → Independent Set
+parent: np
+order: 2
+type: algorithm
+summary: 構造補圖，保留門檻 k。
+status: complete
+verification: unverified
+references:
+- source: pdf-14
+  page: '4'
+blocks:
+- kind: explanation
+  origin: source
+  body: Independent Set. Given an undirected graph G = (V, E) and a nonnegative integer k, is there a set of
+    at least k vertices with no edge joining any two of them? A certificate is a list of k vertices; verify
+    that they are distinct and pairwise nonadjacent. Thus Independent Set belongs to NP.
+  references:
+  - source: pdf-14
+    page: '4'
+  title: Handout · 原文
+- kind: pseudocode
+  origin: explanation
+  body: |-
+    ```pseudocode
+    H ← graph on V with no edges
+    for each unordered pair u ≠ v:
+        if {u,v} ∉ E(G): add {u,v} to H
+    return (H,k)
+    ```
+  title: Pseudocode · 虛擬碼
+- kind: proof
+  origin: derivation
+  body: 任意集合 S 在原圖每對相鄰，等價於在補圖每對都不相鄰。兩方向使用同一 S，大小不變。證書為 k 個相異頂點，檢查每一對沒有邊。
+  title: 正確性證明 · 中文推導
+  collapsed: false
+- kind: complexity
+  origin: explanation
+  body: 鄰接矩陣下 O(V²) 時間和空間。
+- kind: assessment
+  origin: explanation
+  body: 原圖是三個頂點的完全圖，輸出圖的最大獨立集多大？
+  answer: 補圖沒有邊，三點都可選。
+relations:
+- type: requires
+  target: clique

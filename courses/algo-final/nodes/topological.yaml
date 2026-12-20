@@ -1,0 +1,84 @@
+version: 1
+id: topological
+title: Topological Sort
+parent: traversal
+order: 3
+type: algorithm
+summary: 完成即插入串列前端，偵測灰邊時終止。
+status: complete
+verification: unverified
+references:
+- source: pdf-4
+  page: 1–3
+blocks:
+- kind: explanation
+  origin: source
+  body: Theorem (Back-edge characterization). A directed graph is acyclic if and only if a DFS of the graph
+    produces no back edge. A back edge (u, v) goes from a vertex to one of its ancestors in the DFS forest.
+    If such an edge exists, the tree path from v down to u, together with (u, v), forms a directed cycle. Conversely,
+    if a directed cycle exists, the first vertex of that cycle discovered by DFS eventually yields a back edge
+    before its recursive call finishes.
+  references:
+  - source: pdf-4
+    page: 1–3
+  title: Handout · 原文
+- kind: pseudocode
+  origin: source
+  body: |-
+    ```pseudocode
+    TOPOLOGICAL-SORT(G):
+        time = 0
+        L = empty list
+        for each vertex u in V:
+            color[u] = WHITE
+            parent[u] = NIL
+        for each vertex u in V:
+            if color[u] == WHITE:
+                DFS-VISIT-TOPO(G, u, L)
+        return L
+    DFS-VISIT-TOPO(G, u, L):
+        color[u] = GRAY
+        d[u] = ++time
+        for each v in Adj[u]:
+            if color[v] == WHITE:
+                parent[v] = u
+                DFS-VISIT-TOPO(G, v, L)
+            else if color[v] == GRAY:
+                report "not a DAG"   // a back edge
+        color[u] = BLACK
+        f[u] = ++time
+        insert u at the front of L
+    ```
+  title: Pseudocode · 虛擬碼
+  references:
+  - source: pdf-4
+    page: 1–3
+- kind: proof
+  origin: source
+  body: |-
+    Edge/finish-time theorem for DAGs. If G is a DAG and (u, v) ∈ E, then f[u] > f[v]. Proof. Consider the moment DFS explores edge (u, v).
+
+    - If v is WHITE, DFS recursively explores v from u. Therefore v finishes before the call for u can finish, so f[v] < f[u].
+
+    - If v is GRAY, then v is an ancestor of u in the active recursion stack, so (u, v) is a back edge. That would imply a directed cycle, contradicting that G is a DAG.
+
+    - If v is BLACK, then v has already finished, so again f[v] < f[u]. Thus every edge goes from a larger finish time to a smaller finish time.
+  references:
+  - source: pdf-4
+    page: 1–3
+  title: Correctness proof · 講義原文
+- kind: proof
+  origin: derivation
+  body: 對每條有向邊 u→v，掃描時若 v 白，遞迴使 v 先完成；若 v 黑，它已完成；若 v 灰，則 v 是活躍祖先，構成有向環，不能排序。因此在 DAG 裡 f[u]>f[v]，依完成時間遞減排列就符合每條邊。
+  title: 正確性證明 · 中文推導
+  collapsed: false
+- kind: complexity
+  origin: explanation
+  body: 在完成時插入表頭只需常數時間，總時間 O(V+E)，額外空間 O(V)。
+- kind: assessment
+  origin: explanation
+  body: 若完成順序為 F,D,B,E,C,A，拓撲序為何？
+  answer: A,C,E,B,D,F。反轉完成順序即可。
+relations:
+- type: requires
+  target: dfs

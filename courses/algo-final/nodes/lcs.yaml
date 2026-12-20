@@ -1,0 +1,45 @@
+version: 1
+id: lcs
+title: Longest Common Subsequence
+parent: dp
+order: 4
+type: algorithm
+summary: L(i,j) 表示兩字串長度 i、j 的前綴之最長共同子序列長度。
+status: complete
+verification: unverified
+references:
+- source: pdf-1
+  page: 33–37
+blocks:
+- kind: explanation
+  origin: source
+  body: In the LCS problem, we are given two strings 𝑠1 and 𝑠2. The goal is to compute a common subsequence
+    𝑡 of 𝑠1 and 𝑠2 such that the length of 𝑡 is the longest possible.
+  references:
+  - source: pdf-1
+    page: 33–37
+  title: Slides · 原文
+- kind: pseudocode
+  origin: explanation
+  body: |-
+    ```pseudocode
+    L[i,0] ← L[0,j] ← 0 for all i,j
+    for i = 1..n:
+        for j = 1..m:
+            if X[i] = Y[j]: L[i,j] ← 1+L[i-1,j-1]
+            else: L[i,j] ← max(L[i-1,j], L[i,j-1])
+    return L[n,m]
+    ```
+  title: Pseudocode · 虛擬碼
+- kind: proof
+  origin: derivation
+  body: 末字相同時，若最優配對都沒用兩末字，可再加一對，矛盾。若只用其中之一，可把配對移到最後，故存在末字互配的最優解。末字不同時至少一端未用，刪去那端不影響該解。兩情形都只依賴更短前綴。
+  title: 正確性證明 · 中文推導
+  collapsed: false
+- kind: complexity
+  origin: explanation
+  body: 時間與表格空間均 O(nm)，只求長度可保留兩列。
+- kind: assessment
+  origin: explanation
+  body: ABC 與 ACB 的 LCS 唯一嗎？
+  answer: 不唯一。AB 和 AC 的長度皆為 2。

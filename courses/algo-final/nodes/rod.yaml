@@ -1,0 +1,42 @@
+version: 1
+id: rod
+title: Rod Cutting
+parent: dp
+order: 1
+type: algorithm
+summary: 長度 i 的棒子，切賣後的最大收入。
+status: complete
+verification: unverified
+references:
+- source: pdf-1
+  page: 5–8
+blocks:
+- kind: explanation
+  origin: source
+  body: For any 𝑖 ≥ 0, let A(i) denote the maximum value obtainable from a rod with length 𝑖.
+  references:
+  - source: pdf-1
+    page: 5–8
+  title: Slides · 原文
+- kind: pseudocode
+  origin: explanation
+  body: |-
+    ```pseudocode
+    A[0] ← 0
+    for i = 1..N:
+        A[i] ← max(p[k] + A[i-k] for k = 1..i)
+    return A[N]
+    ```
+  title: Pseudocode · 虛擬碼
+- kind: proof
+  origin: derivation
+  body: 對任一非空切法，第一段長 k。其餘長度 i−k 的切法若非最優，替換後會增加收入。反向把任一 k 和剩餘最優解接起來都合法。枚舉 k 包含整根不切，且依賴的長度嚴格下降。
+  title: 正確性證明 · 中文推導
+  collapsed: false
+- kind: complexity
+  origin: explanation
+  body: 時間 Θ(N²)，空間 Θ(N)。
+- kind: assessment
+  origin: explanation
+  body: 單價表為 1、5、8、9，長度 4 的解？
+  answer: 四個候選收入為 9、10、9、9，最佳切法是 2+2。

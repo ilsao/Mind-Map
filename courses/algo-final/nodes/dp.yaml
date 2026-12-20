@@ -1,0 +1,32 @@
+version: 1
+id: dp
+title: 動態規劃
+type: topic
+order: 2
+summary: 定義 subproblem、寫出 recurrence 與填表順序
+status: complete
+verification: unverified
+references:
+- source: pdf-1
+  page: '10'
+blocks:
+- kind: explanation
+  origin: source
+  body: |-
+    1. Define a suitable subproblem that is expressed with a few indexes.
+    2. Write down the recurrence formula for the solution of the subproblem, using solutions for instances of smaller sizes.
+    3. Compute the answer according to the recurrence formula.
+  references:
+  - source: pdf-1
+    page: '10'
+- kind: insight
+  origin: explanation
+  body: |-
+    先把狀態寫成一句有明確範圍的話，再找最後一次選擇。下表中的「長度」和「價值」會決定填表順序。
+
+    | 問題 | 狀態 | 最後選擇 |
+    |---|---|---|
+    | 切棒 | 剩餘長度 | 切下幾單位 |
+    | 矩陣鏈 | 連續區間 | 最後在哪裡相乘 |
+    | 背包 | 前 i 件、價值 p | 是否拿第 i 件 |
+    | LCS | 兩個前綴 | 末字是否配對 |

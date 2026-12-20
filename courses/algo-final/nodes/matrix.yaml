@@ -1,0 +1,46 @@
+version: 1
+id: matrix
+title: Matrix Chain Multiplication
+parent: dp
+order: 2
+type: algorithm
+summary: 矩陣 i 的尺寸為 pᵢ × pᵢ₊₁，最小化純量乘法次數。
+status: complete
+verification: unverified
+references:
+- source: pdf-1
+  page: 16–20
+blocks:
+- kind: explanation
+  origin: source
+  body: For any ℓ, 𝑟 with 1 ≤ ℓ ≤ 𝑟 ≤ 𝑛, let m(ℓ, r) denote the minimum number of multiplications required
+    by 𝑀ℓ × 𝑀ℓ+1 × ⋯ × 𝑀𝑟.
+  references:
+  - source: pdf-1
+    page: 16–20
+  title: Slides · 原文
+- kind: pseudocode
+  origin: explanation
+  body: |-
+    ```pseudocode
+    m[i,i] ← 0 for every i
+    for length = 2..n:
+        for l = 1..n-length+1:
+            r ← l+length-1
+            m[l,r] ← min over l ≤ k < r of
+                m[l,k]+m[k+1,r]+p[l]·p[k+1]·p[r+1]
+    return m[1,n]
+    ```
+  title: Pseudocode · 虛擬碼
+- kind: proof
+  origin: derivation
+  body: 每種括號化都在某個 k 做最後一次乘法。左右矩陣的外形與內部括號無關，故可各自替換成最便宜的子解。加上最後一次乘法的三維乘積，再對 k 取最小。兩個區間都較短，依長度歸納即得。
+  title: 正確性證明 · 中文推導
+  collapsed: false
+- kind: complexity
+  origin: explanation
+  body: Θ(n²) 區間，各枚舉至多 n 個分割點，總時間 Θ(n³)，表格 Θ(n²)。
+- kind: assessment
+  origin: explanation
+  body: 尺寸序列 10、30、5、60，哪個先乘？
+  answer: (AB)C 成本 1500+3000=4500；A(BC) 成本 9000+18000=27000。

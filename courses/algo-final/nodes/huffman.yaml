@@ -1,0 +1,43 @@
+version: 1
+id: huffman
+title: Huffman Coding
+parent: greedy
+order: 3
+type: algorithm
+summary: 最小化前綴碼的加權碼長。
+status: complete
+verification: unverified
+references:
+- source: pdf-0
+  page: 19–25
+blocks:
+- kind: explanation
+  origin: source
+  body: The Huffman code is constructed by the following greedy algorithm.
+  references:
+  - source: pdf-0
+    page: 19–25
+  title: Slides · 原文
+- kind: pseudocode
+  origin: explanation
+  body: |-
+    ```pseudocode
+    Q ← min-heap of leaves by frequency
+    while size(Q) > 1:
+        x,y ← extract-min(Q), extract-min(Q)
+        insert(Q, node(x,y,weight(x)+weight(y)))
+    return extract-min(Q)
+    ```
+  title: Pseudocode · 虛擬碼
+- kind: proof
+  origin: derivation
+  body: 正頻率下可以刪去單子節點，故考慮滿二元樹。最深葉有同深的兄弟葉；把兩個最低頻符號換到這對位置，較輕者變深不會增加總成本。縮成一個合併符號後，成本恰少兩者頻率之和，與其餘樹形無關。較小問題若可改善，展開後也可改善原解，故遞迴最優。
+  title: 正確性證明 · 中文推導
+  collapsed: false
+- kind: complexity
+  origin: explanation
+  body: n 個符號合併 n−1 次，時間 O(n log n)，空間 O(n)。
+- kind: assessment
+  origin: explanation
+  body: 頻率 2、3、7 的加權碼長？
+  answer: 合併 2+3=5，再合併 5+7=12，總成本 5+12=17。

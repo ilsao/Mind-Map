@@ -1,0 +1,36 @@
+version: 1
+id: algo-final
+title: 演算法期末
+subtitle: Algorithms · Final Exam
+description: NYCU 115-1 · 貪心、DP、圖算法、最短路徑、最大流與 NP 完全性。
+sources:
+- id: pdf-0
+  title: 15-GreedyAlgorithms.pdf
+- id: pdf-1
+  title: 16-DynamicProgramming.pdf
+- id: pdf-2
+  title: 17-1-BFS_Shortest_Path_Handout.pdf
+- id: pdf-3
+  title: 17-2-DFS_Theorems_Handout.pdf
+- id: pdf-4
+  title: 17-3-Topological_Sort_Handout.pdf
+- id: pdf-5
+  title: 17-5-Biconnected_Components_Articulation_Points_Handout.pdf
+- id: pdf-6
+  title: 17-6-Kruskal_MST_Handout.pdf
+- id: pdf-7
+  title: 17-7-Disjoint_Set_Union_Find_Handout.pdf
+- id: pdf-9
+  title: 18-DFS-Applications.pdf
+- id: pdf-10
+  title: 19-1-Bellman_Ford_Shortest_Path_Handout.pdf
+- id: pdf-11
+  title: 19-2-Dijkstra_Shortest_Path_Handout.pdf
+- id: pdf-12
+  title: 19-3-Floyd_Warshall_All_Pairs_Shortest_Path_Handout.pdf
+- id: pdf-13
+  title: 20-Max_Flow_Min_Cut_Handout.pdf
+- id: pdf-14
+  title: 21-NP_Completeness_Handout.pdf
+- id: pdf-15
+  title: 21-Partition_Subset_Sum_Knapsack_Handout.pdf

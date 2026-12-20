@@ -1,0 +1,76 @@
+version: 1
+id: bfs
+title: BFS · Breadth-First Search
+parent: traversal
+order: 1
+type: algorithm
+summary: 等權圖中以 FIFO 佇列求最少邊數與前驅樹。
+status: complete
+verification: unverified
+references:
+- source: pdf-2
+  page: 1–5
+blocks:
+- kind: explanation
+  origin: source
+  body: 'Breadth-first search (BFS) computes, for every vertex v reachable from s, d[v] = δ(s, v), and a predecessor
+    pointer π[v] such that the predecessor edges form a tree rooted at s. The unique tree path from s to every
+    reachable vertex v is a shortest path. BFS is appropriate when every edge has the same cost (usually cost
+    1). It explores the graph in layers: Li = {v ∈ V : δ(s, v) = i}. Intuitively, BFS finishes layer Li before
+    moving on to layer Li+1.'
+  references:
+  - source: pdf-2
+    page: 1–5
+  title: Handout · 原文
+- kind: pseudocode
+  origin: source
+  body: |-
+    ```pseudocode
+    BFS(G, s):
+        for each vertex v in V:
+            d[v] = infinity
+            pi[v] = NIL
+            color[v] = WHITE
+        d[s] = 0
+        color[s] = GRAY
+        Q = empty FIFO queue
+        ENQUEUE(Q, s)
+        while Q is not empty:
+            u = DEQUEUE(Q)
+            for each v in Adj[u]:
+                if color[v] == WHITE:
+                    color[v] = GRAY
+                    d[v] = d[u] + 1
+                    pi[v] = u
+                    ENQUEUE(Q, v)
+            color[u] = BLACK
+    ```
+  title: Pseudocode · 虛擬碼
+  references:
+  - source: pdf-2
+    page: 1–5
+- kind: proof
+  origin: source
+  body: |-
+    Theorem (BFS shortest-path theorem) For every vertex v reachable from s, when BFS terminates, d[v] = δ(s, v). Vertices not reachable from s retain d[v] = ∞. Proof. We prove the claim by induction on k = δ(s, v). Base case: k = 0. The only vertex at distance 0 is s. BFS initializes d[s] = 0, so the statement holds. Inductive step. Assume that every vertex u with δ(s, u) ≤ k is eventually discovered with d[u] = δ(s, u). Let v satisfy δ(s, v) = k + 1. Choose a shortest path s ⇝ u → v, where δ(s, u) = k. By the induction hypothesis, d[u] = k. When u is dequeued, BFS scans edge (u, v). There are two possibilities.
+
+    Case 1: v is still WHITE. Then BFS discovers v from u and sets d[v] = d[u] + 1 = k + 1 = δ(s, v).
+
+    Case 2: v has already been discovered. By Observation 1, the existing label gives an actual path from s to v, so δ(s, v) ≤ d[v]. Because v was discovered before or no later than processing layer k, its label cannot exceed k + 1; equivalently, by the FIFO layer order, d[v] ≤ k + 1. Since δ(s, v) = k + 1, we obtain k + 1 = δ(s, v) ≤ d[v] ≤ k + 1, and therefore d[v] = k + 1. Thus every vertex at distance k + 1 receives its correct shortest-path distance. By induction, the theorem holds for every reachable vertex.
+  references:
+  - source: pdf-2
+    page: 1–5
+  title: Correctness proof · 講義原文
+- kind: proof
+  origin: derivation
+  body: 每個有限標記都能循前驅回到 s，故不低於真實距離。FIFO 使出列標記非遞減。從 d[s]=0 出發，考慮距離 k+1 的 v，在最短路徑上取前一點 u。依歸納 u 會以 k 出列。若 v 未被發現，這次得到
+    k+1；若已發現，發現它的頂點出列時標記至多 k。因此兩種情況都恰得 k+1。不可達點維持無限大。
+  title: 正確性證明 · 中文推導
+  collapsed: false
+- kind: complexity
+  origin: explanation
+  body: 鄰接串列下 O(V+E) 時間，O(V) 額外空間。
+- kind: assessment
+  origin: explanation
+  body: 改變鄰接串列順序會改變哪些輸出？
+  answer: 距離不變，同層不同頂點可能先發現同一鄰居，因此前驅樹可改變。

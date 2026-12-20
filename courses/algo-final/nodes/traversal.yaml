@@ -1,0 +1,23 @@
+version: 1
+id: traversal
+title: 圖走訪與 DFS 應用
+type: topic
+order: 3
+summary: 手算 BFS、DFS 時戳，證明拓撲排序及 SCC
+status: complete
+verification: unverified
+references:
+- source: pdf-3
+  page: '1'
+blocks:
+- kind: explanation
+  origin: source
+  body: A GRAY vertex is currently active on the recursion stack. Thus a recursive call to DFS-VISIT(u) begins
+    at time d[u] and remains active until time f[u]. The interval [d[u], f[u]] records exactly the lifetime
+    of that recursive call.
+  references:
+  - source: pdf-3
+    page: '1'
+- kind: insight
+  origin: explanation
+  body: '[BFS](#bfs) 依距離分層；[DFS](#dfs) 用遞迴堆疊記下發現與完成時刻。前者能找到最少邊數，後者能排定依賴順序，或找出互相可達的頂點群。'

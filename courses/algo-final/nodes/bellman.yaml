@@ -1,0 +1,77 @@
+version: 1
+id: bellman
+title: Bellman–Ford
+parent: paths
+order: 1
+type: algorithm
+summary: 反覆掃描全部邊，偵測來源可達的負環。
+status: complete
+verification: unverified
+references:
+- source: pdf-10
+  page: 1–3
+blocks:
+- kind: explanation
+  origin: source
+  body: At every moment, each finite d[v] is the weight of some s-to-v walk. Initially this holds for s (the
+    empty walk has weight zero), and a relaxation appends one edge to a witness walk. Hence d[v] ≥ δ(s, v)
+    whenever the true distance is finite.
+  references:
+  - source: pdf-10
+    page: 1–3
+  title: Handout · 原文
+- kind: pseudocode
+  origin: source
+  body: |-
+    ```pseudocode
+    BELLMAN-FORD(G, w, s):
+        for each v in V:
+            d[v] = infinity
+            pi[v] = NIL
+        d[s] = 0
+        repeat |V|-1 times:
+            changed = false
+            for each edge (u,v) in E:
+                if d[u] != infinity and d[v] > d[u] + w(u,v):
+                    d[v] = d[u] + w(u,v)
+                    pi[v] = u
+                    changed = true
+            if not changed: break
+        for each edge (u,v) in E:
+            if d[u] != infinity and d[v] > d[u] + w(u,v):
+                report "reachable negative cycle"
+        return (d, pi)
+    ```
+  title: Pseudocode · 虛擬碼
+  references:
+  - source: pdf-10
+    page: 1–3
+- kind: proof
+  origin: source
+  body: 'After the i-th complete pass over all edges, every vertex v that has a shortest s-to-v path using
+    at most i edges satisfies d[v] = δ(s, v). Proof by induction on i. For i = 0, only s is reachable by a
+    zero-edge path and d[s] = 0. Assume the claim after i − 1 passes. Let P be a shortest path to v with at
+    most i edges. If it has at most i − 1 edges, apply induction. Otherwise write P = P ′ followed by (u, v),
+    where P ′ has i − 1 edges. The prefix P ′ is itself shortest to u. At the start of pass i, d[u] = δ(s,
+    u). During the pass d[u] can only decrease, while the walk-witness invariant prevents it from going below
+    δ(s, u); hence it is still equal to δ(s, u) when (u, v) is scanned. Relaxation gives d[v] ≤ δ(s, u) + w(u,
+    v) = δ(s, v). The witness invariant gives the reverse inequality, so equality holds. If no negative cycle
+    is reachable from s, a shortest walk can be chosen simple: removing any repeated-vertex cycle cannot increase
+    its weight, because every reachable cycle has nonnegative weight. A simple path has at most |V | − 1 edges.
+    Thus d[v] = δ(s, v) after |V | − 1 passes.'
+  references:
+  - source: pdf-10
+    page: 1–3
+  title: Correctness proof · 講義原文
+- kind: proof
+  origin: derivation
+  body: 第 i 輪後，存在至多 i 條邊最短路的點皆已正確。因為前驅上一輪已正確，本輪必會鬆弛最後一條邊，而任何標記皆有實際路徑作證。無可達負環時可取簡單最短路，至多 V−1 條邊。若有可達負環且所有邊都無法再鬆弛，把環上不等式相加推出環權非負，矛盾。
+  title: 正確性證明 · 中文推導
+  collapsed: false
+- kind: complexity
+  origin: explanation
+  body: 初始化與掃描合計 O(V+VE)，額外空間 O(V)。
+- kind: assessment
+  origin: explanation
+  body: 圖中有負環卻沒有警告，何時正確？
+  answer: 若從來源無法抵達負環，其上各點標記保持無限大。

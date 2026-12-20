@@ -1,0 +1,45 @@
+version: 1
+id: bst
+title: Optimal BST
+parent: dp
+order: 5
+type: algorithm
+summary: 給定搜尋成功和落在間隙的機率，最小化期望比較次數。
+status: complete
+verification: unverified
+references:
+- source: pdf-1
+  page: 46–47
+blocks:
+- kind: explanation
+  origin: source
+  body: For any 𝑖, 𝑗 with 1 ≤ 𝑖 ≤ 𝑗 ≤ 𝑛, let E(i, j) be the expected cost of the optimal BST for 𝑘𝑖, …, 𝑘𝑗.
+  references:
+  - source: pdf-1
+    page: 46–47
+  title: Slides · 原文
+- kind: pseudocode
+  origin: explanation
+  body: |-
+    ```pseudocode
+    E[i,i-1] ← 0 for all i
+    for length = 1..n:
+        for i = 1..n-length+1:
+            j ← i+length-1
+            W ← sum(p[i..j])+sum(q[i..j+1])
+            E[i,j] ← W + min(E[i,k-1]+E[k+1,j] for k=i..j)
+    return E[1,n]
+    ```
+  title: Pseudocode · 虛擬碼
+- kind: proof
+  origin: derivation
+  body: 一旦選定根 k，較小鍵與較大鍵分屬左右子樹。區間內每個查詢先付一次比較，機率加總為 W。剩餘成本是兩個獨立子問題；若其中一棵可改善，整棵也可改善。空樹不比較，故按區間長度歸納。
+  title: 正確性證明 · 中文推導
+  collapsed: false
+- kind: complexity
+  origin: explanation
+  body: 時間 O(n³)，空間 O(n²)。
+- kind: assessment
+  origin: explanation
+  body: 只有一個鍵時為何成本為 1？
+  answer: 成功與兩側失敗機率加總為 1，且每個查詢只做一次比較。

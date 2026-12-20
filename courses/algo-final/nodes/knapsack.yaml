@@ -1,0 +1,63 @@
+version: 1
+id: knapsack
+title: 0/1 Knapsack · 價值狀態
+parent: dp
+order: 3
+type: algorithm
+summary: A(i,p) 是只用前 i 件，恰好得到價值 p 的最小尺寸。
+status: complete
+verification: unverified
+references:
+- source: pdf-1
+  page: 24–28
+blocks:
+- kind: explanation
+  origin: source
+  body: For any 0 ≤ 𝑖 ≤ 𝑛 and 𝑝 ≥ 0, let 𝐴(𝑖, 𝑝) denote the minimum total size it requires to get a total value
+    of 𝒑 using only the first 𝒊 items. – 𝐴(𝑖, 𝑝) is defined to be ∞ if no such combination exists.
+  references:
+  - source: pdf-1
+    page: 24–28
+  title: Slides · 原文
+- kind: statement
+  origin: source
+  title: Recurrence · 遞迴式
+  references:
+  - source: pdf-1
+    page: 27
+  body: |-
+    $$
+    A(i,p)=
+    \begin{cases}
+    0 & i=0,\ p=0\\
+    \infty & i=0,\ p\ne0\\
+    \infty & i>0,\ p<0\\
+    \min\{A(i-1,p), A(i-1,p-b_i)+a_i\} & i>0,\ p\ge0
+    \end{cases}
+    $$
+- kind: pseudocode
+  origin: explanation
+  body: |-
+    ```pseudocode
+    P ← sum(b); A[0,0] ← 0
+    A[0,p] ← ∞ for p = 1..P
+    for i = 1..n:
+        for p = 0..P:
+            A[i,p] ← A[i-1,p]
+            if p ≥ b[i]:
+                A[i,p] ← min(A[i,p], a[i]+A[i-1,p-b[i]])
+    return max{p : A[n,p] ≤ capacity}
+    ```
+  title: Pseudocode · 虛擬碼
+- kind: proof
+  origin: derivation
+  body: 第 i 件尺寸 aᵢ、正整數價值 bᵢ。最優組合若不含它，成本為上一列同欄；若含它，去掉後價值必為 p−bᵢ，且剩餘尺寸最小，否則可替換改善。兩類互斥且完備。空集合只能實現價值零，其餘狀態以無限大阻止無效轉移。
+  title: 正確性證明 · 中文推導
+  collapsed: false
+- kind: complexity
+  origin: explanation
+  body: P 為價值總和。時間 O(nP)，空間 O(nP)，由大到小更新可壓成 O(P)。P 以二進位編碼時這是偽多項式時間。
+- kind: assessment
+  origin: explanation
+  body: 容量 4，物品 (尺寸,價值) 為 (3,5)、(2,4)、(2,4)，最佳值？
+  answer: 後兩件恰好達 8。A(3,8)=4，A(3,9)=5 超出容量。

@@ -1,0 +1,89 @@
+version: 1
+id: dfs
+title: DFS · Parenthesis & White-Path
+parent: traversal
+order: 2
+type: algorithm
+summary: 用遞迴區間判斷祖先，白路徑預測後代。
+status: complete
+verification: unverified
+references:
+- source: pdf-3
+  page: 1–6
+blocks:
+- kind: explanation
+  origin: source
+  body: White-Path Theorem In a DFS forest of a directed or undirected graph, a vertex v is a descendant of
+    u if and only if, at the time u is discovered, there exists a path from u to v whose vertices after u are
+    all WHITE.
+  references:
+  - source: pdf-3
+    page: 1–6
+  title: Handout · 原文
+- kind: pseudocode
+  origin: source
+  body: |-
+    ```pseudocode
+    DFS(G):
+        for each vertex u in V:
+            color[u] = WHITE
+            pi[u] = NIL
+        time = 0
+        for each vertex u in V:
+            if color[u] == WHITE:
+                DFS-VISIT(G, u)
+    DFS-VISIT(G, u):
+        time = time + 1
+        d[u] = time
+        color[u] = GRAY
+        for each v in Adj[u]:
+            if color[v] == WHITE:
+                pi[v] = u
+                DFS-VISIT(G, v)
+        color[u] = BLACK
+        time = time + 1
+        f[u] = time
+    ```
+  title: Pseudocode · 虛擬碼
+  references:
+  - source: pdf-3
+    page: 1–6
+- kind: proof
+  origin: source
+  body: |-
+    Proof. Assume without loss of generality that d[u] < d[v]. There are two possibilities. Case 1: f[u] < d[v]. Then u has already finished before v is discovered. Hence the intervals [d[u], f[u]] and [d[v], f[v]] are disjoint. Since a descendant must be discovered while its ancestor’s recursive call is active, neither can be a descendant of the other.
+
+    Case 2: d[v] < f[u]. Then d[u] < d[v] < f[u]. By the active-call lemma, v is a descendant of u. A recursive call for a descendant must finish before the recursive call for its ancestor can return, so f[v] < f[u]. Therefore d[u] < d[v] < f[v] < f[u], and [d[v], f[v]] is properly contained in [d[u], f[u]]. These two cases exhaust all possibilities when d[u] < d[v]. The situation with d[v] < d[u] is symmetric. Therefore the intervals are always either disjoint or nested exactly according to the ancestor-descendant relation.
+  references:
+  - source: pdf-3
+    page: 4
+  title: Parenthesis Theorem · 講義證明
+- kind: proof
+  origin: source
+  title: White-Path Theorem · 講義證明
+  references:
+  - source: pdf-3
+    page: 6
+  body: |-
+    (⇒) Descendant implies a white path Assume that v is a descendant of u in the DFS forest. Let u = x0, x1, . . ., xk = v be the unique tree path from u to v in the DFS tree. Every proper descendant xi of u is discovered after u, so d[u] < d[xi]. Hence, at the instant u is discovered, none of x1, . . ., xk has yet been discovered. They are all WHITE. Therefore the DFS-tree path from u to v is a white path at time d[u].
+
+    (⇐) A white path implies descendant Now suppose that, at the time u is discovered, there exists a path u = x0, x1, . . ., xk = v such that x1, . . ., xk are all WHITE. Assume for contradiction that v is not a descendant of u. Let xi be the first vertex on the path that is not a descendant of u. Since x0 = u, we have i ≥ 1, and xi−1 is a descendant of u. Consider the moment DFS examines the edge (xi−1, xi ) while processing xi−1 .
+
+    - If xi is still WHITE, DFS follows the edge recursively, sets π[xi] = xi−1, and makes xi a descendant of u—a contradiction.
+
+    - If xi is no longer WHITE, then xi must have been discovered sometime after u was discovered, because it was WHITE at time d[u]. Since xi−1 is a descendant of u, the call for u is still active when this edge is examined. Any vertex discovered while the call for u is active becomes a descendant of u by the active-call lemma. Again we get a contradiction. Thus no such first non-descendant xi can exist. Therefore every vertex on the path, including v, is a descendant of u. This proves the theorem.
+- kind: proof
+  origin: derivation
+  body: |-
+    **括號定理。** 若 u 先被發現，v 要麼在 u 結束後才開始，要麼在 u 活躍時被遞迴呼叫。後者必先結束再返回 u，故區間只會分離或包含。
+
+    **白路徑定理。** 後代的樹路徑上除 u 外各點在發現 u 時皆白。反之，若白路徑上有第一個非後代 y，其前一點 x 位於 u 子樹。x 掃描到 y 時若仍白，就遞迴發現；若已被發現，因起初為白，也是在 u 活躍期間被發現。兩者都導致 y 為後代，矛盾。
+  title: 正確性證明 · 中文推導
+  collapsed: false
+- kind: complexity
+  origin: explanation
+  body: 每點進出一次，每條邊掃描常數次，時間 O(V+E)，堆疊 O(V)。
+- kind: assessment
+  origin: explanation
+  body: d[u]=2，f[u]=9，d[v]=5，f[v]=8，能判定什麼？
+  answer: v 是 u 的後代，但不一定是直接孩子。

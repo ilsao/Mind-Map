@@ -1,0 +1,50 @@
+version: 1
+id: matroid
+title: Matroid Theorem
+parent: greedy
+order: 1
+type: algorithm
+summary: 何時每組正權重都可用貪心求解？
+status: complete
+verification: unverified
+references:
+- source: pdf-0
+  page: 45–50
+blocks:
+- kind: explanation
+  origin: source
+  body: The algorithm Weighted-Matroid computes a maximum-weight subset in 𝐼 if and only if M = (E, I) is a
+    matroid.
+  references:
+  - source: pdf-0
+    page: 45–50
+  title: Slides · 原文
+- kind: pseudocode
+  origin: explanation
+  body: |-
+    ```pseudocode
+    WEIGHTED-MATROID(E, I, w):
+        sort E by nonincreasing weight
+        B ← ∅
+        for e in E:
+            if B ∪ {e} ∈ I: B ← B ∪ {e}
+        return B
+    ```
+  title: Pseudocode · 虛擬碼
+- kind: proof
+  origin: derivation
+  body: |-
+    設獨立系統非空且向下封閉。交換公理要求 $A,B\in I$ 且 $|A|<|B|$ 時，存在 $e\in B\setminus A$ 可加入 A 而仍獨立。定理的量詞是**對每一組正權重**。
+
+    **充分性。** 任一排序前綴中，貪心已取集合是極大的，因為先前不可加入的元素之後仍不可加入。由交換公理，它在該前綴內也具有最大基數。所以第 i 個入選元素不比任何最佳基的第 i 個元素晚，權重逐項不小於對方。正權重保證最佳解是基。
+
+    **必要性。** 若交換失敗，令 A 的權重為 $1+\epsilon$，B 中不屬於 A 的元素為 1，其餘為 $\epsilon$，取 $0<\epsilon<1/(|E|+1)$。貪心先取完 A，之後無法加入 B 的其他元素，總重小於 $|A|+1$。但 B 至少重 $|B|\ge |A|+1$，矛盾。
+  title: 正確性證明 · 中文推導
+  collapsed: false
+- kind: complexity
+  origin: explanation
+  body: 排序 O(n log n)，再做 n 次獨立性判定，每次成本 T 時共 O(n log n + nT)。
+- kind: assessment
+  origin: explanation
+  body: 為何圖上的 matching 不能直接套用？
+  answer: 四點鏈的中間邊形成 A，兩端邊形成 B。B 較大，卻沒有一條能加入 A。

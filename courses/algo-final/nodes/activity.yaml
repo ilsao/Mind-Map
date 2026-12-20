@@ -1,0 +1,44 @@
+version: 1
+id: activity
+title: Activity Selection
+parent: greedy
+order: 2
+type: algorithm
+summary: 選最多個互不重疊的半開區間。
+status: complete
+verification: unverified
+references:
+- source: pdf-0
+  page: 4–10
+blocks:
+- kind: explanation
+  origin: source
+  body: A classic solution to this problem is to schedule the activities based on the Earliest Deadline First
+    (EDF) principle. 1. Consider the activities in sorted order of their finish times, and schedule the activities
+    whenever possible. 2. Output the schedule.
+  references:
+  - source: pdf-0
+    page: 4–10
+  title: Slides · 原文
+- kind: pseudocode
+  origin: explanation
+  body: |-
+    ```pseudocode
+    last ← −∞; S ← ∅
+    for (s,f) by increasing f:
+        if s ≥ last: add (s,f) to S; last ← f
+    return S
+    ```
+  title: Pseudocode · 虛擬碼
+- kind: proof
+  origin: derivation
+  body: 把最佳排程的第一個活動換成最早結束者。替換後的結束時間不晚，後續活動仍可排入，數量不變。剩餘問題只需考慮起點不早於該結束時間者，依剩餘活動數歸納。
+  title: 正確性證明 · 中文推導
+  collapsed: false
+- kind: complexity
+  origin: explanation
+  body: 排序 O(n log n)，已排序僅需 O(n)。
+- kind: assessment
+  origin: explanation
+  body: 若每個活動有不同收益，仍正確嗎？
+  answer: 不一定。兩個相接活動各值 1，跨越兩者的活動值 5，最早結束會錯過收益 5。

@@ -1,0 +1,55 @@
+version: 1
+id: cover
+title: Independent Set → Vertex Cover
+parent: np
+order: 3
+type: algorithm
+summary: 同一張圖，門檻從至少 k 變成至多 n−k。
+status: complete
+verification: unverified
+references:
+- source: pdf-14
+  page: '4'
+blocks:
+- kind: explanation
+  origin: source
+  body: Vertex Cover. Given an undirected graph G = (V, E) and a nonnegative integer q, is there a set C ⊆
+    V with |C| ≤ q such that every edge has at least one endpoint in C? Membership in NP follows by checking
+    the certificate C, its size, and every edge. For an Independent Set instance (G, k) with 0 ≤ k ≤ |V |,
+    return (G, |V | − k). Out-of-range thresholds can be handled directly using fixed YES- or NO-instances.
+  references:
+  - source: pdf-14
+    page: '4'
+  title: Handout · 原文
+- kind: pseudocode
+  origin: explanation
+  body: |-
+    ```pseudocode
+    if k > |V|: return (one edge, 0)
+    return (G, |V|−k)
+    ```
+  title: Pseudocode · 虛擬碼
+- kind: proof
+  origin: source
+  body: Complement-set lemma. S is an independent set in G iff V \ S is a vertex cover in G. Indeed, an uncovered
+    edge would have both endpoints in S, and an edge internal to S would be uncovered by V \ S. This proves
+    both directions. Since |V \ S| = |V | − |S|, the thresholds transform exactly.
+  references:
+  - source: pdf-14
+    page: '4'
+  title: Correctness proof · 講義原文
+- kind: proof
+  origin: derivation
+  body: 若 S 獨立，每條邊至少一端不在 S，故其補集覆蓋所有邊。反之，若 C 覆蓋所有邊，補集不能含一條完整的邊，故獨立。大小由 |S|+|C|=n 直接轉換。證書是至多 n−k 個頂點，逐邊驗證。
+  title: 正確性證明 · 中文推導
+  collapsed: false
+- kind: complexity
+  origin: explanation
+  body: 複製圖與驗證皆 O(V+E)。
+- kind: assessment
+  origin: explanation
+  body: 四點圖有三點獨立集，最小點覆蓋至多多大？
+  answer: 至多 1。此處取頂點集合的補集，圖本身不變。
+relations:
+- type: requires
+  target: independent
