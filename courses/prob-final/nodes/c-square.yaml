@@ -9,7 +9,7 @@ verification: unverified
 references:
 - source: slides-10
   page: '11'
-summary: For a random variable X,
+summary: 二階矩不小於平均數的平方，差值正好是變異數。
 blocks:
 - kind: statement
   origin: source
@@ -19,7 +19,7 @@ blocks:
     $$
     [E(X)]^2\le E(X^2)
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-10
     page: '11'

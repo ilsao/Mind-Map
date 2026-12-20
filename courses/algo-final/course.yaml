@@ -34,3 +34,5 @@ sources:
   title: 21-NP_Completeness_Handout.pdf
 - id: pdf-15
   title: 21-Partition_Subset_Sum_Knapsack_Handout.pdf
+- id: pdf-8
+  title: 17-GraphTraversal.pdf

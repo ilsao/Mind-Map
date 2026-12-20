@@ -1,0 +1,28 @@
+version: 1
+id: path-relax
+title: Path-relaxation Lemma
+type: lemma
+parent: paths
+order: 4
+status: complete
+verification: unverified
+references:
+- source: pdf-10
+  page: 2–3
+summary: 完整掃描全部邊 i 輪後，擁有至多 i 條邊最短路的頂點已正確。
+blocks:
+- kind: statement
+  origin: explanation
+  body: 完整掃描全部邊 i 輪後，擁有至多 i 條邊最短路的頂點已正確。
+  title: Lemma · Path-relaxation Lemma
+  references:
+  - source: pdf-10
+    page: 2–3
+- kind: proof
+  origin: derivation
+  body: 零輪只有 s。假設前一輪已使最短前綴正確。該前綴不會再被改善到更低，因此本輪無論邊序如何，都會用正確前驅鬆弛最後一邊。這是保證下界，不是說一次只能傳播一條邊。若整輪都沒有更新，此後輸入標記相同，亦不會更新。
+  title: 正確性證明
+  collapsed: false
+relations:
+- type: requires
+  target: relaxation

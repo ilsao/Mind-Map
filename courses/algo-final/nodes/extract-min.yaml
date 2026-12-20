@@ -1,0 +1,29 @@
+version: 1
+id: extract-min
+title: Extract-Min Lemma
+type: lemma
+parent: shortest
+order: 1
+status: complete
+verification: unverified
+references:
+- source: pdf-11
+  page: '3'
+summary: 非負權重保證尚未確定的最小標記可以定案。
+blocks:
+- kind: statement
+  origin: explanation
+  body: 假設邊權非負，已確定集合 S 的距離皆正確且出邊都已鬆弛。若 u 是集合外具有最小有限標記的點，則 $d[u]=\delta(s,u)$。
+  title: Lemma · Extract-Min Lemma
+  references:
+  - source: pdf-11
+    page: '3'
+- kind: proof
+  origin: derivation
+  body: 第一次直接取 s。之後沿通往 u 的最短路取第一個不在 S 的 y，其前一點 x 在 S。x 完成時對 y 的鬆弛已令 y 正確。由最小鍵與非負後段，有 $d[u]\le d[y]=\delta(s,y)\le\delta(s,u)$，而真實走法見證提供反向不等式。若所有鍵無限大，任何尚可達的點都應存在這樣的
+    y，故剩下皆不可達。
+  title: 正確性證明
+  collapsed: false
+relations:
+- type: requires
+  target: relaxation

@@ -9,8 +9,7 @@ verification: unverified
 references:
 - source: slides-8
   page: 60–64
-summary: 'Let X and Y be continuous independent random variables with probability density functions $f_1$ and
-  $f_2$ and '
+summary: 獨立隨機變數之和的分布可由各自的分布摺積得到。
 blocks:
 - kind: statement
   origin: source
@@ -20,7 +19,7 @@ blocks:
     $$
     g(t)=\int f_1(x)f_2(t-x)\,dx,\quad G(t)=\int f_1(x)F_2(t-x)\,dx
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-8
     page: 60–64
@@ -30,6 +29,15 @@ blocks:
     p_X(x)p_Y(t-x)$。
   title: 證明與條件
   collapsed: false
+- kind: assessment
+  origin: derivation
+  body: 兩個獨立速率 $\lambda$ 的指數變數之和有何分布？
+  title: 例題 · 指數等待時間相加
+  answer: 對 $t\ge0$，積分範圍是 0 至 t，被積函數為常數 $\lambda^2e^{-\lambda t}$。密度為 $\lambda^2te^{-\lambda t}$，CDF 為 $1-(1+\lambda
+    t)e^{-\lambda t}$。負值處二者皆為零。
+  references:
+  - source: slides-8
+    page: 62–64
 relations:
 - type: requires
   target: d8-6

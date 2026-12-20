@@ -1,0 +1,28 @@
+version: 1
+id: triangle
+title: 三角不等式
+type: lemma
+parent: paths
+order: 2
+status: complete
+verification: unverified
+references:
+- source: pdf-10
+  page: 1–2
+summary: 沿最短路走到一條邊的起點再走該邊，提供終點距離的上界。
+blocks:
+- kind: statement
+  origin: explanation
+  body: 對有有限最短距離的 u、v 與邊 $(u,v)$，有 $\delta(s,v)\le\delta(s,u)+w(u,v)$。
+  title: Lemma · 三角不等式
+  references:
+  - source: pdf-10
+    page: 1–2
+- kind: proof
+  origin: derivation
+  body: 取通往 u 的一條最短路再接上 (u,v)，得到通往 v 的合法走法。最短距離不會更高。若該邊是某條最短路的最後一邊，前綴也最短，否則替換前綴能使整條路變短，故此時取等號。
+  title: 正確性證明
+  collapsed: false
+relations:
+- type: requires
+  target: weighted

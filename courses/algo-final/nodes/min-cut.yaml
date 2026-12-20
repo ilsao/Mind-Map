@@ -2,7 +2,7 @@ version: 1
 id: min-cut
 title: Min Cut · 最佳性證書
 parent: flow
-order: 2
+order: 7
 type: algorithm
 summary: 從殘餘圖可達集合構造最小割。
 status: complete
@@ -11,14 +11,6 @@ references:
 - source: pdf-13
   page: 2–5
 blocks:
-- kind: explanation
-  origin: source
-  body: 'Theorem. For any feasible flow f, the following are equivalent: 1. f is a maximum flow. 2. The residual
-    graph Gf contains no s–t path. 3. There exists an s–t cut (S, T) such that |f | = c(S, T).'
-  references:
-  - source: pdf-13
-    page: 2–5
-  title: Handout · 原文
 - kind: pseudocode
   origin: explanation
   body: |-
@@ -30,18 +22,6 @@ blocks:
         return (S,T), sum(c[u,v] for original edges S→T)
     ```
   title: Pseudocode · 虛擬碼
-- kind: proof
-  origin: source
-  body: |-
-    Proof of (1) ⇒ (2). If an augmenting path existed, the augmentation lemma would produce a feasible flow of strictly larger value, contradicting maximality of the flow value. Proof of (2) ⇒ (3). Let S be the set of vertices reachable from s in Gf, and let T = V \ S. Since no augmenting path exists, t ∈ T. By definition of reachability, no positive-capacity residual arc goes from S to T.
-
-    - For every original edge e from S to T, its forward residual capacity is zero: otherwise its endpoint in T would be reachable. Hence f (e) = c(e).
-
-    - For every original edge e from T to S, its reverse residual capacity is zero, for the same reason. Hence f (e) = 0.
-  references:
-  - source: pdf-13
-    page: 2–5
-  title: Correctness proof · 講義原文
 - kind: proof
   origin: derivation
   body: |-
@@ -64,6 +44,30 @@ blocks:
   origin: explanation
   body: 若有容量 8 的割和流值 8 的可行流，還要跑增廣嗎？
   answer: 不用，弱對偶已證明兩者都是最佳解。
+- kind: explanation
+  origin: source
+  body: 'Theorem. For any feasible flow f, the following are equivalent: 1. f is a maximum flow. 2. The residual
+    graph Gf contains no s–t path. 3. There exists an s–t cut (S, T) such that |f | = c(S, T).'
+  references:
+  - source: pdf-13
+    page: 2–5
+  title: Handout · 原文
+  collapsed: true
+- kind: proof
+  origin: source
+  body: |-
+    Proof of (1) ⇒ (2). If an augmenting path existed, the augmentation lemma would produce a feasible flow of strictly larger value, contradicting maximality of the flow value. Proof of (2) ⇒ (3). Let S be the set of vertices reachable from s in Gf, and let T = V \ S. Since no augmenting path exists, t ∈ T. By definition of reachability, no positive-capacity residual arc goes from S to T.
+
+    - For every original edge e from S to T, its forward residual capacity is zero: otherwise its endpoint in T would be reachable. Hence f (e) = c(e).
+
+    - For every original edge e from T to S, its reverse residual capacity is zero, for the same reason. Hence f (e) = 0.
+  references:
+  - source: pdf-13
+    page: 2–5
+  title: 附錄 · 講義證明
+  collapsed: true
 relations:
+- type: requires
+  target: weak-duality
 - type: requires
   target: max-flow

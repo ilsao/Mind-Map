@@ -1,0 +1,36 @@
+version: 1
+id: relaxation
+title: 鬆弛操作
+type: lemma
+parent: paths
+order: 3
+status: complete
+verification: unverified
+references:
+- source: pdf-10
+  page: 1–2
+summary: 經由已知走法和一條邊更新距離上界與前驅。
+blocks:
+- kind: statement
+  origin: explanation
+  body: |-
+    初始化 $d[s]=0$，其餘為無限大。若 u 的估計有限且經它可嚴格改善 v，就更新距離和前驅。有限標記始終是實際走法的權重。
+    $$
+    d[v]\gets\min\{d[v],d[u]+w(u,v)\}
+    $$
+  title: Lemma · 鬆弛操作
+  references:
+  - source: pdf-10
+    page: 1–2
+- kind: proof
+  origin: derivation
+  body: 初始零由空路徑見證。每次成功鬆弛都是在 u 的見證路徑後接一邊，因此永不低於最短距離。若 u 已正確且該邊屬最短路，鬆弛後 v 不大於真距離，結合下界即得相等。只在嚴格改善時更改前驅，避免同權反覆覆寫。
+  title: 正確性證明
+  collapsed: false
+- kind: assessment
+  origin: explanation
+  body: 為什麼鬆弛不能把標記降到真實距離以下？
+  answer: 有限標記始終等於一條合法走法的權重，最短距離是所有走法權重的下確界。
+relations:
+- type: requires
+  target: triangle

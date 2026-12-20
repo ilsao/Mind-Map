@@ -9,8 +9,7 @@ verification: unverified
 references:
 - source: slides-9
   page: 33–34
-summary: Let $X_{(1)}$ be the smallest value, $X_{(2)}$ be the second smallest value, and, in general, $X_{(k)}$
-  be the
+summary: 將觀測值由小到大排序，取固定名次作為新的隨機變數。
 blocks:
 - kind: definition
   origin: source
@@ -20,13 +19,21 @@ blocks:
     $$
     X_{(1)}\le X_{(2)}\le\cdots\le X_{(n)}
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-9
     page: 33–34
 - kind: insight
   origin: explanation
   body: 本節取連續 iid 樣本，平手機率為零。括號表示排名，沒有括號表示抽樣次序。例：原序列 8、2、5 中，第二次抽到 2，第二小卻是 5。
+- kind: assessment
+  origin: derivation
+  body: 如何以排名表示最早抵達、第 k 件故障、全距、中程數與中位數？
+  title: 例題 · 最早抵達與樣本中位數
+  answer: 最早抵達為 $X_{(1)}$，累積 k 件損壞時停機的時間為 $X_{(k)}$。全距為最大減最小，中程數為兩者平均。樣本數 2i+1 的中位數是第 i+1 小，2i 時為第 i 與 i+1 小的平均。
+  references:
+  - source: slides-9
+    page: 35–36
 relations:
 - type: requires
   target: d9-5

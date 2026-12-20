@@ -9,7 +9,7 @@ verification: unverified
 references:
 - source: slides-8
   page: 18–20
-summary: The joint distribution function of X and Y
+summary: 聯合分布函數累計指定點左下方的機率，可用容斥算矩形機率。
 blocks:
 - kind: definition
   origin: source
@@ -19,7 +19,7 @@ blocks:
     $$
     F(x,y)=P(X\le x,Y\le y)
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-8
     page: 18–20

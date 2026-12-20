@@ -9,8 +9,7 @@ verification: unverified
 references:
 - source: slides-8
   page: '61'
-summary: Let $f_1$ and $f_2$ be two probability density functions. Then the function g(t) defined below is called
-  the c
+summary: 把總和拆成兩個可能的加數，對所有拆法加總或積分。
 blocks:
 - kind: definition
   origin: source
@@ -20,7 +19,7 @@ blocks:
     $$
     (f_1*f_2)(t)=\int_{-\infty}^{\infty} f_1(x)f_2(t-x)\,dx
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-8
     page: '61'

@@ -1,0 +1,28 @@
+version: 1
+id: settled-tree
+title: Dijkstra 前驅樹
+type: theorem
+parent: shortest
+order: 3
+status: complete
+verification: unverified
+references:
+- source: pdf-11
+  page: '4'
+summary: 即使有零權重邊，Dijkstra 在嚴格改善時所寫的前驅邊，仍形成涵蓋所有可達點的最短路徑樹。
+blocks:
+- kind: statement
+  origin: explanation
+  body: 即使有零權重邊，Dijkstra 在嚴格改善時所寫的前驅邊，仍形成涵蓋所有可達點的最短路徑樹。
+  title: Theorem · Dijkstra 前驅樹
+  references:
+  - source: pdf-11
+    page: '4'
+- kind: proof
+  origin: derivation
+  body: 每個前驅在更新當時已確定，被更新的頂點尚未確定。因此沿前驅回走，確定順序嚴格遞減，不須假設距離嚴格遞減。鏈終止於 s。最後一次鬆弛保證等式 $d[v]=d[\pi[v]]+w(\pi[v],v)$，逐邊相加得到整條路的權重。
+  title: 正確性證明
+  collapsed: false
+relations:
+- type: requires
+  target: extract-min

@@ -1,8 +1,8 @@
 version: 1
 id: floyd
 title: Floyd–Warshall
-parent: paths
-order: 3
+parent: shortest
+order: 5
 type: algorithm
 summary: 允許負邊，求所有點對的最短距離。
 status: complete
@@ -11,18 +11,6 @@ references:
 - source: pdf-12
   page: 1–5
 blocks:
-- kind: explanation
-  origin: source
-  body: After stage k, D[i,j] equals the minimum weight of any i-to-j path whose internal vertices belong to
-    {1,…,k}. At stage 0, no internal vertices are allowed, so only direct edges and zero-length paths are represented.
-    The recurrence follows from a two-case analysis. A path whose internal vertices belong to {1,…,k} either
-    avoids k, or uses k as an internal vertex. In the latter case, a shortest such path can be chosen simple
-    because there is no negative cycle; it visits k at most once. Splitting at k gives two subpaths whose internal
-    vertices belong to {1,…,k−1}.
-  references:
-  - source: pdf-12
-    page: 1–5
-  title: Handout · 原文
 - kind: pseudocode
   origin: source
   body: |-
@@ -46,26 +34,6 @@ blocks:
   - source: pdf-12
     page: 1–5
 - kind: proof
-  origin: source
-  body: Base case (k=0). With no permitted internal vertices, a path is either the empty path (i=j, weight
-    0) or a single edge (i,j). The initialization stores exactly the minimum weight among these possibilities;
-    if no edge exists, it stores infinity. Inductive step. Assume the invariant holds after stage k−1. Consider
-    an i-to-j path whose internal vertices belong to {1,…,k}. If it does not use k internally, its best weight
-    is D(k−1)[i,j]. Otherwise, choose a minimum-weight such path with no repeated vertices, possible when there
-    is no negative cycle. It visits k at most once. Split it at k into i-to-k and k-to-j subpaths. Both have
-    internal vertices in {1,…,k−1}; by induction their minimum weights are D(k−1)[i,k] and D(k−1)[k,j]. Conversely,
-    concatenating paths represented by these two entries gives a valid i-to-j walk whose internal vertices
-    are in {1,…,k}. Thus the recurrence considers exactly the two cases and yields the optimum. By induction,
-    after stage n all vertices are allowed as internal vertices, and hence D[i,j]=δ(i,j) for every pair (i,j),
-    provided there is no negative-weight cycle. In-place implementation note During phase k, in the absence
-    of negative cycles, D[k,k]=0. Thus an update through k cannot strictly improve D[i,k] or D[k,j] (it only
-    adds D[k,k]=0). The values used on the right-hand side therefore remain the phase-(k−1) values, so the
-    in-place triple loop correctly implements the recurrence.
-  references:
-  - source: pdf-12
-    page: 1–5
-  title: Correctness proof · 講義原文
-- kind: proof
   origin: derivation
   body: |-
     初始取最輕直達邊、空路徑或無限大。令 $D_k(i,j)$ 限定中繼點只能來自前 k 點。無負環時可選簡單最短路，故第 k 點不用或恰用一次。後者拆成兩段，各段只用前 k−1 點。
@@ -84,6 +52,48 @@ blocks:
   origin: explanation
   body: A→B=3、B→C=−2、C→D=4、A→D=10。依 A,B,C,D 處理，何時改善 A→D？
   answer: B 階段得到 A→C=1，C 階段把 A→D 從 10 降至 5。
+- kind: example
+  origin: explanation
+  body: 以 A、B、C、D 為順序。邊 AB=3、AD=10、BC=−2、CD=4、DB=1。B 階段改善 AC=1、DC=−1，C 階段改善 AD=5、BD=2，D 階段改善 CB=5。最終各列為 (0,3,1,5)、(∞,0,−2,2)、(∞,5,0,4)、(∞,1,−1,0)。
+  title: 課堂例題與延伸分析
+  references:
+  - source: pdf-12
+    page: 2–3
+- kind: explanation
+  origin: source
+  body: After stage k, D[i,j] equals the minimum weight of any i-to-j path whose internal vertices belong to {1,…,k}.
+    At stage 0, no internal vertices are allowed, so only direct edges and zero-length paths are represented.
+    The recurrence follows from a two-case analysis. A path whose internal vertices belong to {1,…,k} either avoids
+    k, or uses k as an internal vertex. In the latter case, a shortest such path can be chosen simple because
+    there is no negative cycle; it visits k at most once. Splitting at k gives two subpaths whose internal vertices
+    belong to {1,…,k−1}.
+  references:
+  - source: pdf-12
+    page: 1–5
+  title: Handout · 原文
+  collapsed: true
+- kind: proof
+  origin: source
+  body: Base case (k=0). With no permitted internal vertices, a path is either the empty path (i=j, weight 0)
+    or a single edge (i,j). The initialization stores exactly the minimum weight among these possibilities; if
+    no edge exists, it stores infinity. Inductive step. Assume the invariant holds after stage k−1. Consider an
+    i-to-j path whose internal vertices belong to {1,…,k}. If it does not use k internally, its best weight is
+    D(k−1)[i,j]. Otherwise, choose a minimum-weight such path with no repeated vertices, possible when there is
+    no negative cycle. It visits k at most once. Split it at k into i-to-k and k-to-j subpaths. Both have internal
+    vertices in {1,…,k−1}; by induction their minimum weights are D(k−1)[i,k] and D(k−1)[k,j]. Conversely, concatenating
+    paths represented by these two entries gives a valid i-to-j walk whose internal vertices are in {1,…,k}. Thus
+    the recurrence considers exactly the two cases and yields the optimum. By induction, after stage n all vertices
+    are allowed as internal vertices, and hence D[i,j]=δ(i,j) for every pair (i,j), provided there is no negative-weight
+    cycle. In-place implementation note During phase k, in the absence of negative cycles, D[k,k]=0. Thus an update
+    through k cannot strictly improve D[i,k] or D[k,j] (it only adds D[k,k]=0). The values used on the right-hand
+    side therefore remain the phase-(k−1) values, so the in-place triple loop correctly implements the recurrence.
+  references:
+  - source: pdf-12
+    page: 1–5
+  title: 附錄 · 講義證明
+  collapsed: true
 relations:
 - type: requires
-  target: matrix
+  target: floyd-stage
+- type: contrasts_with
+  target: dijkstra

@@ -1,0 +1,28 @@
+version: 1
+id: graph-decision
+title: Clique、Independent Set 與 Vertex Cover
+type: definition
+parent: np
+order: 5
+status: complete
+verification: unverified
+references:
+- source: pdf-14
+  page: 3–4
+summary: 給定簡單無向圖。Clique 問能否找到至少 k 點兩兩相鄰；Independent Set 問至少 k 點兩兩不相鄰；Vertex Cover 問至多 q 點使每條邊至少一端入選。
+blocks:
+- kind: definition
+  origin: explanation
+  body: 給定簡單無向圖。Clique 問能否找到至少 k 點兩兩相鄰；Independent Set 問至少 k 點兩兩不相鄰；Vertex Cover 問至多 q 點使每條邊至少一端入選。
+  title: Definition · Clique、Independent Set 與 Vertex Cover
+  references:
+  - source: pdf-14
+    page: 3–4
+- kind: insight
+  origin: derivation
+  body: 前兩題可截取恰 k 點為證書，檢查點互異且每對滿足條件。點覆蓋驗證時逐邊查端點，並檢查集合大小。空集合是 k=0 的合法證書。若 k 大於頂點數，前兩題直接為 NO。
+  title: 解讀與例子
+  collapsed: false
+relations:
+- type: requires
+  target: complexity-classes

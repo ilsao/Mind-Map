@@ -2,7 +2,7 @@ version: 1
 id: max-flow
 title: Ford–Fulkerson · Max Flow
 parent: flow
-order: 1
+order: 6
 type: algorithm
 summary: 沿增廣路推送瓶頸流量，反向弧可撤銷先前的分配。
 status: complete
@@ -11,16 +11,6 @@ references:
 - source: pdf-13
   page: 3–7
 blocks:
-- kind: explanation
-  origin: source
-  body: |-
-    A natural approach is to send additional flow along an s–t path whenever possible. The difficulty is that earlier choices may have to be undone. The residual network encodes both possibilities.
-
-    Initialize every edge flow to zero. Repeatedly find an augmenting path in the residual graph and augment by its bottleneck. When no such path exists, return the current flow and the cut defined by residual reachability from s.
-  references:
-  - source: pdf-13
-    page: 3–7
-  title: Handout · 原文
 - kind: diagram
   origin: explanation
   body: |-
@@ -55,15 +45,6 @@ blocks:
   - source: pdf-13
     page: 3–7
 - kind: proof
-  origin: source
-  body: Correctness of Ford–Fulkerson. The zero flow is feasible, and each augmentation preserves feasibility.
-    If the method terminates, there is no residual s–t path. The theorem then proves that the returned flow
-    is maximum and the returned cut is minimum. Termination itself requires a separate argument.
-  references:
-  - source: pdf-13
-    page: 3–7
-  title: Correctness proof · 講義原文
-- kind: proof
   origin: derivation
   body: 對每條原邊保留正向容量 c−f 與反向容量 f。瓶頸 Δ 不超過路上每條殘餘弧的容量，因此加流或撤流均維持 0≤f≤c。內點淨流量變化為零，來源淨流出多 Δ，故始終可行。無路時用[最小割證書](#min-cut)證明最佳。整數容量使每次至少增加一，終能停止。
   title: 正確性證明 · 中文推導
@@ -75,6 +56,39 @@ blocks:
   origin: explanation
   body: 單位容量 s→a、s→b、a→b、a→t、b→t。先走 s→a→b→t，下一步？
   answer: 走 s→b→a→t，使用反向弧 b→a 撤銷原來的 a→b，流值由 1 增至 2。
+- kind: example
+  origin: explanation
+  body: 四條外圍邊容量皆為 C，中間 a→b 容量 1。交替走 s→a→b→t 及 s→b→a→t，每輪僅增 1 且中間流量反覆撤回，需 2C 輪。直接走兩條外圍路只需 2 輪。這說明任選路的界依賴數值，不是輸入位元長度的多項式。
+  title: 選路造成的時間差
+- kind: example
+  origin: explanation
+  body: Dinic 每輪 BFS 建立分層圖，再送阻塞流，讓所有本輪最短路都至少有一條飽和邊，總時間 O(V²E)。Push–relabel 允許內點暫存多餘流量，沿高度差一的弧推送；沒有可推弧時調高標籤。一般版
+    O(V²E)，簡單圖的 relabel-to-front 為 O(V³)。這些界以精確常數成本容量運算為前提。
+  title: 課堂例題與延伸分析
+  references:
+  - source: pdf-13
+    page: '7'
+- kind: explanation
+  origin: source
+  body: |-
+    A natural approach is to send additional flow along an s–t path whenever possible. The difficulty is that earlier choices may have to be undone. The residual network encodes both possibilities.
+
+    Initialize every edge flow to zero. Repeatedly find an augmenting path in the residual graph and augment by its bottleneck. When no such path exists, return the current flow and the cut defined by residual reachability from s.
+  references:
+  - source: pdf-13
+    page: 3–7
+  title: Handout · 原文
+  collapsed: true
+- kind: proof
+  origin: source
+  body: Correctness of Ford–Fulkerson. The zero flow is feasible, and each augmentation preserves feasibility.
+    If the method terminates, there is no residual s–t path. The theorem then proves that the returned flow is
+    maximum and the returned cut is minimum. Termination itself requires a separate argument.
+  references:
+  - source: pdf-13
+    page: 3–7
+  title: 附錄 · 講義證明
+  collapsed: true
 relations:
 - type: requires
-  target: bfs
+  target: augmentation

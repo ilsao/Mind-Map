@@ -1,0 +1,29 @@
+version: 1
+id: negative
+title: 可達負環判準
+type: theorem
+parent: paths
+order: 5
+status: complete
+verification: unverified
+references:
+- source: pdf-10
+  page: '3'
+summary: 完成指定輪數後若仍能改善有限距離，則存在來源可達的負環。
+blocks:
+- kind: statement
+  origin: explanation
+  body: 第 $|V|-1$ 輪之後還有可從有限標記鬆弛的邊，當且僅當存在從 s 可達的負權有向環。
+  title: Theorem · 可達負環判準
+  references:
+  - source: pdf-10
+    page: '3'
+- kind: proof
+  origin: derivation
+  body: 若無可達負環，可移除重複頂點間的非負環而不增成本。最短路可取簡單路徑，邊數至多 V−1，故所有可達點都已正確。反方向若負環可達，環上各點已有有限標記。假設沒有可改善的邊，逐邊加總 $d[v]-d[u]\le
+    w(u,v)$，左側消去為零，右側卻負，矛盾。
+  title: 正確性證明
+  collapsed: false
+relations:
+- type: requires
+  target: path-relax

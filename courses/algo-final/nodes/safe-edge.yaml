@@ -1,0 +1,28 @@
+version: 1
+id: safe-edge
+title: Safe-edge Lemma · Kruskal
+type: lemma
+parent: trees
+order: 3
+status: complete
+verification: unverified
+references:
+- source: pdf-6
+  page: 3–4
+summary: 每條被 Kruskal 接受的邊，都是當下某個分量與其餘頂點之間的輕邊。
+blocks:
+- kind: statement
+  origin: explanation
+  body: 每條被 Kruskal 接受的邊，都是當下某個分量與其餘頂點之間的輕邊。
+  title: Lemma · Safe-edge Lemma · Kruskal
+  references:
+  - source: pdf-6
+    page: 3–4
+- kind: proof
+  origin: derivation
+  body: 取一端所屬的當前分量 C。若存在更輕的跨割邊，它早已被處理。當時分量只會更小，所以其端點當時也分離，必被接受。之後分量只合併，該邊不可能仍跨割，矛盾。反過來，被拒絕的邊與已接受路徑形成環，任何保留目前森林的生成樹都不能再放它。
+  title: 正確性證明
+  collapsed: false
+relations:
+- type: requires
+  target: cut

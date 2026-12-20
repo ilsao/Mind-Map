@@ -1,30 +1,24 @@
 version: 1
 id: np
-title: NP-Completeness
+title: NP 完全性與圖歸約
+order: 10
 type: topic
-order: 6
-summary: 正確選擇歸約方向，證明 iff、編碼長度及 NP 成員資格
 status: complete
 verification: unverified
-references:
-- source: pdf-14
-  page: '2'
+summary: 從 CNF-SAT 到 3-SAT，再到 Clique、Independent Set 和 Vertex Cover。每一步都要證明 YES 當且僅當 YES。
 blocks:
 - kind: explanation
-  origin: source
-  body: Recipe for proving B NP-complete. (1) Show B ∈ NP by giving a verifier. (2) Choose a known NP-complete
-    problem A. (3) Construct a polynomial-time transformation f from A to B. (4) Prove both implications of
-    the YES-instance equivalence. Since every NP problem reduces to A, transitivity proves that B is NP-hard.
-    The required direction is A ≤p B, not B ≤p A.
-  references:
-  - source: pdf-14
-    page: '2'
-- kind: insight
   origin: explanation
   body: |-
-    P 是可在多項式時間決定的問題，NP 的 YES 實例有多項式長度、可在多項式時間驗證的證書。若每個 NP 問題皆可多項式歸約到 B，B 為 NP-hard。再證明 B ∈ NP，才是 NP-complete。
+    從 CNF-SAT 到 3-SAT，再到 Clique、Independent Set 和 Vertex Cover。每一步都要證明 YES 當且僅當 YES。
 
-    3-SAT 問每個子句有三個文字的合取式是否可滿足。證書是變數賦值。以下從已知 NP-complete 的 3-SAT 出發。
-
-    - [3-SAT → Clique](#clique) → [Independent Set](#independent) → [Vertex Cover](#cover)
-    - [3-SAT → Subset Sum](#subset-sum) → [Partition 與 Knapsack](#partition)
+    1. [Decision、P、NP 與 Certificate](#complexity-classes)
+    2. [Many-one Reduction、NP-hard 與 NP-complete](#reduction)
+    3. [Literal、Clause、CNF 與 3-SAT](#sat)
+    4. [CNF-SAT → 3-SAT](#three-sat)
+    5. [Clique、Independent Set 與 Vertex Cover](#graph-decision)
+    6. [3-SAT → Clique](#clique)
+    7. [Clique → Independent Set](#independent)
+    8. [Independent Set → Vertex Cover](#cover)
+    9. [決策與最佳化](#optimization)
+  title: 本章讀法與內容

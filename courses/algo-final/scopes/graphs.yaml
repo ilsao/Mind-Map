@@ -1,0 +1,63 @@
+version: 1
+id: graphs
+title: 圖論複習
+description: 練習走訪、選邊、路徑與網路流。
+objectives:
+- title: Kruskal 與並查集
+  nodes:
+  - mst
+  - cut
+  - safe-edge
+  - size-rank
+  - union-find
+  - kruskal
+- title: 圖走訪與 DFS
+  nodes:
+  - graph
+  - layers
+  - queue
+  - bfs
+  - predecessor
+  - active
+  - dfs
+  - parenthesis
+  - white-path
+  - edges
+- title: DAG、SCC 與割點
+  nodes:
+  - dag
+  - topological
+  - kahn
+  - condensation
+  - scc
+  - low
+  - root-cut
+  - child-cut
+  - bcc
+- title: 加權圖與 Bellman–Ford
+  nodes:
+  - weighted
+  - triangle
+  - relaxation
+  - path-relax
+  - negative
+  - bellman
+- title: Dijkstra 與 Floyd–Warshall
+  nodes:
+  - extract-min
+  - dijkstra
+  - settled-tree
+  - floyd-stage
+  - floyd
+  - reconstruct
+- title: 最大流與最小割
+  nodes:
+  - network
+  - cut-flow
+  - weak-duality
+  - residual
+  - augmentation
+  - max-flow
+  - min-cut
+  - integrality
+  - edmonds

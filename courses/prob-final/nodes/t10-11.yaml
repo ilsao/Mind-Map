@@ -9,8 +9,7 @@ verification: unverified
 references:
 - source: slides-10
   page: '46'
-summary: Let $B_1,\ldots,B_n$ be a partition of the sample space of an experiment with $P(B_i)>0$. Let X be a
-  random va
+summary: 用有限個互斥且完備的事件分組，依各組機率加權條件平均。
 blocks:
 - kind: statement
   origin: source
@@ -20,7 +19,7 @@ blocks:
     $$
     E(X)=\sum_{i=1}^n E(X\mid B_i)P(B_i)
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-10
     page: '46'

@@ -9,14 +9,13 @@ verification: unverified
 references:
 - source: slides-8
   page: '34'
-summary: 'Let X and Y be independent random variables. Then for the real-valued functions $g:\mathbb R\to\mathbb
-  R$ and '
+summary: 對兩個獨立變數分別作可測變換，所得變數仍獨立。
 blocks:
 - kind: statement
   origin: source
   body: Let X and Y be independent random variables. Then for the real-valued functions $g:\mathbb R\to\mathbb
     R$ and $h:\mathbb R\to\mathbb R$, $g(X)$ and $h(Y)$ are also independent random variables.
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-8
     page: '34'

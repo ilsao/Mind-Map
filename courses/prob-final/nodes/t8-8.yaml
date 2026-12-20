@@ -9,8 +9,7 @@ verification: unverified
 references:
 - source: slides-8
   page: 55–56
-summary: Let X and Y be continuous random variables with joint probability density function $f(x,y)$. Let $h_1$
-  and $h_
+summary: 先求反函數及變換後的區域，再用逆變換的 Jacobian 絕對值修正密度。
 blocks:
 - kind: statement
   origin: source
@@ -20,7 +19,7 @@ blocks:
     $$
     g(u,v)=\begin{cases} f(w_1,w_2)\left|\frac{\partial(x,y)}{\partial(u,v)}\right| &(u,v)\in Q\\0&\text{elsewhere}\end{cases}
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-8
     page: 55–56
@@ -29,6 +28,22 @@ blocks:
   body: 對 Q 內任意可測區域 C，其機率等於原密度在逆像上的積分。套用二重積分變數代換，面積元素變為 $|w_{1u}w_{2v}-w_{1v}w_{2u}|\,du\,dv$。因對所有 C 成立，積分核就是聯合密度。若非一對一，須分支後加總。
   title: 證明與條件
   collapsed: false
+- kind: assessment
+  origin: derivation
+  body: X、Y 獨立且為速率 1 的指數分布。令 U=X+Y，V=X/Y，求聯合密度。
+  title: 例題 · 兩個指數變數的和與比值
+  answer: 反解 $x=uv/(1+v),y=u/(1+v)$，支撐為 u、v 皆正。反向行列式為 $-u/(1+v)^2$。代入得 $ue^{-u}/(1+v)^2$，兩因子各積為 1，故和與比值獨立。
+  references:
+  - source: slides-8
+    page: 57–58
+- kind: assessment
+  origin: derivation
+  body: X、Y 獨立均勻於 (0,1)。令 $\theta=2\pi X,R=\sqrt{-2\log Y}$。證明 $U=R\cos\theta,V=R\sin\theta$ 獨立標準常態。
+  title: 例題 · Box–Muller · 補證
+  answer: $P(R>r)=e^{-r^2/2}$，故徑向密度為 $re^{-r^2/2}$，角度獨立均勻。極座標正向 Jacobian 為 r，除以 r 得平面密度 $e^{-(u^2+v^2)/2}/(2\pi)$，即兩個標準常態密度的乘積。極點與角度切線為零測集。投影片略去此證明。
+  references:
+  - source: slides-8
+    page: '59'
 relations:
 - type: requires
   target: d8-3

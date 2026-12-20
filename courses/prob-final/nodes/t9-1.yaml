@@ -9,7 +9,7 @@ verification: unverified
 references:
 - source: slides-9
   page: '12'
-summary: Let $X_1,\ldots,X_n$ be jointly discrete random variables with the joint probability mass function $p(x_1,\ldo
+summary: 離散變數族相互獨立，恰好等價於整張聯合機率表可以分解成邊際乘積。
 blocks:
 - kind: statement
   origin: source
@@ -19,7 +19,7 @@ blocks:
     $$
     p(\mathbf x)=\prod_{i=1}^n p_{X_i}(x_i)
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-9
     page: '12'

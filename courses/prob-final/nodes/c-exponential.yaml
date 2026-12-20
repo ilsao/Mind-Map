@@ -9,7 +9,9 @@ verification: unverified
 references:
 - source: slides-9
   page: 22–24
-summary: If $X_1,\ldots,X_n$ are n independent exponential random variables with parameters $\lambda_1,\ldots,\lambda_n
+- source: slides-9
+  page: '22'
+summary: 獨立指數時鐘中最早響起的時間仍服從指數分布，速率等於各速率之和。
 blocks:
 - kind: statement
   origin: source
@@ -19,7 +21,7 @@ blocks:
     $$
     E[\min_i X_i]=1/\sum_i\lambda_i
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-9
     page: 22–24
@@ -28,6 +30,14 @@ blocks:
   body: 對 $t\ge0$，全部壽命超過 t 的機率是 $\prod_i e^{-\lambda_it}=e^{-t\sum_i\lambda_i}$。最小值的存活函數因此是指數型，積分得到均值。此處速率可不同。
   title: 證明與條件
   collapsed: false
+- kind: insight
+  origin: explanation
+  body: 設 $\Lambda=\sum_i\lambda_i$，第一次失效就停止。由存活函數取負導數可得 $f_T(t)=\Lambda e^{-\Lambda t}$（$t\ge0$），負時間密度為零。兩個元件速率分別為每小時
+    2 和 3 時，平均壽命是 0.2 小時，即 12 分鐘。
+  title: 串聯系統的失效密度
+  references:
+  - source: slides-9
+    page: '22'
 relations:
 - type: requires
   target: d9-2

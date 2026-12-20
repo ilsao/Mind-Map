@@ -9,7 +9,7 @@ verification: unverified
 references:
 - source: slides-10
   page: 7–8
-summary: Let N be a discrete random variable with set of possible values $\{1,2,3,\ldots\}$.
+summary: 正整數隨機變數的期望等於所有正整數門檻的尾機率總和。
 blocks:
 - kind: statement
   origin: source
@@ -19,7 +19,7 @@ blocks:
     $$
     E(N)=\sum_{i=1}^\infty P(N\ge i)
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-10
     page: 7–8
@@ -28,6 +28,14 @@ blocks:
   body: 在結果 N=n 上，指標 $\mathbf1_{\{N\ge i\}}$ 恰好前 n 個為 1。因此逐點有 $N=\sum_{i\ge1}\mathbf1_{\{N\ge i\}}$。非負性允許以單調收斂交換無窮和與期望。每個指標的期望即事件機率。
   title: 證明與條件
   collapsed: false
+- kind: assessment
+  origin: derivation
+  body: 非負連續變數如何使用尾和公式？
+  title: 例題 · 連續尾積分
+  answer: 逐點有 $X=\int_0^\infty\mathbf1_{\{X>t\}}dt$。由 Tonelli 交換期望與積分即得 $E(X)=\int_0^\infty P(X>t)dt$。
+  references:
+  - source: slides-10
+    page: '8'
 relations:
 - type: requires
   target: c-expect

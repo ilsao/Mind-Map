@@ -11,15 +11,6 @@ references:
 - source: pdf-0
   page: 4–10
 blocks:
-- kind: explanation
-  origin: source
-  body: A classic solution to this problem is to schedule the activities based on the Earliest Deadline First
-    (EDF) principle. 1. Consider the activities in sorted order of their finish times, and schedule the activities
-    whenever possible. 2. Output the schedule.
-  references:
-  - source: pdf-0
-    page: 4–10
-  title: Slides · 原文
 - kind: pseudocode
   origin: explanation
   body: |-
@@ -42,3 +33,24 @@ blocks:
   origin: explanation
   body: 若每個活動有不同收益，仍正確嗎？
   answer: 不一定。兩個相接活動各值 1，跨越兩者的活動值 5，最早結束會錯過收益 5。
+- kind: example
+  origin: explanation
+  body: 活動 i 佔用半開區間 $[s_i,f_i)$，兩活動相容當且僅當前者完成時間不晚於後者起點，或順序相反。目標是選最多件。最早開始可能選到橫跨整段的長活動；最短活動也可能橫跨兩個本可相接的活動，例如 [0,3)、[3,6)
+    和 [2,4)。
+  title: 課堂例題與延伸分析
+  references:
+  - source: pdf-0
+    page: 4–10
+- kind: explanation
+  origin: source
+  body: A classic solution to this problem is to schedule the activities based on the Earliest Deadline First
+    (EDF) principle. 1. Consider the activities in sorted order of their finish times, and schedule the activities
+    whenever possible. 2. Output the schedule.
+  references:
+  - source: pdf-0
+    page: 4–10
+  title: Slides · 原文
+  collapsed: true
+relations:
+- type: requires
+  target: greedy-choice

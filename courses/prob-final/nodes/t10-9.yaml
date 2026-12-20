@@ -9,8 +9,7 @@ verification: unverified
 references:
 - source: slides-10
   page: '43'
-summary: Let B be an arbitrary event and X be a discrete random variable with possible set of values A. If X is
-  a conti
+summary: 把條件期望套在事件的指示變數上，得到全機率公式。
 blocks:
 - kind: statement
   origin: source
@@ -20,7 +19,7 @@ blocks:
     $$
     \begin{aligned}P(B)&=\sum_{x\in A}P(B\mid X=x)P(X=x)\\P(B)&=\int_{\mathbb R}P(B\mid X=x)f_X(x)\,dx\end{aligned}
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-10
     page: '43'
@@ -29,6 +28,15 @@ blocks:
   body: 取事件 B 的指標 I，則 $E(I)=P(B)$ 且 $E(I\mid X=x)=P(B\mid X=x)$。先條件於 X 再取期望，離散時用加總，連續時對 X 的密度積分。兩列公式分屬不同情形。
   title: 證明與條件
   collapsed: false
+- kind: assessment
+  origin: derivation
+  body: X、Y 為獨立指數等待時間，速率分別是 $\lambda,\mu$。求 X 先到的機率與先到時的條件分布。
+  title: 例題 · Remark 10.2、10.3 · 指數競賽
+  answer: 給定 X=x，Y 仍未到的機率是 $e^{-\mu x}$，乘 X 密度積分得到 $\lambda/(\lambda+\mu)$。將 $\lambda e^{-(\lambda+\mu)x}$ 除以這個機率，得速率
+    $\lambda+\mu$ 的指數密度，平均 $1/(\lambda+\mu)$。
+  references:
+  - source: slides-10
+    page: 41–44
 relations:
 - type: requires
   target: t10-6

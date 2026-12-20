@@ -9,8 +9,7 @@ verification: unverified
 references:
 - source: slides-8
   page: '23'
-summary: Let S be a subset of the plane with area $A(S)$. A point is said to be randomly selected from S if for
-  any sub
+summary: 均勻選點時，事件的機率等於事件區域占總面積的比例。
 blocks:
 - kind: definition
   origin: source
@@ -20,13 +19,21 @@ blocks:
     $$
     f(x,y)=\frac{\mathbf1_S(x,y)}{A(S)}
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-8
     page: '23'
 - kind: insight
   origin: explanation
   body: 須有有限正面積。若在單位正方形內均勻選點，兩人到達時間差不超過 a 的機率為 $1-(1-a)^2$，因為補集是兩個直角三角形，其中 $0\le a\le1$。
+- kind: assessment
+  origin: derivation
+  body: 兩人各自獨立均勻地在 30 分鐘內到達，相差不超過 10 分鐘的機率？
+  title: 例題 · 相約吃早午餐
+  answer: 樣本空間面積為 900。失敗區域為兩個直角邊長 20 的三角形，面積合計 400，答案 $1-400/900=5/9$。
+  references:
+  - source: slides-8
+    page: '24'
 relations:
 - type: requires
   target: d8-3

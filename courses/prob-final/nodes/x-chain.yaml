@@ -9,7 +9,7 @@ verification: unverified
 references:
 - source: slides-9
   page: 28–31
-summary: The relationship established in Example 9.6 can be generalized to n continuous random variables.
+summary: 依序乘上每個變數在前面變數已知時的條件密度，還原聯合密度。
 blocks:
 - kind: definition
   origin: source
@@ -19,13 +19,21 @@ blocks:
     $$
     f(\mathbf x)=f_1(x_1)\prod_{i=2}^nf_{i\mid1,\ldots,i-1}(x_i\mid x_1,\ldots,x_{i-1})
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-9
     page: 28–31
 - kind: insight
   origin: explanation
   body: 把每個條件密度寫成前 i 個變數的聯合密度除以前 i−1 個的聯合密度。分母為正時相鄰因子逐一消去。獨立時各條件密度才簡化成個別邊際。
+- kind: assessment
+  origin: derivation
+  body: X 均勻於 (0,1)，已知 X 後分別獨立從 (0,X) 和 (X,1) 抽 Y 與 Z。
+  title: 例題 · 依序抽樣
+  answer: 連乘三個條件密度，在 $0<y<x<z<1$ 上得 $1/[x(1-x)]$，其餘為 0。分別積掉 y 和 z，長度正好消掉兩個分母，確認正規化。
+  references:
+  - source: slides-9
+    page: 29–31
 relations:
 - type: requires
   target: x-dens-cond

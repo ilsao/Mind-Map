@@ -8,8 +8,19 @@ verification: unverified
 references:
 - source: slides-10
   page: 3–26
-summary: 10.1 期望與共變異數
+summary: 本節涵蓋期望的線性、有限和與無窮和、尾和公式、Cauchy–Schwarz Inequality、二階矩下界、Covariance、線性組合的變異數、多變量變異數公式、樣本平均的期望與變異數。
 blocks:
 - kind: explanation
   origin: explanation
-  body: 先判斷是期望還是變異數。期望可以直接用線性；變異數則需檢查交叉項。抽樣平均數的變異數會縮小，關鍵在於不同觀測值之間的共變異數為零。
+  body: |-
+    先判斷是期望還是變異數。期望可以直接用線性；變異數則需檢查交叉項。抽樣平均數的變異數會縮小，關鍵在於不同觀測值之間的共變異數為零。
+
+    1. [Theorem 10.1 · 期望的線性](#t10-1)
+    2. [Corollary · 有限和與無窮和](#c-expect)
+    3. [Theorem 10.2 · 尾和公式](#t10-2)
+    4. [Theorem 10.3 · Cauchy–Schwarz Inequality](#t10-3)
+    5. [Corollary · 二階矩下界](#c-square)
+    6. [Definition 10.1 · Covariance](#d10-1)
+    7. [Theorem 10.4 · 線性組合的變異數](#t10-4)
+    8. [多變量變異數公式](#c-var)
+    9. [Lemma 10.1 · 樣本平均的期望與變異數](#l10-1)

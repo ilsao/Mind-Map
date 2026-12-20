@@ -9,8 +9,7 @@ verification: unverified
 references:
 - source: slides-8
   page: '4'
-summary: Let X and Y have joint probability mass function $p(x,y)$. Let A be the set of possible values of X and
-  B be t
+summary: 固定要保留的座標，沿另一座標加總聯合機率。
 blocks:
 - kind: definition
   origin: source
@@ -20,13 +19,30 @@ blocks:
     $$
     p_X(x)=\sum_{y\in B}p(x,y),\qquad p_Y(y)=\sum_{x\in A}p(x,y)
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-8
     page: '4'
 - kind: insight
   origin: explanation
   body: 固定 X 的值，事件 $X=x$ 分割成所有 $X=x,Y=y$。因此要消掉 Y 就沿 Y 方向加總。兩個邊際通常無法反推出聯合分布。
+- kind: assessment
+  origin: derivation
+  body: 公平骰得 X 後擲 X 次公平硬幣，反面數為 Y，如何求三個 PMF？
+  title: 例題 · 骰子決定擲幣次數
+  answer: $p_X(x)=1/6$，$1\le x\le6$。固定 x 後 $Y\mid X=x$ 服從二項分布，故 $p(x,y)=\binom xy/(6\cdot2^x)$，$0\le y\le x$。對
+    x 從 $\max(1,y)$ 到 6 加總即為 $p_Y(y)$。
+  references:
+  - source: slides-8
+    page: '7'
+- kind: assessment
+  origin: derivation
+  body: $p(x,y)=x(x+y)/70$，x 取 1 至 3，y 取 3、4。求兩個平均。
+  title: 例題 · 由邊際算平均
+  answer: 加總 y 得 $p_X(x)=x^2/35+x/10$。加總 x 得 $p_Y(y)=1/5+3y/35$。分別以 x、y 加權，得到 $E(X)=17/7$、$E(Y)=124/35$。
+  references:
+  - source: slides-8
+    page: 8–9
 relations:
 - type: requires
   target: d8-1

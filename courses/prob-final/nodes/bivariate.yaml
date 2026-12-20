@@ -8,7 +8,7 @@ verification: unverified
 references:
 - source: slides-8
   page: 3–27
-summary: 8.1 雙變量聯合分布
+summary: 本節涵蓋聯合機率質量函數、邊際機率質量函數、離散函數的期望、聯合機率密度函數、邊際機率密度、聯合分布函數、平面上的均勻選點、連續函數的期望、期望可加性。
 blocks:
 - kind: explanation
   origin: explanation
@@ -16,3 +16,13 @@ blocks:
     先畫出可能取值的區域，再決定加總或積分的上下限。算邊際分布時固定要保留的變數。算 $E[h(X,Y)]$ 時直接用聯合分布加權。
 
     例如 $0<y<x<1$ 上密度為 2，固定 x 時 $0<y<x$，所以 $f_X(x)=2x$。固定 y 時 $y<x<1$，所以 $f_Y(y)=2(1-y)$。
+
+    1. [Definition 8.1 · 聯合機率質量函數](#d8-1)
+    2. [Definition 8.2 · 邊際機率質量函數](#d8-2)
+    3. [Theorem 8.1 · 離散函數的期望](#t8-1)
+    4. [Definition 8.3 · 聯合機率密度函數](#d8-3)
+    5. [Definition 8.4 · 邊際機率密度](#d8-4)
+    6. [Joint CDF · 聯合分布函數](#x-cdf)
+    7. [Definition 8.5 · 平面上的均勻選點](#d8-5)
+    8. [Theorem 8.2 · 連續函數的期望](#t8-2)
+    9. [Corollary · 期望可加性](#c-linear)

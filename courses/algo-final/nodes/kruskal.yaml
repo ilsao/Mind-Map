@@ -1,8 +1,8 @@
 version: 1
 id: kruskal
 title: Kruskal · Minimum Spanning Tree
-parent: greedy
-order: 5
+parent: trees
+order: 6
 type: algorithm
 summary: 依邊權遞增選取不產生環的邊。
 status: complete
@@ -11,18 +11,6 @@ references:
 - source: pdf-6
   page: 1–4
 blocks:
-- kind: explanation
-  origin: source
-  body: |-
-    Kruskal’s algorithm repeatedly takes the lightest edge that can be added without creating a cycle. 1. The greedy idea Start with the empty forest A = ∅. Process the edges in nondecreasing order of weight. When an edge e = (u, v) is considered:
-
-    - if u and v lie in different components of (V, A), add e;
-
-    - otherwise skip e, because adding it would create a cycle. Kruskal’s invariant. At every step, A is a forest. Each accepted edge merges exactly two components of this forest.
-  references:
-  - source: pdf-6
-    page: 1–4
-  title: Handout · 原文
 - kind: pseudocode
   origin: source
   body: |-
@@ -43,21 +31,6 @@ blocks:
   - source: pdf-6
     page: 1–4
 - kind: proof
-  origin: source
-  body: Theorem. If G is connected, Kruskal’s algorithm returns a minimum spanning tree. We maintain two facts.
-    (i) Acyclicity. An edge is accepted only when its endpoints are in different components of the current
-    forest. Therefore each accepted edge joins two trees and cannot create a cycle. Hence A is always a forest.
-    (ii) Extendability. After every accepted edge, there exists an MST containing all edges currently in A.
-    This is true initially. If e is the next accepted edge, the safe-edge lemma and cut property show that
-    e can be added while preserving extendability to some MST. Because G is connected, Kruskal eventually joins
-    all vertices. An acyclic connected graph on |V | vertices has exactly |V | − 1 edges, so the final A is
-    a spanning tree. By (ii), some MST contains all |V | − 1 edges of A; therefore that MST is exactly A. Thus
-    A is an MST.
-  references:
-  - source: pdf-6
-    page: 1–4
-  title: Correctness proof · 講義原文
-- kind: proof
   origin: derivation
   body: |-
     維持森林 A 可延伸成某棵 MST。接受 e 時取一端所在分量為 S。任何更輕的跨割邊都應更早被接受，因為分量只合併不拆開，所以 e 是輕邊。
@@ -72,8 +45,45 @@ blocks:
   origin: explanation
   body: 相同權重會破壞交換證明嗎？
   answer: 不會。只需 w(e) ≤ w(f)，相等時可能得到不同的 MST。
+- kind: example
+  origin: explanation
+  body: 依序處理 AB(1)、BC(2)、DE(2)、BD(3)、AD(4)、BE(5)、CE(6)。前四條接受，ABC 與 DE 由 BD 相接。權重總和 8，後三條都在同一分量內，拒絕。
+  title: 課堂例題與延伸分析
+  references:
+  - source: pdf-6
+    page: '2'
+- kind: explanation
+  origin: source
+  body: |-
+    Kruskal’s algorithm repeatedly takes the lightest edge that can be added without creating a cycle. 1. The greedy idea Start with the empty forest A = ∅. Process the edges in nondecreasing order of weight. When an edge e = (u, v) is considered:
+
+    - if u and v lie in different components of (V, A), add e;
+
+    - otherwise skip e, because adding it would create a cycle. Kruskal’s invariant. At every step, A is a forest. Each accepted edge merges exactly two components of this forest.
+  references:
+  - source: pdf-6
+    page: 1–4
+  title: Handout · 原文
+  collapsed: true
+- kind: proof
+  origin: source
+  body: Theorem. If G is connected, Kruskal’s algorithm returns a minimum spanning tree. We maintain two facts.
+    (i) Acyclicity. An edge is accepted only when its endpoints are in different components of the current forest.
+    Therefore each accepted edge joins two trees and cannot create a cycle. Hence A is always a forest. (ii) Extendability.
+    After every accepted edge, there exists an MST containing all edges currently in A. This is true initially.
+    If e is the next accepted edge, the safe-edge lemma and cut property show that e can be added while preserving
+    extendability to some MST. Because G is connected, Kruskal eventually joins all vertices. An acyclic connected
+    graph on |V | vertices has exactly |V | − 1 edges, so the final A is a spanning tree. By (ii), some MST contains
+    all |V | − 1 edges of A; therefore that MST is exactly A. Thus A is an MST.
+  references:
+  - source: pdf-6
+    page: 1–4
+  title: 附錄 · 講義證明
+  collapsed: true
 relations:
 - type: requires
-  target: union-find
+  target: safe-edge
 - type: requires
-  target: matroid
+  target: graphic
+- type: requires
+  target: union-find

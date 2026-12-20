@@ -9,7 +9,7 @@ verification: unverified
 references:
 - source: slides-10
   page: '36'
-summary: Let X and Y be two random variables. Then
+summary: 對條件平均再取一次期望，會回到原本的期望。
 blocks:
 - kind: statement
   origin: source
@@ -19,7 +19,7 @@ blocks:
     $$
     E[E(X\mid Y)]=E(X)
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-10
     page: '36'
@@ -29,6 +29,14 @@ blocks:
     y)f_Y(y)$ 合成聯合密度，交換積分次序得到 $\int xf_X(x)dx$。
   title: 證明與條件
   collapsed: false
+- kind: assessment
+  origin: derivation
+  body: 路人以速率 $\lambda$ 的 Poisson 過程抵達，獨立以 p 入館。到 t 時的期望入館人數？
+  title: 例題 · 博物館入館人數
+  answer: 給定路人數 n，入館人數為 Bin(n,p)，條件平均 np。再對路人數平均得 $pE[N(t)]=p\lambda t$。
+  references:
+  - source: slides-10
+    page: '37'
 relations:
 - type: requires
   target: d10-3

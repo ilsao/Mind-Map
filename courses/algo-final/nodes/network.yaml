@@ -1,0 +1,25 @@
+version: 1
+id: network
+title: 流網路、可行流與容量
+type: definition
+parent: flow
+order: 1
+status: complete
+verification: unverified
+references:
+- source: pdf-13
+  page: '1'
+summary: 流網路以邊容量限制輸送量，中間每一點須維持流量守恆。
+blocks:
+- kind: definition
+  origin: explanation
+  body: 流網路是有向圖、相異源點 s 與匯點 t，及每條原邊的非負有限容量 c。流 f 可行需滿足兩條件：$0\le f(e)\le c(e)$，且每個非源非匯點的總流入等於總流出。
+  title: Definition · 流網路、可行流與容量
+  references:
+  - source: pdf-13
+    page: '1'
+- kind: insight
+  origin: derivation
+  body: 流值是來源淨流出，亦為匯點淨流入，因為把所有頂點的淨流出相加，每條邊正負各出現一次。求最大流就是在可行集合中使此值最大。零流一定可行，有限維封閉有界集合上線性目標取得最大值。
+  title: 解讀與例子
+  collapsed: false

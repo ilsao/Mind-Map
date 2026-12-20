@@ -9,8 +9,7 @@ verification: unverified
 references:
 - source: slides-9
   page: '19'
-summary: Let $X_1,\ldots,X_n$ be jointly continuous random variables with the joint probability density function
-  f. The
+summary: 連續變數相互獨立時，聯合密度可分解成各邊際密度的乘積，反之亦然。
 blocks:
 - kind: statement
   origin: source
@@ -20,7 +19,7 @@ blocks:
     $$
     f(\mathbf x)=\prod_{i=1}^n f_{X_i}(x_i)
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-9
     page: '19'

@@ -1,24 +1,16 @@
 version: 1
 id: matroid
 title: Matroid Theorem
-parent: greedy
-order: 1
+parent: matroids
+order: 8
 type: algorithm
 summary: 何時每組正權重都可用貪心求解？
 status: complete
 verification: unverified
 references:
 - source: pdf-0
-  page: 45–50
+  page: 45–53
 blocks:
-- kind: explanation
-  origin: source
-  body: The algorithm Weighted-Matroid computes a maximum-weight subset in 𝐼 if and only if M = (E, I) is a
-    matroid.
-  references:
-  - source: pdf-0
-    page: 45–50
-  title: Slides · 原文
 - kind: pseudocode
   origin: explanation
   body: |-
@@ -48,3 +40,25 @@ blocks:
   origin: explanation
   body: 為何圖上的 matching 不能直接套用？
   answer: 四點鏈的中間邊形成 A，兩端邊形成 B。B 較大，卻沒有一條能加入 A。
+- kind: proof
+  origin: derivation
+  body: 若已知空集可行但遺傳性失敗，取 $S\subset T$，T 可行而 S 不可行。給 S 內元素權重 2，T 中其餘元素權重 1，外部每個元素權重 $\epsilon<1/(|E|+1)$ 且正。貪心先掃完
+    S，必至少漏掉一個，之後即使收下所有其他元素也無法追上 T。這補足只在遺傳系統內證明增廣必要性時未涵蓋的情況。
+  title: 逆向證明 · 遺傳性失敗
+  references:
+  - source: pdf-0
+    page: 51–53
+  collapsed: false
+- kind: explanation
+  origin: source
+  body: The algorithm Weighted-Matroid computes a maximum-weight subset in 𝐼 if and only if M = (E, I) is a matroid.
+  references:
+  - source: pdf-0
+    page: 45–50
+  title: Slides · 原文
+  collapsed: true
+relations:
+- type: requires
+  target: rank
+- type: requires
+  target: greedy-choice

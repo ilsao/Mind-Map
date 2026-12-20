@@ -9,8 +9,7 @@ verification: unverified
 references:
 - source: slides-8
   page: '17'
-summary: Let X and Y have joint probability density function $f(x,y)$. The functions $f_X$ and $f_Y$, given by
-  (8.6) an
+summary: 對另一座標積分時，上下限取決於聯合密度的支撐區域。
 blocks:
 - kind: definition
   origin: source
@@ -20,13 +19,22 @@ blocks:
     $$
     f_X(x)=\int_{\mathbb R} f(x,y)\,dy,\quad f_Y(y)=\int_{\mathbb R} f(x,y)\,dx
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-8
     page: '17'
 - kind: insight
   origin: explanation
   body: 對直條 $X\in A$ 積分，再用 Tonelli 交換積分順序，得到 $P(X\in A)=\int_A f_X(x)dx$。同理對橫條求 Y 的密度。
+- kind: assessment
+  origin: derivation
+  body: $0\le x\le y\le1$ 上密度 $\lambda xy^2$，求常數、邊際和均值。
+  title: 例題 · 三角形支撐
+  answer: 先對 x 從 0 積到 y，再對 y 從 0 積到 1，總量為 $\lambda/10$，故常數 10。固定 x 積掉 y 得 $10x(1-x^3)/3$，反向得 $5y^4$。各自乘以座標積分，得
+    $E(X)=5/9,E(Y)=5/6$。
+  references:
+  - source: slides-8
+    page: 21–22
 relations:
 - type: requires
   target: d8-3

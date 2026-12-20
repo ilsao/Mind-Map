@@ -9,8 +9,7 @@ verification: unverified
 references:
 - source: slides-8
   page: '3'
-summary: Let X and Y be two discrete random variables defined on the same sample space. Let the sets of possible
-  values
+summary: 兩個離散變數同時取指定值的機率，構成一張總和為一的表。
 blocks:
 - kind: definition
   origin: source
@@ -20,10 +19,19 @@ blocks:
     $$
     p(x,y)\ge0,\quad\sum_{x\in A}\sum_{y\in B}p(x,y)=1
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-8
     page: '3'
 - kind: insight
   origin: explanation
   body: 每一格是兩事件交集的機率。所有格子互斥且窮盡，區域事件只加總其中的格子。若 x 或 y 不在各自值域，該格機率為零。
+- kind: assessment
+  origin: derivation
+  body: 從 90 位男性和 30 位女性教師中不放回選 5 人。男性數 X、女性數 Y 的聯合與邊際 PMF？
+  title: 例題 · 抽委員
+  answer: 只有 $x+y=5$ 的格子有質量。$p(x,y)=\binom{90}{x}\binom{30}{y}/\binom{120}5$。固定 x 時只剩 y=5−x 一項，故 $p_X(x)=p(x,5-x)$；同理
+    $p_Y(y)=p(5-y,y)$。兩者都在 0 到 5 取值。
+  references:
+  - source: slides-8
+    page: 5–6

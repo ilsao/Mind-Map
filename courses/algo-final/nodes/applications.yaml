@@ -1,0 +1,24 @@
+version: 1
+id: applications
+title: DAG、SCC 與割點
+order: 6
+type: topic
+status: complete
+verification: unverified
+summary: 先判斷有向或無向。前者利用完成時間，後者記錄子樹能回到的最早祖先。
+blocks:
+- kind: explanation
+  origin: explanation
+  body: |-
+    先判斷有向或無向。前者利用完成時間，後者記錄子樹能回到的最早祖先。
+
+    1. [DAG 與回邊的充要條件](#dag)
+    2. [Topological Sort](#topological)
+    3. [反覆移除入度零點](#kahn)
+    4. [SCC 縮圖與完成時間](#condensation)
+    5. [Strongly Connected Components](#scc)
+    6. [割點、橋、雙連通分量與 low](#low)
+    7. [Lemma 1 · DFS 根的割點條件](#root-cut)
+    8. [Lemma 2 · 非根割點與橋](#child-cut)
+    9. [Articulation Points & BCC](#bcc)
+  title: 本章讀法與內容

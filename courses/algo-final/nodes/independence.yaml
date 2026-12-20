@@ -1,0 +1,32 @@
+version: 1
+id: independence
+title: Definition 1 · Matroid 三公理
+type: definition
+parent: matroids
+order: 1
+status: complete
+verification: unverified
+references:
+- source: pdf-0
+  page: 33–42
+summary: 用空集、遺傳性與增廣性判斷獨立集合族是否為擬陣。
+blocks:
+- kind: definition
+  origin: explanation
+  body: |-
+    有限地集 E 與獨立集合族 $\mathcal I\subseteq2^E$ 構成 matroid，恰當以下三條成立。
+
+    1. $\varnothing\in\mathcal I$。
+
+    2. 遺傳性：若 A 獨立，A 的任一子集也獨立。
+
+    3. 增廣性：A、B 獨立且 $|A|>|B|$，則某個 $x\in A\setminus B$ 使 $B\cup\{x\}$ 獨立。
+  title: Definition · Definition 1 · Matroid 三公理
+  references:
+  - source: pdf-0
+    page: 33–42
+- kind: insight
+  origin: derivation
+  body: 極大獨立集稱為 base，極小相依集稱為 circuit。線性例子是向量的線性獨立。圖形例子是森林、生成森林及簡單環。對連通圖，生成樹是基底族，獨立集族包含所有森林。
+  title: 解讀與例子
+  collapsed: false

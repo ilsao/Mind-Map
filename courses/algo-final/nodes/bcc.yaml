@@ -1,8 +1,8 @@
 version: 1
 id: bcc
 title: Articulation Points & BCC
-parent: traversal
-order: 5
+parent: applications
+order: 9
 type: algorithm
 summary: 無向簡單圖的割點與雙連通分量。
 status: complete
@@ -10,16 +10,9 @@ verification: unverified
 references:
 - source: pdf-5
   page: 1–4
+- source: pdf-9
+  page: 15–20
 blocks:
-- kind: explanation
-  origin: source
-  body: Let u be a vertex in a DFS tree. 1. If u is the root, then u is an articulation point iff it has at
-    least two DFS children. 2. If u is not the root, then u is an articulation point iff it has a DFS child
-    v such that low[v] ≥ d[u].
-  references:
-  - source: pdf-5
-    page: 1–4
-  title: Handout · 原文
 - kind: pseudocode
   origin: source
   body: |-
@@ -47,22 +40,6 @@ blocks:
   - source: pdf-5
     page: 1–4
 - kind: proof
-  origin: source
-  body: Non-root case. (⇐) Suppose child v satisfies low[v] ≥ d[u]. Then no vertex in the subtree of v has
-    a back edge to a proper ancestor of u. In an undirected DFS, there are also no cross edges between different
-    DFS subtrees. Thus every path from the subtree of v to vertices above u must pass through u. Removing u
-    disconnects that subtree, so u is an articulation point. (⇒) Conversely, suppose every child v of non-root
-    u has low[v] < d[u]. Then each child subtree has a back edge to a proper ancestor of u. After removing
-    u, every such subtree can still connect upward through that back edge, and hence to the rest of the graph.
-    Therefore removing u does not disconnect the graph at u; so u is not an articulation point.  Root case.
-    The root has no ancestors. Distinct DFS child subtrees of the root cannot be joined by a non-tree edge;
-    if such an edge existed, DFS would have discovered the second subtree while exploring the first. Hence
-    the root is a cut vertex exactly when it has at least two DFS children.
-  references:
-  - source: pdf-5
-    page: 1–4
-  title: Correctness proof · 講義原文
-- kind: proof
   origin: derivation
   body: 從每個未訪點啟動 DFS。low[v] 是 v 子樹沿樹邊向下再至多走一條回邊可觸及的最早發現時刻。非根 u 的孩子 v 若 low[v] ≥ d[u]，刪掉 u 後該子樹無法回到 u 的嚴格祖先；反之每棵子樹都能繞過
     u。根則須至少兩棵子樹。每次達到分界，從堆疊彈出到 (u,v) 正好分隔不能再向上延伸的區塊。
@@ -75,6 +52,59 @@ blocks:
   origin: explanation
   body: low[v] 等於 d[u] 時，(u,v) 一定是橋嗎？
   answer: 不是。判橋需要嚴格大於，等號容許回到 u。
+- kind: proof
+  origin: derivation
+  body: 將每條樹邊與每條指向祖先的回邊各壓入一次。子節點返回時，已經封閉的更深區塊都已彈出。若 low[v] 小於 d[u]，有環跨越 u 延伸至上方，必須暫留。否則上方區塊無法越過 u，從堆疊頂彈到 (u,v)
+    為止。其間尚未分離的邊透過回邊形成的環相接，或只有一條橋。故每條邊恰屬一區塊，但割點可被多個區塊共用。
+  title: 為何邊堆疊可分離極大區塊
+  collapsed: false
+- kind: explanation
+  origin: source
+  body: Let u be a vertex in a DFS tree. 1. If u is the root, then u is an articulation point iff it has at least
+    two DFS children. 2. If u is not the root, then u is an articulation point iff it has a DFS child v such that
+    low[v] ≥ d[u].
+  references:
+  - source: pdf-5
+    page: 1–4
+  title: Handout · 原文
+  collapsed: true
+- kind: proof
+  origin: source
+  body: Non-root case. (⇐) Suppose child v satisfies low[v] ≥ d[u]. Then no vertex in the subtree of v has a back
+    edge to a proper ancestor of u. In an undirected DFS, there are also no cross edges between different DFS
+    subtrees. Thus every path from the subtree of v to vertices above u must pass through u. Removing u disconnects
+    that subtree, so u is an articulation point. (⇒) Conversely, suppose every child v of non-root u has low[v]
+    < d[u]. Then each child subtree has a back edge to a proper ancestor of u. After removing u, every such subtree
+    can still connect upward through that back edge, and hence to the rest of the graph. Therefore removing u
+    does not disconnect the graph at u; so u is not an articulation point.  Root case. The root has no ancestors.
+    Distinct DFS child subtrees of the root cannot be joined by a non-tree edge; if such an edge existed, DFS
+    would have discovered the second subtree while exploring the first. Hence the root is a cut vertex exactly
+    when it has at least two DFS children.
+  references:
+  - source: pdf-5
+    page: 1–4
+  title: 附錄 · 講義證明
+  collapsed: true
+- kind: insight
+  origin: explanation
+  body: |-
+    每個點開始時把 DFS 樹孩子數設為零。遇白色鄰點才加一，回溯時依下列條件記錄。
+
+    ~~~pseudocode
+    after DFS-BCC(v) returns to u:
+        if parent[u] != NIL and low[v] >= d[u]: mark u
+        if low[v] > d[u]: report bridge (u,v)
+    after all neighbors of u:
+        if parent[u] == NIL and children[u] >= 2: mark u
+    ~~~
+
+    等號表示可回到 u，但不能回到 u 的嚴格祖先。此時刪掉非根 u 會切斷子樹，刪掉樹邊本身卻仍有繞路。對每棵 DFS 樹分開套用根的判準。
+  title: 在同一輪搜尋標記割點與橋
+  references:
+  - source: pdf-9
+    page: 15–20
 relations:
 - type: requires
-  target: dfs
+  target: root-cut
+- type: requires
+  target: child-cut

@@ -9,8 +9,7 @@ verification: unverified
 references:
 - source: slides-10
   page: 34–35
-summary: Let X and Y be two random variables. By $E(X\mid Y)$ we mean a function of Y that is defined to be $E(X\mid
-  Y=
+summary: 先固定已知變數求平均，再把這個平均看成已知變數的函數。
 blocks:
 - kind: definition
   origin: source
@@ -20,13 +19,21 @@ blocks:
     $$
     E(X\mid Y)=g(Y),\qquad g(y)=E(X\mid Y=y)
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-10
     page: 34–35
 - kind: insight
   origin: explanation
   body: 給定特定 y 得到一個數；尚未揭露 Y 時，g(Y) 是隨機變數。零機率條件上的版本差異不改變外層期望。
+- kind: assessment
+  origin: derivation
+  body: 為何 $E[g(Y)X\mid Y]=g(Y)E[X\mid Y]$？
+  title: 例題 · 已知量移出條件期望
+  answer: 假設 X 與乘積皆可積。固定 Y=y，g(y) 是常數，可從條件密度積分或條件 PMF 加總提出。把 y 換回 Y 得幾乎處處成立的等式。
+  references:
+  - source: slides-10
+    page: '38'
 relations:
 - type: requires
   target: x-conditional

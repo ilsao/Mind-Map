@@ -1,0 +1,31 @@
+version: 1
+id: siblings
+title: Huffman · 兄弟葉交換引理
+type: lemma
+parent: greedy
+order: 4
+status: complete
+verification: unverified
+references:
+- source: pdf-0
+  page: 21–24
+summary: 若至少有兩符號，存在一棵最優前綴樹，使頻率最低的 x、y 成為最深的一對兄弟葉。
+blocks:
+- kind: statement
+  origin: explanation
+  body: 若至少有兩符號，存在一棵最優前綴樹，使頻率最低的 x、y 成為最深的一對兄弟葉。
+  title: Lemma · Huffman · 兄弟葉交換引理
+  references:
+  - source: pdf-0
+    page: 21–24
+- kind: proof
+  origin: derivation
+  body: |-
+    任取最優滿二元樹。最深葉的兄弟若為內點，便有更深的葉，矛盾。設這對深度 D 的位置放 a、b。把 x 換到 a，成本差為 $(p_x-p_a)(D-d(x))\le0$。再把剩餘最輕的 y 換到 b，同理不增；若 x 或 y 已在該處，直接保留並重命名位置。原樹最優，故兩次交換後亦最優。
+
+    將兄弟縮為重 $p_x+p_y$ 的葉 z，成本差恰為 $p_x+p_y$。若縮後非最佳，改善後再展開就會改進原樹。這也證明遞迴合併的合法性。
+  title: 正確性證明
+  collapsed: false
+relations:
+- type: requires
+  target: prefix

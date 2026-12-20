@@ -9,7 +9,7 @@ verification: unverified
 references:
 - source: slides-8
   page: '28'
-summary: Two random variables X and Y are called independent if, for any two sets A and B of real numbers,
+summary: 檢查兩變數分別落在任意可測集合中的事件是否獨立。
 blocks:
 - kind: definition
   origin: source
@@ -19,7 +19,7 @@ blocks:
     $$
     P(X\in A,Y\in B)=P(X\in A)P(Y\in B)
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-8
     page: '28'

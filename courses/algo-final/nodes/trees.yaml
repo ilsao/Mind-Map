@@ -1,0 +1,21 @@
+version: 1
+id: trees
+title: Kruskal 與並查集
+order: 3
+type: topic
+status: complete
+verification: unverified
+summary: 先用割證明選邊安全，再用代表元快速判斷是否成環。
+blocks:
+- kind: explanation
+  origin: explanation
+  body: |-
+    先用割證明選邊安全，再用代表元快速判斷是否成環。
+
+    1. [生成樹、割與輕邊](#mst)
+    2. [Cut Property · 割性質](#cut)
+    3. [Safe-edge Lemma · Kruskal](#safe-edge)
+    4. [Union–Find · Size–Rank Lemma](#size-rank)
+    5. [Disjoint Set · Union–Find](#union-find)
+    6. [Kruskal · Minimum Spanning Tree](#kruskal)
+  title: 本章讀法與內容

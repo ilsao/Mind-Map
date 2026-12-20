@@ -2,7 +2,7 @@ version: 1
 id: rod
 title: Rod Cutting
 parent: dp
-order: 1
+order: 3
 type: algorithm
 summary: 長度 i 的棒子，切賣後的最大收入。
 status: complete
@@ -11,13 +11,6 @@ references:
 - source: pdf-1
   page: 5–8
 blocks:
-- kind: explanation
-  origin: source
-  body: For any 𝑖 ≥ 0, let A(i) denote the maximum value obtainable from a rod with length 𝑖.
-  references:
-  - source: pdf-1
-    page: 5–8
-  title: Slides · 原文
 - kind: pseudocode
   origin: explanation
   body: |-
@@ -40,3 +33,29 @@ blocks:
   origin: explanation
   body: 單價表為 1、5、8、9，長度 4 的解？
   answer: 四個候選收入為 9、10、9、9，最佳切法是 2+2。
+- kind: insight
+  origin: explanation
+  body: 記錄取得最大值的第一段 k，反覆從 i 減 k 到 0。不能任意跳過負價的剩餘段，題目要求完整用完長度。
+  title: 回推實際解
+- kind: explanation
+  origin: source
+  body: For any 𝑖 ≥ 0, let A(i) denote the maximum value obtainable from a rod with length 𝑖.
+  references:
+  - source: pdf-1
+    page: 5–8
+  title: Slides · 原文
+  collapsed: true
+- kind: statement
+  origin: source
+  body: |-
+    $$
+    A(0)=0,\quad A(i)=\max_{1\le k\le i}(p_k+A(i-k))
+    $$
+  title: Recurrence · 公式重排
+  references:
+  - source: pdf-1
+    page: 5–8
+  collapsed: true
+relations:
+- type: requires
+  target: dp-formulas

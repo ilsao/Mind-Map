@@ -1,0 +1,29 @@
+version: 1
+id: exchange
+title: Theorem 1 · 生成樹交換性
+type: theorem
+parent: matroids
+order: 6
+status: complete
+verification: unverified
+references:
+- source: pdf-0
+  page: '39'
+summary: 加入一條樹外邊產生唯一環，沿環交換邊可保持連通且無環。
+blocks:
+- kind: statement
+  origin: explanation
+  body: 若 $T_1,T_2$ 為相異生成樹，對每條 $e_1\in T_1\setminus T_2$，存在 $e_2\in T_2\setminus T_1$，使 $T_1-e_1+e_2$ 仍為生成樹。
+  title: Theorem · Theorem 1 · 生成樹交換性
+  references:
+  - source: pdf-0
+    page: '39'
+- kind: proof
+  origin: derivation
+  body: 刪去 $e_1=(u,v)$ 後第一棵樹分為兩分量。第二棵樹中唯一的 u 到 v 路徑必跨越此割。取路徑上跨割的 $e_2$，它不可能屬於第一棵樹，因為後者唯一的跨割邊是 $e_1$。補上它恢復連通且不成環。由於它位於第二棵樹加入
+    $e_1$ 所成的環上，反向交換也成立。
+  title: 正確性證明
+  collapsed: false
+relations:
+- type: requires
+  target: independence

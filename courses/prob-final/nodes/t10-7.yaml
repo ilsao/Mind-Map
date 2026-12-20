@@ -9,8 +9,7 @@ verification: unverified
 references:
 - source: slides-10
   page: '39'
-summary: 'Let $X_1,X_2,\ldots$ be independent and identically distributed random variables with the finite mean
-  $E(X)$. '
+summary: 隨機項數與獨立同分布序列獨立時，平均總量等於平均項數乘單項平均。
 blocks:
 - kind: statement
   origin: source
@@ -20,7 +19,7 @@ blocks:
     $$
     E\left(\sum_{i=1}^N X_i\right)=E(N)E(X)
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-10
     page: '39'

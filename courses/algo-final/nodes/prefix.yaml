@@ -1,0 +1,25 @@
+version: 1
+id: prefix
+title: Prefix-Free Code 與成本
+type: definition
+parent: greedy
+order: 3
+status: complete
+verification: unverified
+references:
+- source: pdf-0
+  page: 16–20
+summary: 二元碼將每個符號映到一個位元串。前綴碼中，任一符號的碼都不是另一個碼的前綴。將左、右邊標記為 0、1，每個符號位於葉；葉深度就是碼長。
+blocks:
+- kind: definition
+  origin: explanation
+  body: 二元碼將每個符號映到一個位元串。前綴碼中，任一符號的碼都不是另一個碼的前綴。將左、右邊標記為 0、1，每個符號位於葉；葉深度就是碼長。
+  title: Definition · Prefix-Free Code 與成本
+  references:
+  - source: pdf-0
+    page: 16–20
+- kind: insight
+  origin: derivation
+  body: 一旦走到葉便可立即輸出符號並回到根。若頻率為 $p_x$，總成本是 $\sum_x p_x d(x)$。正頻率下只有一個子節點的內點可被縮去，使其下所有碼長減一，因此最佳樹可取滿二元樹。
+  title: 解讀與例子
+  collapsed: false

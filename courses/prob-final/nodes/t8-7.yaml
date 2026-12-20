@@ -9,8 +9,7 @@ verification: unverified
 references:
 - source: slides-8
   page: '38'
-summary: Let X and Y be jointly continuous random variables with joint probability density function $f(x,y)$.
-  Then X an
+summary: 聯合密度幾乎處處等於邊際密度的乘積，等價於獨立。
 blocks:
 - kind: statement
   origin: source
@@ -20,7 +19,7 @@ blocks:
     $$
     f(x,y)=f_X(x)f_Y(y)
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-8
     page: '38'
@@ -29,6 +28,14 @@ blocks:
   body: 乘積密度在任意矩形上的積分可分離，得到 CDF 判準。反之獨立使聯合測度為乘積測度，其密度由唯一性幾乎處處等於邊際乘積。必須把支撐集的限制一起檢查。
   title: 證明與條件
   collapsed: false
+- kind: assessment
+  origin: derivation
+  body: 均勻矩形與 $0<x<y<1$ 上密度 $8xy$，哪一組獨立？
+  title: 例題 · 矩形與三角形
+  answer: 矩形的密度 $1/(ab)$ 在兩座標區間的直積上恰等於邊際乘積。三角形的邊際為 $4x(1-x^2),4y^3$。取 $0<y<x<1$，乘積仍為正，聯合卻為零。
+  references:
+  - source: slides-8
+    page: 39–41
 relations:
 - type: requires
   target: d8-4

@@ -1,0 +1,29 @@
+version: 1
+id: condensation
+title: SCC 縮圖與完成時間
+type: lemma
+parent: applications
+order: 4
+status: complete
+verification: unverified
+references:
+- source: pdf-9
+  page: 10–13
+summary: 把互相可達的頂點縮成一點後，剩下的圖必定無環。
+blocks:
+- kind: statement
+  origin: explanation
+  body: 互相可達為等價關係，等價類是極大強連通分量。把每個 SCC 縮成一點並刪除內部邊，得到 DAG。若有跨分量邊 C→D，則 $\max_{u\in C}f[u]>\max_{v\in D}f[v]$。
+  title: Lemma · SCC 縮圖與完成時間
+  references:
+  - source: pdf-9
+    page: 10–13
+- kind: proof
+  origin: derivation
+  body: 若縮圖有環，沿環所有分量互達，違反極大性。先發現 C 時，從該點有白路徑到 C 和 D 全部頂點，所以根比 D 全部晚完成。先發現 D 時，因 D 不能回到 C，該次呼叫先完成 D 才會發現 C。反轉所有邊同時反轉路徑，互達關係不變，因此兩趟可用同一組
+    SCC。
+  title: 正確性證明
+  collapsed: false
+relations:
+- type: requires
+  target: white-path

@@ -9,7 +9,7 @@ verification: unverified
 references:
 - source: slides-10
   page: '26'
-summary: If $X_1,\ldots,X_n$ be a random sample of size n from a distribution F with mean $\mu$ and variance $\sigma^2$
+summary: 獨立同分布樣本的平均保持母體期望，變異數縮為原來的 n 分之一。
 blocks:
 - kind: statement
   origin: source
@@ -19,7 +19,7 @@ blocks:
     $$
     E(\bar X)=\mu,\qquad\operatorname{Var}(\bar X)=\frac{\sigma^2}{n}
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-10
     page: '26'

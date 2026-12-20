@@ -1,0 +1,35 @@
+version: 1
+id: mst
+title: 生成樹、割與輕邊
+type: definition
+parent: trees
+order: 1
+status: complete
+verification: unverified
+references:
+- source: pdf-6
+  page: '1'
+- source: pdf-0
+  page: 56–57
+summary: 在連通無向圖中找出總權重最小的生成樹。
+blocks:
+- kind: definition
+  origin: explanation
+  body: 給定連通無向加權圖。生成樹是涵蓋所有頂點的連通無環子圖，含 $|V|-1$ 條邊。MST 使邊權總和最小。割 $(S,V\setminus S)$ 的跨割邊兩端在不同側，權重最小者稱輕邊。
+  title: Definition · 生成樹、割與輕邊
+  references:
+  - source: pdf-6
+    page: '1'
+- kind: insight
+  origin: derivation
+  body: 若目前森林 A 沒有任何跨割邊，稱此割尊重 A。安全邊 e 的定義是存在某棵 MST 包含 $A\cup\{e\}$。同權時不要求每棵 MST 都包含 e。
+  title: 解讀與例子
+  collapsed: false
+- kind: insight
+  origin: explanation
+  body: 森林是圖擬陣的獨立集，連通圖的生成樹是它的基底，每個基底恰有 $|V|-1$ 條邊。求最大權重時由大到小選邊，直到成樹。求最小權重時，取嚴格大於最大邊權的 C，改以 $C-w(e)$ 為權。基底的總新權重為
+    $(|V|-1)C-w(T)$，所以最大化新權重等價於最小化原權重。
+  title: 最小與最大生成樹
+  references:
+  - source: pdf-0
+    page: 56–57

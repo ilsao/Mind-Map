@@ -3,40 +3,107 @@ id: final
 title: 演算法期末
 description: 依手寫考點編排，含附件延伸練習。
 objectives:
-- title: 證明貪心選擇，從 Matroid 到 Kruskal
+- title: 貪心選擇與編碼
   nodes:
-  - matroid
+  - greedy-choice
   - activity
+  - prefix
+  - siblings
   - huffman
+- title: Matroid 與排程
+  nodes:
+  - independence
+  - bases
+  - circuit
+  - rank
+  - graphic
+  - exchange
+  - matching
+  - matroid
+  - deadline
+- title: Kruskal 與並查集
+  nodes:
+  - mst
+  - cut
+  - safe-edge
+  - size-rank
   - union-find
   - kruskal
-- title: 定義 subproblem、寫出 recurrence 與填表順序
+- title: 動態規劃
   nodes:
+  - state
+  - dp-formulas
   - rod
   - matrix
   - knapsack
   - lcs
   - bst
-- title: 手算 BFS、DFS 時戳，證明拓撲排序及 SCC
+- title: 圖走訪與 DFS
   nodes:
+  - graph
+  - layers
+  - queue
   - bfs
+  - predecessor
+  - active
   - dfs
+  - parenthesis
+  - white-path
+  - edges
+- title: DAG、SCC 與割點
+  nodes:
+  - dag
   - topological
+  - kahn
+  - condensation
   - scc
+  - low
+  - root-cut
+  - child-cut
   - bcc
-- title: 比較負權限制、鬆弛不變量與全點對 DP
+- title: 加權圖與 Bellman–Ford
   nodes:
+  - weighted
+  - triangle
+  - relaxation
+  - path-relax
+  - negative
   - bellman
-  - dijkstra
-  - floyd
-- title: 建立殘餘圖，證明 Max-Flow Min-Cut Theorem
+- title: Dijkstra 與 Floyd–Warshall
   nodes:
+  - extract-min
+  - dijkstra
+  - settled-tree
+  - floyd-stage
+  - floyd
+  - reconstruct
+- title: 最大流與最小割
+  nodes:
+  - network
+  - cut-flow
+  - weak-duality
+  - residual
+  - augmentation
   - max-flow
   - min-cut
-- title: 正確選擇歸約方向，證明 iff、編碼長度及 NP 成員資格
+  - integrality
+  - edmonds
+- title: NP 完全性與圖歸約
   nodes:
+  - complexity-classes
+  - reduction
+  - sat
+  - three-sat
+  - graph-decision
   - clique
   - independent
   - cover
+  - optimization
+- title: Subset Sum 與數值歸約
+  nodes:
+  - numbers
   - subset-sum
+  - partition-to-sum
   - partition
+  - reverse-knapsack
+  - pseudo

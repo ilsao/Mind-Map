@@ -8,8 +8,20 @@ verification: unverified
 references:
 - source: slides-10
   page: 34–50
-summary: 10.3 條件期望與隨機和
+summary: 本節涵蓋條件期望、全期望定理、Wald’s Equation、隨機和的變異數、全機率公式、事件及補事件的期望分解、有限分割下的期望、條件變異數、全變異數定理、雙變量常態分布。
 blocks:
 - kind: explanation
   origin: explanation
-  body: 把條件期望視為隨機變數。先固定分組或樣本數，算完組內平均和變異數後，再對分組的機率加權。
+  body: |-
+    把條件期望視為隨機變數。先固定分組或樣本數，算完組內平均和變異數後，再對分組的機率加權。
+
+    1. [Definition 10.3 · 條件期望](#d10-3)
+    2. [Theorem 10.6 · 全期望定理](#t10-6)
+    3. [Theorem 10.7 · Wald’s Equation](#t10-7)
+    4. [Theorem 10.8 · 隨機和的變異數](#t10-8)
+    5. [Theorem 10.9 · 全機率公式](#t10-9)
+    6. [Theorem 10.10 · 事件及補事件的期望分解](#t10-10)
+    7. [Theorem 10.11 · 有限分割下的期望](#t10-11)
+    8. [條件變異數](#x-cond-var)
+    9. [Theorem 10.12 · 全變異數定理](#t10-12)
+    10. [雙變量常態分布](#x-normal)

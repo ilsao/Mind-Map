@@ -1,0 +1,28 @@
+version: 1
+id: kahn
+title: 反覆移除入度零點
+type: theorem
+parent: applications
+order: 3
+status: complete
+verification: unverified
+references:
+- source: pdf-4
+  page: '3'
+summary: 重複輸出一個入度零點並刪去其所有出邊，可在線性時間取得拓撲序；若提前沒有候選點，剩餘圖必有環。
+blocks:
+- kind: statement
+  origin: explanation
+  body: 重複輸出一個入度零點並刪去其所有出邊，可在線性時間取得拓撲序；若提前沒有候選點，剩餘圖必有環。
+  title: Theorem · 反覆移除入度零點
+  references:
+  - source: pdf-4
+    page: '3'
+- kind: proof
+  origin: derivation
+  body: 任何非空有限 DAG 都有入度零點，否則沿入邊無限回溯必重訪頂點。每次輸出時沒有未輸出的前驅，故所有邊向前。刪去點仍為 DAG，歸納完成。若有環，其首個待移除頂點永遠有環內前驅。維護入度與佇列，每點只入列一次，每邊只扣一次。
+  title: 正確性證明
+  collapsed: false
+relations:
+- type: requires
+  target: dag

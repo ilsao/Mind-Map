@@ -9,8 +9,7 @@ verification: unverified
 references:
 - source: slides-8
   page: '10'
-summary: Let $p(x,y)$ be the joint probability mass function of discrete random variables X and Y. Let A and B
-  be the s
+summary: 按每個取值組合的聯合機率加權，就能直接求函數的期望。
 blocks:
 - kind: statement
   origin: source
@@ -20,7 +19,7 @@ blocks:
     $$
     E[h(X,Y)]=\sum_{x\in A}\sum_{y\in B} h(x,y)p(x,y)
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-8
     page: '10'
@@ -29,6 +28,14 @@ blocks:
   body: 令 $Z=h(X,Y)$。把所有得到 z 的格子合併，得 $P(Z=z)=\sum_{h(x,y)=z}p(x,y)$。代入 $\sum_z zP(Z=z)$，由絕對收斂重排，每格恰好出現一次且係數為 $h(x,y)$。
   title: 證明與條件
   collapsed: false
+- kind: assessment
+  origin: derivation
+  body: $p(x,y)=2x/(11y)$，x 為 1、2，y 為 1、2、3。求 $E(XY)$。
+  title: 例題 · 乘積的期望
+  answer: 直接將每格乘上 xy，分母 y 消掉，得到 $\frac2{11}\sum_{x=1}^2\sum_{y=1}^3x^2=30/11$。同一方法取 $h=x+y$ 即得期望可加性。
+  references:
+  - source: slides-8
+    page: 11–12
 relations:
 - type: requires
   target: d8-1

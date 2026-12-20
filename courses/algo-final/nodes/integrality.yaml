@@ -1,0 +1,33 @@
+version: 1
+id: integrality
+title: Integrality Theorem 與終止性
+type: theorem
+parent: flow
+order: 8
+status: complete
+verification: unverified
+references:
+- source: pdf-13
+  page: '6'
+summary: 整數容量下存在整數最大流。由零流出發，任選增廣路都會在有限次增廣後停止。
+blocks:
+- kind: statement
+  origin: explanation
+  body: 整數容量下存在整數最大流。由零流出發，任選增廣路都會在有限次增廣後停止。
+  title: Theorem · Integrality Theorem 與終止性
+  references:
+  - source: pdf-13
+    page: '6'
+- kind: proof
+  origin: derivation
+  body: |-
+    歸納每條原邊的流為整數，所以每條殘餘弧的容量和瓶頸也為整數。正瓶頸至少為 1，弱對偶又以源割給出有限上界。停止時無增廣路，因此最佳。存在整數最優解不保證所有最優解皆整數，例如兩條等價下游分支可平分同一單位的源流。
+
+    有理容量可通分後縮放，複雜度可能極大。對無理容量任選路未必停止，甚至可能不收斂到最佳值。只要停止，最大流最小割證明仍成立。
+  title: 正確性證明
+  collapsed: false
+relations:
+- type: requires
+  target: augmentation
+- type: requires
+  target: min-cut

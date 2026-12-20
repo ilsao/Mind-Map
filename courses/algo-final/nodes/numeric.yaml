@@ -1,0 +1,21 @@
+version: 1
+id: numeric
+title: Subset Sum 與數值歸約
+order: 11
+type: topic
+status: complete
+verification: unverified
+summary: 把條件編入獨立數位。證明不進位後才能逐欄讀出解，再用位元長度估計轉換成本。
+blocks:
+- kind: explanation
+  origin: explanation
+  body: |-
+    把條件編入獨立數位。證明不進位後才能逐欄讀出解，再用位元長度估計轉換成本。
+
+    1. [三個數值決策問題](#numbers)
+    2. [3-SAT → Subset Sum](#subset-sum)
+    3. [Partition → Subset Sum](#partition-to-sum)
+    4. [Partition 與 0/1 Knapsack](#partition)
+    5. [Knapsack → Subset Sum](#reverse-knapsack)
+    6. [弱 NP 完全與偽多項式 DP](#pseudo)
+  title: 本章讀法與內容

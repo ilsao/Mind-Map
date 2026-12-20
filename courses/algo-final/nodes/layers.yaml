@@ -1,0 +1,28 @@
+version: 1
+id: layers
+title: BFS 的分層與狀態
+type: definition
+parent: traversal
+order: 2
+status: complete
+verification: unverified
+references:
+- source: pdf-2
+  page: 1–2
+summary: 依據從起點出發所需的最少邊數將頂點分層。
+blocks:
+- kind: definition
+  origin: explanation
+  body: 第 i 層 $L_i=\{v:\delta(s,v)=i\}$。初始化只將 s 設為灰色、標記零並入 FIFO。掃描到白點時立即標灰、記前驅、距離加一並入隊。
+  title: Definition · BFS 的分層與狀態
+  references:
+  - source: pdf-2
+    page: 1–2
+- kind: insight
+  origin: derivation
+  body: 例如鄰接順序產生 $L_0=\{s\}$、$L_1=\{a,b\}$、$L_2=\{c,d\}$、$L_3=\{e,f\}$。同層順序能改變前驅，不能改變最短距離。若改用堆疊，可能在較短分支展開前就沿長鏈將終點標灰。
+  title: 解讀與例子
+  collapsed: false
+relations:
+- type: requires
+  target: graph

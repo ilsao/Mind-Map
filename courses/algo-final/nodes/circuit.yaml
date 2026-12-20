@@ -1,0 +1,28 @@
+version: 1
+id: circuit
+title: Definition 3 · Circuit 消去公理
+type: definition
+parent: matroids
+order: 3
+status: complete
+verification: unverified
+references:
+- source: pdf-0
+  page: 40–42
+summary: Circuit 是非空的極小相依集。不同 circuit 不互相包含。若兩者共有元素 e，則聯集去掉 e 仍包含某個 circuit。
+blocks:
+- kind: definition
+  origin: explanation
+  body: Circuit 是非空的極小相依集。不同 circuit 不互相包含。若兩者共有元素 e，則聯集去掉 e 仍包含某個 circuit。
+  title: Definition · Definition 3 · Circuit 消去公理
+  references:
+  - source: pdf-0
+    page: 40–42
+- kind: insight
+  origin: derivation
+  body: 在無向圖中，兩個相異簡單環刪掉共邊後，留下兩條不同的端點間路徑。取第一次分歧至重新會合的一段，得到不經共邊的環。由 circuit 恢復獨立性的方法是檢查集合是否完全不含任何 circuit。
+  title: 解讀與例子
+  collapsed: false
+relations:
+- type: requires
+  target: independence

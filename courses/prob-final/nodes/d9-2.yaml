@@ -9,7 +9,7 @@ verification: unverified
 references:
 - source: slides-9
   page: '11'
-summary: A collection of random variables is called independent if all of its finite subcollections are independent.
+summary: 相互獨立要求任意聯合事件都能分解，僅檢查兩兩獨立並不足夠。
 blocks:
 - kind: definition
   origin: source
@@ -19,7 +19,7 @@ blocks:
     $$
     P\left(\bigcap_{i=1}^n\{X_i\in A_i\}\right)=\prod_{i=1}^n P(X_i\in A_i)
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-9
     page: '11'

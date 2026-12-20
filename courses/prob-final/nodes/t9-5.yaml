@@ -9,7 +9,7 @@ verification: unverified
 references:
 - source: slides-9
   page: 37–40
-summary: Let $X_{(1)},\ldots,X_{(n)}$ be the order statistics of the independent and identically distributed continuous
+summary: 第 k 小的值不超過門檻，等同至少 k 個樣本落在門檻以下或等於門檻。
 blocks:
 - kind: statement
   origin: source
@@ -19,7 +19,7 @@ blocks:
     $$
     \begin{aligned} F_k(x)&=\sum_{i=k}^n\binom ni F(x)^i[1-F(x)]^{n-i}\\ f_k(x)&=\frac{n!f(x)F(x)^{k-1}[1-F(x)]^{n-k}}{(k-1)!(n-k)!}\end{aligned}
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-9
     page: 37–40
@@ -33,6 +33,14 @@ blocks:
     Remark 9.3 取 k=1 和 n 分別得最小值 CDF $1-(1-F)^n$ 和最大值 CDF $F^n$。
   title: 證明與條件
   collapsed: false
+- kind: assessment
+  origin: derivation
+  body: 從 (0,1) 取 2n+1 個獨立均勻樣本，求中位數密度。
+  title: 例題 · 均勻樣本中位數
+  answer: 取 k=n+1、F(x)=x、f(x)=1，代入得 $\frac{(2n+1)!}{n!n!}x^n(1-x)^n$，支撐 (0,1)，即 Beta(n+1,n+1)。
+  references:
+  - source: slides-9
+    page: '41'
 relations:
 - type: requires
   target: d9-6

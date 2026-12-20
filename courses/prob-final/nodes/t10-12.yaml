@@ -9,7 +9,7 @@ verification: unverified
 references:
 - source: slides-10
   page: '48'
-summary: Theorem 10.12
+summary: 總變異數分成組內變異數的平均與組間平均值的變異數。
 blocks:
 - kind: statement
   origin: source
@@ -19,7 +19,7 @@ blocks:
     $$
     \operatorname{Var}(X)=E[\operatorname{Var}(X\mid Y)]+\operatorname{Var}(E[X\mid Y])
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-10
     page: '48'

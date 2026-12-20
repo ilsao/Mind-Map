@@ -9,8 +9,7 @@ verification: unverified
 references:
 - source: slides-8
   page: 35–36
-summary: Let X and Y be independent random variables. Then for all real-valued functions g and h, where, as usual,
-  we a
+summary: 獨立且可積時，乘積的期望等於期望的乘積。反向推論通常不成立。
 blocks:
 - kind: statement
   origin: source
@@ -20,7 +19,7 @@ blocks:
     $$
     E[g(X)h(Y)]=E[g(X)]E[h(Y)]
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-8
     page: 35–36

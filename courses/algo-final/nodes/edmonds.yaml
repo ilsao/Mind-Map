@@ -1,0 +1,33 @@
+version: 1
+id: edmonds
+title: Edmonds–Karp 與最短增廣路
+type: theorem
+parent: flow
+order: 9
+status: complete
+verification: unverified
+references:
+- source: pdf-13
+  page: 6–7
+summary: 每輪在殘餘圖以 BFS 選弧數最少的增廣路，增廣次數為 O(VE)，標準時間界 O(VE²)。
+blocks:
+- kind: statement
+  origin: explanation
+  body: 每輪在殘餘圖以 BFS 選弧數最少的增廣路，增廣次數為 O(VE)，標準時間界 O(VE²)。
+  title: Theorem · Edmonds–Karp 與最短增廣路
+  references:
+  - source: pdf-13
+    page: 6–7
+- kind: proof
+  origin: derivation
+  body: |-
+    設 d 是增廣前的 BFS 層數。所有舊弧都滿足 $d[v]\le d[u]+1$。新增的反向弧原來沿最短路逆走，層數少一，也滿足此式。沿新最短路歸納，任一頂點的新距離不減。
+
+    弧 u→v 成為瓶頸時 $d[v]=d[u]+1$。下次它能再飽和前必先使用 v→u，此時 u 的層數至少為之前的 d[u]+2。有限層數至多 V−1，故每弧最多 O(V) 次作瓶頸。每次至少飽和一弧，乘以每輪搜尋成本得到時間界，忽略孤立點。
+  title: 正確性證明
+  collapsed: false
+relations:
+- type: requires
+  target: bfs
+- type: requires
+  target: augmentation

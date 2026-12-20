@@ -2,7 +2,7 @@ version: 1
 id: huffman
 title: Huffman Coding
 parent: greedy
-order: 3
+order: 5
 type: algorithm
 summary: 最小化前綴碼的加權碼長。
 status: complete
@@ -10,14 +10,9 @@ verification: unverified
 references:
 - source: pdf-0
   page: 19–25
+- source: pdf-0
+  page: 26–31
 blocks:
-- kind: explanation
-  origin: source
-  body: The Huffman code is constructed by the following greedy algorithm.
-  references:
-  - source: pdf-0
-    page: 19–25
-  title: Slides · 原文
 - kind: pseudocode
   origin: explanation
   body: |-
@@ -41,3 +36,41 @@ blocks:
   origin: explanation
   body: 頻率 2、3、7 的加權碼長？
   answer: 合併 2+3=5，再合併 5+7=12，總成本 5+12=17。
+- kind: example
+  origin: explanation
+  body: 頻率 5、9、12、13、16、45。每輪取最小兩者，合併成本分別是 14、25、30、55、100，總和 224。每次合併讓子樹中的葉都加深一層，所以合併成本總和就是編碼長度。固定三位元編碼需 300
+    位元。
+  title: 課堂例題與延伸分析
+  references:
+  - source: pdf-0
+    page: 25–31
+- kind: explanation
+  origin: source
+  body: The Huffman code is constructed by the following greedy algorithm.
+  references:
+  - source: pdf-0
+    page: 19–25
+  title: Slides · 原文
+  collapsed: true
+- kind: insight
+  origin: explanation
+  body: |-
+    每次合併把較小者放左邊，左邊標 0，右邊標 1。沿根到葉讀碼。
+
+    |字元|頻率|碼字|位元總數|
+    |---|---:|---|---:|
+    |a|45|0|45|
+    |b|13|101|39|
+    |c|12|100|36|
+    |d|16|111|48|
+    |e|9|1101|36|
+    |f|5|1100|20|
+
+    例如 01011100 先讀 0 抵達 a，回根讀 101 抵達 b，再讀 1100 得 f。左右標籤互換只改碼字，不改葉深或總成本。
+  title: 從合併樹讀回碼字
+  references:
+  - source: pdf-0
+    page: 26–31
+relations:
+- type: requires
+  target: siblings

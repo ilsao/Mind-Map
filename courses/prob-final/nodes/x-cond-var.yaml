@@ -9,8 +9,7 @@ verification: unverified
 references:
 - source: slides-10
   page: '47'
-summary: Let X and Y be two given random variables. Define the new random variable $\operatorname{Var}(X\mid Y)$
-  by
+summary: 給定資訊後，以條件平均作為中心計算剩餘的平方偏差。
 blocks:
 - kind: definition
   origin: source
@@ -20,7 +19,7 @@ blocks:
     $$
     \operatorname{Var}(X\mid Y)=E[(X-E(X\mid Y))^2\mid Y]
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-10
     page: '47'

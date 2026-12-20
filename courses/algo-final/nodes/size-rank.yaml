@@ -1,0 +1,26 @@
+version: 1
+id: size-rank
+title: Union–Find · Size–Rank Lemma
+type: lemma
+parent: trees
+order: 4
+status: complete
+verification: unverified
+references:
+- source: pdf-7
+  page: 2–4
+summary: 按秩合併時，根的秩每增加一，所代表的最小集合大小就翻倍。
+blocks:
+- kind: statement
+  origin: explanation
+  body: 按秩合併時，秩為 r 的根至少代表 $2^r$ 個元素。非根的父節點秩嚴格更大。
+  title: Lemma · Union–Find · Size–Rank Lemma
+  references:
+  - source: pdf-7
+    page: 2–4
+- kind: proof
+  origin: derivation
+  body: 初始 singleton 的秩為零、大小為 1。不同秩合併時較小秩掛到較大秩，根秩不變且集合變大。兩個 r 秩根合併才會升秩，大小至少翻倍。壓縮路徑只改變父指標，不改集合與秩。故最高秩至多 $\lfloor\log_2
+    n\rfloor$，單次 Find 最壞為 O(log n)。
+  title: 正確性證明
+  collapsed: false

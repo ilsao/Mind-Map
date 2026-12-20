@@ -1,0 +1,31 @@
+version: 1
+id: cut
+title: Cut Property · 割性質
+type: theorem
+parent: trees
+order: 2
+status: complete
+verification: unverified
+references:
+- source: pdf-6
+  page: 2–3
+summary: 若森林 A 可延伸成 MST，割尊重 A，則任一跨越該割的輕邊 e 對 A 都安全。
+blocks:
+- kind: statement
+  origin: explanation
+  body: 若森林 A 可延伸成 MST，割尊重 A，則任一跨越該割的輕邊 e 對 A 都安全。
+  title: Theorem · Cut Property · 割性質
+  references:
+  - source: pdf-6
+    page: 2–3
+- kind: proof
+  origin: derivation
+  body: 取一棵包含 A 的 MST T。若 e 已在其中便完成。否則 T 加 e 形成唯一環，環跨割後還必須再跨回來。取另一條跨割邊 f。割尊重 A 保證 f 不在 A。刪 f 保持連通、消去環，權重差 $w(e)-w(f)\le0$。因
+    T 已最優，新樹同樣最優。
+  title: 正確性證明
+  collapsed: false
+relations:
+- type: requires
+  target: mst
+- type: requires
+  target: exchange

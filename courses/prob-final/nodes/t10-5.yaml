@@ -9,7 +9,7 @@ verification: unverified
 references:
 - source: slides-10
   page: 30–31
-summary: 'For random variables X and Y with correlation coefficient $\rho(X,Y)$, $-1\le\rho(X,Y)\le1$. With probability '
+summary: 相關係數介於負一與一之間，取端點時幾乎必然存在仿射關係。
 blocks:
 - kind: statement
   origin: source
@@ -19,7 +19,7 @@ blocks:
     $$
     |\rho|=1\iff Y=aX+b\ \text{a.s.},\quad a\ne0
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-10
     page: 30–31
@@ -29,6 +29,15 @@ blocks:
     $Y=aX+b$，共變異數為 $a\sigma_X^2$ 且 $\sigma_Y=|a|\sigma_X$，故相關係數為 a 的正負號。
   title: 證明與條件
   collapsed: false
+- kind: assessment
+  origin: derivation
+  body: 單位方形上的密度為 x+y，求相關係數。
+  title: 例題 · 是否完全線性？
+  answer: 積分得 $E(X)=E(Y)=7/12$，$E(XY)=1/3$，$E(X^2)=E(Y^2)=5/12$。共變異數為 −1/144，各變異數為 11/144，故 $\rho=-1/11$。絕對值不為
+    1，沒有幾乎必然的仿射關係。
+  references:
+  - source: slides-10
+    page: 32–33
 relations:
 - type: requires
   target: l10-2

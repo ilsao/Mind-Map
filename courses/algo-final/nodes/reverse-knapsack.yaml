@@ -1,0 +1,35 @@
+version: 1
+id: reverse-knapsack
+title: Knapsack → Subset Sum
+type: theorem
+parent: numeric
+order: 5
+status: complete
+verification: unverified
+references:
+- source: pdf-15
+  page: 4–5
+summary: 用沒有進位的數位表示每一件物品選或不選，再把重量上限與未選收益上限改寫成等式。
+blocks:
+- kind: statement
+  origin: explanation
+  body: 用沒有進位的數位表示每一件物品選或不選，再把重量上限與未選收益上限改寫成等式。
+  title: Theorem · Knapsack → Subset Sum
+  references:
+  - source: pdf-15
+    page: 4–5
+- kind: proof
+  origin: derivation
+  body: |-
+    記 $U=\sum_i w_i,V=\sum_i v_i$。若 K>V，輸出固定 NO；否則 $R=V-K$。取 $B=4(1+W+U+V)$。每件物品建 $p_i=B^{i+1}+w_i$ 和 $q_i=B^{i+1}+Bv_i$，分別表示選、不選。加入不超過 W 的所有二次冪作重量補數，以及不超過 R 的所有二次冪乘 B 作收益補數。上限為零則不加。目標為 $\sum_{i=1}^n B^{i+1}+BR+W$。
+
+    所有數全選時物品欄最多 2，重量欄至多 U+2W，收益欄至多 V+2R，均小於 B。因此逐欄相等。可行背包選對應的 p、q，再用二進位補足重量差 $W-\sum_{i\in I}w_i$ 與未選收益差 $R-\sum_{i\notin I}v_i$ 即命中。
+
+    反向每個物品欄恰為 1，故 p、q 恰選一個。補數非負迫使重量不超過 W，未選收益不超過 R，故所選收益至少 K。共 $2n+O(\log(W+1)+\log(R+1))$ 個數，每個長 $O((n+2)\log B)$ 位元，故為多項式歸約。
+  title: 正確性證明
+  collapsed: false
+relations:
+- type: requires
+  target: numbers
+- type: requires
+  target: subset-sum

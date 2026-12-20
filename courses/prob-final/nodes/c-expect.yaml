@@ -9,7 +9,7 @@ verification: unverified
 references:
 - source: slides-10
   page: 4–6
-summary: Let $X_1,\ldots,X_n$ be random variables on the same sample space. Then
+summary: 從有限和推至無窮和前，先確認非負性或絕對可積條件。
 blocks:
 - kind: statement
   origin: source
@@ -19,7 +19,7 @@ blocks:
     $$
     E(X_1+\cdots+X_n)=E(X_1)+\cdots+E(X_n)
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-10
     page: 4–6

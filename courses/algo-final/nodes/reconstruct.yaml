@@ -1,0 +1,31 @@
+version: 1
+id: reconstruct
+title: 全點對路徑還原與負環
+type: theorem
+parent: shortest
+order: 6
+status: complete
+verification: unverified
+references:
+- source: pdf-12
+  page: '5'
+summary: 利用對角線識別負環並判斷受影響的點對，再還原有限最短路。
+blocks:
+- kind: statement
+  origin: explanation
+  body: 若結束後存在 $D[k,k]<0$，圖中有負環。對可到 k 且從 k 可達的點對，經該環的路徑成本無下界。
+  title: Theorem · 全點對路徑還原與負環
+  references:
+  - source: pdf-12
+    page: '5'
+- kind: proof
+  origin: derivation
+  body: |-
+    對角負值見證一條負閉走法，拆成簡單環後至少一個為負。反向有負環時，取一個環點為起終點；按最大內部編號遞迴分段，演算法至遲在最後一輪產生不高於該環的成本，故對角變負。
+
+    無負環時為每條直達邊記 next[i,j]=j，若透過 k 嚴格改善則設 next[i,j]=next[i,k]。回推時反覆從 i 跳至 next[i,j] 直到 j。不可達或成本無界的點對不回推。
+  title: 正確性證明
+  collapsed: false
+relations:
+- type: requires
+  target: floyd-stage

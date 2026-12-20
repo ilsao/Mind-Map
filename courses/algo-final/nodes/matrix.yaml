@@ -2,7 +2,7 @@ version: 1
 id: matrix
 title: Matrix Chain Multiplication
 parent: dp
-order: 2
+order: 4
 type: algorithm
 summary: 矩陣 i 的尺寸為 pᵢ × pᵢ₊₁，最小化純量乘法次數。
 status: complete
@@ -11,14 +11,6 @@ references:
 - source: pdf-1
   page: 16–20
 blocks:
-- kind: explanation
-  origin: source
-  body: For any ℓ, 𝑟 with 1 ≤ ℓ ≤ 𝑟 ≤ 𝑛, let m(ℓ, r) denote the minimum number of multiplications required
-    by 𝑀ℓ × 𝑀ℓ+1 × ⋯ × 𝑀𝑟.
-  references:
-  - source: pdf-1
-    page: 16–20
-  title: Slides · 原文
 - kind: pseudocode
   origin: explanation
   body: |-
@@ -44,3 +36,37 @@ blocks:
   origin: explanation
   body: 尺寸序列 10、30、5、60，哪個先乘？
   answer: (AB)C 成本 1500+3000=4500；A(BC) 成本 9000+18000=27000。
+- kind: insight
+  origin: explanation
+  body: 記錄分割 k，遞迴輸出左右括號。子鏈結果分別是 $p_l\times p_{k+1}$ 與 $p_{k+1}\times p_{r+1}$，中間維度不可偏一位。
+  title: 回推實際解
+- kind: example
+  origin: explanation
+  body: 尺寸為 13、5、89、3、34。先算第 2、3 個矩陣花 1335，再與第 1 個相乘花 195，最後乘第 4 個花 1326，合計 2856。若先算第 3、4 個，再從右向左合併，成本 9078+15130+2210=26418。
+  title: 課堂例題與延伸分析
+  references:
+  - source: pdf-1
+    page: 13–15
+- kind: explanation
+  origin: source
+  body: For any ℓ, 𝑟 with 1 ≤ ℓ ≤ 𝑟 ≤ 𝑛, let m(ℓ, r) denote the minimum number of multiplications required by
+    𝑀ℓ × 𝑀ℓ+1 × ⋯ × 𝑀𝑟.
+  references:
+  - source: pdf-1
+    page: 16–20
+  title: Slides · 原文
+  collapsed: true
+- kind: statement
+  origin: source
+  body: |-
+    $$
+    m(i,i)=0,\quad m(l,r)=\min_{l\le k<r}\{m(l,k)+m(k+1,r)+p_l p_{k+1}p_{r+1}\}
+    $$
+  title: Recurrence · 公式重排
+  references:
+  - source: pdf-1
+    page: 16–20
+  collapsed: true
+relations:
+- type: requires
+  target: dp-formulas

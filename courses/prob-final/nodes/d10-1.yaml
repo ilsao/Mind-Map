@@ -9,7 +9,9 @@ verification: unverified
 references:
 - source: slides-10
   page: 13–18
-summary: Let X and Y be jointly distributed random variables. The covariance of X and Y is defined by
+- source: slides-10
+  page: 12–18
+summary: 量化兩個變數相對各自平均值的偏差是否傾向同方向變動。
 blocks:
 - kind: definition
   origin: source
@@ -19,7 +21,7 @@ blocks:
     $$
     \operatorname{Cov}(X,Y)=E[(X-E(X))(Y-E(Y))]
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-10
     page: 13–18
@@ -27,6 +29,30 @@ blocks:
   origin: explanation
   body: 展開得 $E(XY)-E(X)E(Y)$。共變異數對稱、雙線性，加常數不變，且 $\operatorname{Cov}(X,X)=\operatorname{Var}(X)$。若 X 均勻於 (−1,1)，取
     $Y=X^2$，由奇函數積分為零可知兩者不相關，但 Y 已由 X 決定。
+- kind: assessment
+  origin: derivation
+  body: 系統壽命 X 與零件壽命 Y 在 $0\le x\le y$ 有密度 $e^{-y/7}/49$。求平均剩餘壽命與共變異數。
+  title: 例題 · 系統和零件壽命
+  answer: 取 $Z=Y-X$，新密度為 $(e^{-x/7}/7)(e^{-z/7}/7)$，故 X、Z 為兩個獨立平均 7 的指數變數。$E(Y-X)=7$，$E(Y)=14$，$E(XY)=98+49=147$，共變異數為
+    $147-7\cdot14=49$。
+  references:
+  - source: slides-10
+    page: 19–22
+- kind: insight
+  origin: explanation
+  body: |-
+    共變異數為正表示同向偏差的加權貢獻較大，負值表示反向偏差占優勢，零表示不相關。把兩個線性組合各自減去其平均值，常數消去，再展開乘積並逐項取期望。
+
+    $$
+    \operatorname{Cov}\!\left(\sum_i a_i X_i,\sum_j b_j Y_j\right)
+    =\sum_i\sum_j a_i b_j\operatorname{Cov}(X_i,Y_j).
+    $$
+
+    取單位方向 $(a,b)$，投影 $aX+bY$ 的變異數為 $a^2\sigma_X^2+2ab\operatorname{Cov}(X,Y)+b^2\sigma_Y^2$。沿兩條對角線取值，兩者的變異數相差兩倍共變異數。
+  title: 沿不同方向觀察變異
+  references:
+  - source: slides-10
+    page: 12–18
 relations:
 - type: requires
   target: t10-3

@@ -1,22 +1,20 @@
 version: 1
 id: greedy
-title: 貪心法與最小生成樹
-type: topic
+title: 貪心選擇與編碼
 order: 1
-summary: 證明貪心選擇，從 Matroid 到 Kruskal
+type: topic
 status: complete
 verification: unverified
-references:
-- source: pdf-0
-  page: '13'
+summary: 如何把任一最佳解換成包含貪心選擇的最佳解？
 blocks:
 - kind: explanation
-  origin: source
-  body: For the greedy choices made by the algorithm up to any moment, there always exists an optimal solution
-    that takes the same set of decisions.
-  references:
-  - source: pdf-0
-    page: '13'
-- kind: insight
   origin: explanation
-  body: 要證明一次選擇安全，先假設有一個最佳解沒有採用它。找出可以換掉的元素，檢查可行性和總權重。先看 [Matroid](#matroid) 的抽象條件，再用 [Kruskal](#kruskal) 的割實作這個想法。
+  body: |-
+    如何把任一最佳解換成包含貪心選擇的最佳解？
+
+    1. [Greedy Choice 與最佳子結構](#greedy-choice)
+    2. [Activity Selection](#activity)
+    3. [Prefix-Free Code 與成本](#prefix)
+    4. [Huffman · 兄弟葉交換引理](#siblings)
+    5. [Huffman Coding](#huffman)
+  title: 本章讀法與內容

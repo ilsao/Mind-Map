@@ -8,8 +8,18 @@ verification: unverified
 references:
 - source: slides-8
   page: 28–54
-summary: 8.2 獨立與條件分布
+summary: 本節涵蓋獨立的事件定義、CDF 的獨立判準、PMF 的獨立判準、獨立變數的函數、獨立時乘積的期望、密度的獨立判準、條件 PMF 與條件期望、條件密度與條件期望。
 blocks:
 - kind: explanation
   origin: explanation
-  body: 獨立性決定聯合分布能否拆成邊際的乘積。條件分布則是先限制在給定的切面，再用該切面的總質量重新正規化。
+  body: |-
+    獨立性決定聯合分布能否拆成邊際的乘積。條件分布則是先限制在給定的切面，再用該切面的總質量重新正規化。
+
+    1. [獨立的事件定義](#x-independent)
+    2. [Theorem 8.3 · CDF 的獨立判準](#t8-3)
+    3. [Theorem 8.4 · PMF 的獨立判準](#t8-4)
+    4. [Theorem 8.5 · 獨立變數的函數](#t8-5)
+    5. [Theorem 8.6 · 獨立時乘積的期望](#t8-6)
+    6. [Theorem 8.7 · 密度的獨立判準](#t8-7)
+    7. [條件 PMF 與條件期望](#x-conditional)
+    8. [條件密度與條件期望](#x-dens-cond)

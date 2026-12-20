@@ -1,0 +1,28 @@
+version: 1
+id: residual
+title: 殘餘網路與增廣路
+type: definition
+parent: flow
+order: 4
+status: complete
+verification: unverified
+references:
+- source: pdf-13
+  page: '3'
+summary: 每一原邊 e=(u,v) 產生兩條帶原邊身分的殘餘弧。正向容量 c(e)−f(e) 表示還能增加的量，反向容量 f(e) 表示能撤回的量。只沿正容量弧搜尋。
+blocks:
+- kind: definition
+  origin: explanation
+  body: 每一原邊 e=(u,v) 產生兩條帶原邊身分的殘餘弧。正向容量 c(e)−f(e) 表示還能增加的量，反向容量 f(e) 表示能撤回的量。只沿正容量弧搜尋。
+  title: Definition · 殘餘網路與增廣路
+  references:
+  - source: pdf-13
+    page: '3'
+- kind: insight
+  origin: derivation
+  body: 增廣路為殘餘圖中一條 s 到 t 的簡單路徑。瓶頸 Δ 是其最小殘餘容量。若原圖本來就有雙向邊，某條邊的反向弧和另一條的正向弧必須分清，否則更新錯誤。
+  title: 解讀與例子
+  collapsed: false
+relations:
+- type: requires
+  target: network

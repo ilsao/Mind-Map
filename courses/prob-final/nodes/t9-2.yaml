@@ -9,8 +9,7 @@ verification: unverified
 references:
 - source: slides-9
   page: '13'
-summary: 'If h is a function of n variables from $\mathbb R^n$ to $\mathbb R$, then $Y=h(X_1,\ldots,X_n)$ is a
-  discrete '
+summary: 枚舉可能的取值向量，以聯合機率加權計算函數的平均。
 blocks:
 - kind: statement
   origin: source
@@ -20,7 +19,7 @@ blocks:
     $$
     E(Y)=\sum_{x_1\in A_1}\cdots\sum_{x_n\in A_n}h(\mathbf x)p(\mathbf x)
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-9
     page: '13'
@@ -30,6 +29,14 @@ blocks:
     Theorem 9.1 拆成期望乘積。
   title: 證明與條件
   collapsed: false
+- kind: assessment
+  origin: derivation
+  body: $p=k(x^2+y^2+yz)$，x 取 0、1、2，y 取 2、3，z 取 3、4。求 k、邊際及 $E(XZ)$。
+  title: 例題 · 三維加總
+  answer: 12 格總權重為 203，所以 $k=1/203$。消掉 x 得 $(5+3y^2+3yz)/203$，再消掉 y 得 $(49+15z)/203$。將原式乘 xz 逐格加總得 $774/203$。
+  references:
+  - source: slides-9
+    page: 14–15
 relations:
 - type: requires
   target: d9-1

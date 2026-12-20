@@ -2,7 +2,7 @@ version: 1
 id: independent
 title: Clique → Independent Set
 parent: np
-order: 2
+order: 7
 type: algorithm
 summary: 構造補圖，保留門檻 k。
 status: complete
@@ -11,15 +11,6 @@ references:
 - source: pdf-14
   page: '4'
 blocks:
-- kind: explanation
-  origin: source
-  body: Independent Set. Given an undirected graph G = (V, E) and a nonnegative integer k, is there a set of
-    at least k vertices with no edge joining any two of them? A certificate is a list of k vertices; verify
-    that they are distinct and pairwise nonadjacent. Thus Independent Set belongs to NP.
-  references:
-  - source: pdf-14
-    page: '4'
-  title: Handout · 原文
 - kind: pseudocode
   origin: explanation
   body: |-
@@ -42,6 +33,16 @@ blocks:
   origin: explanation
   body: 原圖是三個頂點的完全圖，輸出圖的最大獨立集多大？
   answer: 補圖沒有邊，三點都可選。
+- kind: explanation
+  origin: source
+  body: Independent Set. Given an undirected graph G = (V, E) and a nonnegative integer k, is there a set of at
+    least k vertices with no edge joining any two of them? A certificate is a list of k vertices; verify that
+    they are distinct and pairwise nonadjacent. Thus Independent Set belongs to NP.
+  references:
+  - source: pdf-14
+    page: '4'
+  title: Handout · 原文
+  collapsed: true
 relations:
 - type: requires
   target: clique

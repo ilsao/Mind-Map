@@ -9,8 +9,9 @@ verification: unverified
 references:
 - source: slides-9
   page: 3–4
-summary: Let $X_1,\ldots,X_n$ be discrete random variables defined on the same sample space, with sets of possible
-  valu
+- source: slides-9
+  page: 7–8
+summary: 將聯合機率表延伸至多個座標，對不保留的座標求和即可降維。
 blocks:
 - kind: definition
   origin: source
@@ -20,13 +21,27 @@ blocks:
     $$
     p(x_1,\ldots,x_n)=P(X_1=x_1,\ldots,X_n=x_n)
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-9
     page: 3–4
 - kind: insight
   origin: explanation
   body: 所有格子非負且總和為 1，任一座標越界則為零。若只保留第 1、3 個座標，就對其餘所有座標求和。
+- kind: insight
+  origin: explanation
+  body: |-
+    對離散、連續或混合變數都可定義 $F(t_1,\ldots,t_n)=P(\bigcap_i\{X_i\le t_i\})$。例如只保留第一、三個座標，其他門檻一起趨向正無窮，則
+
+    $$
+    F_{1,3}(x,z)=\lim_{b\to\infty}F(x,b,z,b,\ldots,b).
+    $$
+
+    門檻放寬得到遞增事件，聯集正是所求事件。由機率的下連續性即可交換極限與機率。離散情形，這等同把其餘座標加總。
+  title: 多維 CDF 與邊際化
+  references:
+  - source: slides-9
+    page: 7–8
 relations:
 - type: requires
   target: d8-1

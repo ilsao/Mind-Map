@@ -9,8 +9,7 @@ verification: unverified
 references:
 - source: slides-9
   page: '42'
-summary: For $i<j$ and $x<y$, the joint probability density function of $X_{(i)}$ and $X_{(j)}$ is given by the
-  followi
+summary: 固定兩個名次後，數出落在左側、中間與右側的觀測值個數。
 blocks:
 - kind: statement
   origin: source
@@ -20,7 +19,7 @@ blocks:
     $$
     f_{ij}(x,y)=\frac{n!\,f(x)f(y)F(x)^{i-1}[F(y)-F(x)]^{j-i-1}[1-F(y)]^{n-j}}{(i-1)!(j-i-1)!(n-j)!}
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-9
     page: '42'

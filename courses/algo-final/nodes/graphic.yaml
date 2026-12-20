@@ -1,0 +1,29 @@
+version: 1
+id: graphic
+title: 森林構成 Graphic Matroid
+type: lemma
+parent: matroids
+order: 5
+status: complete
+verification: unverified
+references:
+- source: pdf-0
+  page: 37–39
+summary: 給定無向圖，取 E 的所有無環子集為獨立集，即滿足三公理。
+blocks:
+- kind: statement
+  origin: explanation
+  body: 給定無向圖，取 E 的所有無環子集為獨立集，即滿足三公理。
+  title: Lemma · 森林構成 Graphic Matroid
+  references:
+  - source: pdf-0
+    page: 37–39
+- kind: proof
+  origin: derivation
+  body: 空圖沒有環，森林刪邊不生環。若森林 A 邊比 B 多，卻所有 A 的邊都在 B 的各分量內，則每個含 k 頂點的分量最多容納 k−1 條 A 邊，加總得 $|A|\le|B|$，矛盾。故有 A 邊跨 B
+    的分量，加入後仍無環。
+  title: 正確性證明
+  collapsed: false
+relations:
+- type: requires
+  target: independence

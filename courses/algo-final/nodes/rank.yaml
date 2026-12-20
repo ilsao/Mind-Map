@@ -1,0 +1,28 @@
+version: 1
+id: rank
+title: Lemma 2 · 基底的大小與秩
+type: lemma
+parent: matroids
+order: 4
+status: complete
+verification: unverified
+references:
+- source: pdf-0
+  page: '43'
+summary: 所有極大獨立集具有相同基數。此共同大小稱為 matroid 的 rank。
+blocks:
+- kind: statement
+  origin: explanation
+  body: 所有極大獨立集具有相同基數。此共同大小稱為 matroid 的 rank。
+  title: Lemma · Lemma 2 · 基底的大小與秩
+  references:
+  - source: pdf-0
+    page: '43'
+- kind: proof
+  origin: derivation
+  body: 若兩基底大小不同，取較大者 A、較小者 B。增廣公理允許從 A 補一元素到 B 而保持獨立，違反 B 的極大性。於是 $|A|=|B|$，並非 A、B 的元素都相同。限制地集到任一子集仍滿足三公理，故排序前綴也能使用此結論。
+  title: 正確性證明
+  collapsed: false
+relations:
+- type: requires
+  target: independence

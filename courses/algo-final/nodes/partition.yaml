@@ -1,8 +1,8 @@
 version: 1
 id: partition
 title: Partition 與 0/1 Knapsack
-parent: np
-order: 5
+parent: numeric
+order: 4
 type: algorithm
 summary: 從 Subset Sum 建立兩個數值型決策問題。
 status: complete
@@ -11,18 +11,6 @@ references:
 - source: pdf-15
   page: 3–5
 blocks:
-- kind: explanation
-  origin: source
-  body: |-
-    Each problem belongs to NP: the certificate is an n-bit indicator vector of a subset. All required sums and comparisons can be computed in polynomial time in the binary input length.
-
-    - Subset Sum is NP-hard by the 3-SAT reduction.
-
-    - Partition and 0–1 Knapsack are NP-hard by reductions from Subset Sum. Therefore all three decision problems are NP-complete. The explicit reductions also establish pairwise polynomial-time equivalence by transitivity.
-  references:
-  - source: pdf-15
-    page: 3–5
-  title: Handout · 原文
 - kind: pseudocode
   origin: explanation
   body: |-
@@ -50,8 +38,23 @@ blocks:
   origin: explanation
   body: 3、4、5、8 的目標和為 9。應補哪個數？
   answer: 總和 20，補入 2。一側 4+5+2，另一側 3+8，皆為 11。
+- kind: explanation
+  origin: source
+  body: |-
+    Each problem belongs to NP: the certificate is an n-bit indicator vector of a subset. All required sums and comparisons can be computed in polynomial time in the binary input length.
+
+    - Subset Sum is NP-hard by the 3-SAT reduction.
+
+    - Partition and 0–1 Knapsack are NP-hard by reductions from Subset Sum. Therefore all three decision problems are NP-complete. The explicit reductions also establish pairwise polynomial-time equivalence by transitivity.
+  references:
+  - source: pdf-15
+    page: 3–5
+  title: Handout · 原文
+  collapsed: true
 relations:
 - type: requires
   target: subset-sum
+- type: requires
+  target: numbers
 - type: requires
   target: knapsack

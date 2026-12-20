@@ -9,7 +9,9 @@ verification: unverified
 references:
 - source: slides-8
   page: 42–48
-summary: Conditional Distributions
+- source: slides-8
+  page: 42–48
+summary: 已知一個離散變數的值後，取相應的列或欄重新正規化，再求加權平均。
 blocks:
 - kind: definition
   origin: source
@@ -19,13 +21,45 @@ blocks:
     $$
     p_{X\mid Y}(x\mid y)=\frac{p(x,y)}{p_Y(y)},\quad E[X\mid Y=y]=\sum_x x p_{X\mid Y}(x\mid y)
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-8
     page: 42–48
 - kind: insight
   origin: explanation
   body: 分母須正。將每格除以該欄的總和後整欄和為 1。若獨立，消去邊際後得到原本的 $p_X$。反向用條件 PMF 乘邊際可重建聯合分布。
+- kind: assessment
+  origin: derivation
+  body: $p(x,y)=(x+y)/15$，x 取 0、1、2，y 取 1、2。求條件機率。
+  title: 例題 · 已知一欄
+  answer: $p_Y(y)=(1+y)/5$，故 $p_{X\mid Y}(x\mid y)=(x+y)/(3+3y)$。代入 x=0、y=2 得 2/9。
+  references:
+  - source: slides-8
+    page: 45–46
+- kind: assessment
+  origin: derivation
+  body: 五張牌中恰有兩張 J，A 的期望張數？
+  title: 例題 · 兩張 J
+  answer: 剩餘三張從 48 張非 J 中均勻抽取，其中 4 張 A。對三個位置分別取指標再相加，期望 $3(4/48)=1/4$。
+  references:
+  - source: slides-8
+    page: '47'
+- kind: assessment
+  origin: derivation
+  body: 兩盒金額相差一倍。觀察到 x 後，為何不能直接說換盒期望是 1.25x？
+  title: 例題 · 換盒悖論
+  answer: 設 p 為已知 x 後本盒較小的條件機率，另一盒條件平均為 $2xp+x(1-p)/2$。只有 p 大於 1/3 才值得換。事前隨機選盒不代表事後 p=1/2，須知道金額如何產生。
+  references:
+  - source: slides-8
+    page: '48'
+- kind: insight
+  origin: explanation
+  body: 在 $p_Y(y)>0$ 的欄內，$F_{X\mid Y}(t\mid y)=\sum_{x\le t}p(x,y)/p_Y(y)$。各欄以 $p_Y(y)$ 加權再相加，分母消去，得到 $F_X(t)$。換成函數
+    $g$，同理得到 $E[g(X)\mid Y=y]=\sum_x g(x)p_{X\mid Y}(x\mid y)$。
+  title: 條件 CDF 與反向計算
+  references:
+  - source: slides-8
+    page: 42–48
 relations:
 - type: requires
   target: d8-2

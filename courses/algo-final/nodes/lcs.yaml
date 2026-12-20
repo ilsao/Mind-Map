@@ -2,7 +2,7 @@ version: 1
 id: lcs
 title: Longest Common Subsequence
 parent: dp
-order: 4
+order: 6
 type: algorithm
 summary: L(i,j) 表示兩字串長度 i、j 的前綴之最長共同子序列長度。
 status: complete
@@ -11,14 +11,6 @@ references:
 - source: pdf-1
   page: 33–37
 blocks:
-- kind: explanation
-  origin: source
-  body: In the LCS problem, we are given two strings 𝑠1 and 𝑠2. The goal is to compute a common subsequence
-    𝑡 of 𝑠1 and 𝑠2 such that the length of 𝑡 is the longest possible.
-  references:
-  - source: pdf-1
-    page: 33–37
-  title: Slides · 原文
 - kind: pseudocode
   origin: explanation
   body: |-
@@ -43,3 +35,37 @@ blocks:
   origin: explanation
   body: ABC 與 ACB 的 LCS 唯一嗎？
   answer: 不唯一。AB 和 AC 的長度皆為 2。
+- kind: insight
+  origin: explanation
+  body: 相同時沿左上走並記下該字，不同時往長度較大的鄰格走，到邊界後反轉所記字串。投影片末字比較的第二個字串按題意記為 Y。
+  title: 回推實際解
+- kind: example
+  origin: explanation
+  body: 子序列允許刪除任意位置，但要保留相對順序；子字串要求連續。MZJAWXU 與 XMJYAUZ 的一組最長共同子序列是 MJAU。以第一串為列、第二串為欄，LCS 表最後一列依序為 0、1、2、2、3、4、4，首欄空字串另計為零。
+  title: 課堂例題與延伸分析
+  references:
+  - source: pdf-1
+    page: 31–36
+- kind: explanation
+  origin: source
+  body: In the LCS problem, we are given two strings 𝑠1 and 𝑠2. The goal is to compute a common subsequence 𝑡
+    of 𝑠1 and 𝑠2 such that the length of 𝑡 is the longest possible.
+  references:
+  - source: pdf-1
+    page: 33–37
+  title: Slides · 原文
+  collapsed: true
+- kind: statement
+  origin: source
+  body: |-
+    $$
+    L(i,j)=\begin{cases}0&ij=0\\1+L(i-1,j-1)&X_i=Y_j\\\max(L(i-1,j),L(i,j-1))&X_i\ne Y_j\end{cases}
+    $$
+  title: Recurrence · 公式重排
+  references:
+  - source: pdf-1
+    page: 34–37
+  collapsed: true
+relations:
+- type: requires
+  target: dp-formulas

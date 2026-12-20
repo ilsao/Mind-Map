@@ -2,7 +2,7 @@ version: 1
 id: clique
 title: 3-SAT → Clique
 parent: np
-order: 1
+order: 6
 type: algorithm
 summary: 從 m 個子句各挑一個能同時為真的文字。
 status: complete
@@ -11,15 +11,6 @@ references:
 - source: pdf-14
   page: '3'
 blocks:
-- kind: explanation
-  origin: source
-  body: Construction. Let φ = C1 ∧ · · · ∧ Cm be a 3-CNF formula. Create one vertex for each literal occurrence
-    in each clause. Join two vertices by an edge exactly when (i) they belong to different clauses, and (ii)
-    their literals are not complementary (not x and ¬x for any variable x). Set k = m.
-  references:
-  - source: pdf-14
-    page: '3'
-  title: Handout · 原文
 - kind: pseudocode
   origin: explanation
   body: |-
@@ -33,19 +24,6 @@ blocks:
     ```
   title: Pseudocode · 虛擬碼
 - kind: proof
-  origin: source
-  body: "Correctness (⇒). If φ is satisfiable, choose one true literal occurrence from each clause. Two chosen\
-    \ literals cannot be complementary, because they are both true under the same assignment. They belong to\
-    \ different clauses and hence are adjacent. The m selected vertices form a clique. \n\nCorrectness (⇐).\
-    \ If G has a clique of size at least m, it has exactly one vertex from each clause: no two vertices within\
-    \ a clause are adjacent. Its selected literals are pairwise noncomplementary. Set the corresponding variables\
-    \ to make every selected literal true and assign remaining variables arbitrarily. Each clause contains\
-    \ a selected true literal, so φ is satisfiable."
-  references:
-  - source: pdf-14
-    page: '3'
-  title: Correctness proof · 講義原文
-- kind: proof
   origin: derivation
   body: 若公式可滿足，每子句選一個真文字。它們不會互補，且分屬不同子句，故構成大小 m 的 clique。反之，同一子句內沒有邊，所以至少 m 個互鄰頂點恰好每句一個。所選文字不互補，可同時指定為真，剩餘變數任意。證書是
     k 個相異頂點，逐對檢查相鄰。
@@ -58,3 +36,37 @@ blocks:
   origin: explanation
   body: 若只禁止互補、不禁止同一子句內連邊，哪一步失效？
   answer: clique 可能從同一子句拿多個頂點，便無法推出每句都被滿足。
+- kind: counterexample
+  origin: explanation
+  body: 取公式 $(x\vee x\vee x)\land(\neg x\vee\neg x\vee\neg x)$。它不可滿足。若允許同一子句內連邊，可以只挑第一句兩個位置。若允許互補文字連邊，可以跨句各挑一個。兩種錯誤都會得到大小二的
+    clique。
+  title: 兩個連邊條件缺一不可
+- kind: explanation
+  origin: source
+  body: Construction. Let φ = C1 ∧ · · · ∧ Cm be a 3-CNF formula. Create one vertex for each literal occurrence
+    in each clause. Join two vertices by an edge exactly when (i) they belong to different clauses, and (ii) their
+    literals are not complementary (not x and ¬x for any variable x). Set k = m.
+  references:
+  - source: pdf-14
+    page: '3'
+  title: Handout · 原文
+  collapsed: true
+- kind: proof
+  origin: source
+  body: "Correctness (⇒). If φ is satisfiable, choose one true literal occurrence from each clause. Two chosen\
+    \ literals cannot be complementary, because they are both true under the same assignment. They belong to different\
+    \ clauses and hence are adjacent. The m selected vertices form a clique. \n\nCorrectness (⇐). If G has a clique\
+    \ of size at least m, it has exactly one vertex from each clause: no two vertices within a clause are adjacent.\
+    \ Its selected literals are pairwise noncomplementary. Set the corresponding variables to make every selected\
+    \ literal true and assign remaining variables arbitrarily. Each clause contains a selected true literal, so\
+    \ φ is satisfiable."
+  references:
+  - source: pdf-14
+    page: '3'
+  title: 附錄 · 講義證明
+  collapsed: true
+relations:
+- type: requires
+  target: three-sat
+- type: requires
+  target: graph-decision

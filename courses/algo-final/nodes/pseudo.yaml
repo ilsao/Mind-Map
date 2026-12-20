@@ -1,0 +1,32 @@
+version: 1
+id: pseudo
+title: 弱 NP 完全與偽多項式 DP
+type: theorem
+parent: numeric
+order: 6
+status: complete
+verification: unverified
+references:
+- source: pdf-15
+  page: '5'
+summary: Partition、Subset Sum 和 0/1 Knapsack 的決策版本皆為 NP 完全，並有依數值大小計時的動態規劃。
+blocks:
+- kind: statement
+  origin: explanation
+  body: Partition、Subset Sum 和 0/1 Knapsack 的決策版本皆為 NP 完全，並有依數值大小計時的動態規劃。
+  title: Theorem · 弱 NP 完全與偽多項式 DP
+  references:
+  - source: pdf-15
+    page: '5'
+- kind: proof
+  origin: derivation
+  body: 由 3-SAT 到 Subset Sum，再分別歸約至 Partition 與 Knapsack 建立難度；位元向量提供 NP 成員資格。Subset Sum 令 reachable[0] 為真，其他為假，每個
+    a 由 T 遞減至 a 執行 $R[s]\gets R[s]\lor R[s-a]$。不選保留原值，選則取上一輪 s−a；逆序確保只用一次。時間 O(n(T+1))，空間 O(T+1)。Partition 用總和一半，背包以容量為軸。若
+    T 是 b 位數，T 可能接近 $2^b$，故與 NP 完全性無矛盾。
+  title: 正確性證明
+  collapsed: false
+relations:
+- type: requires
+  target: numbers
+- type: requires
+  target: partition

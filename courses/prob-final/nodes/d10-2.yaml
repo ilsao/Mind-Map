@@ -9,8 +9,7 @@ verification: unverified
 references:
 - source: slides-10
   page: '28'
-summary: The covariance between the standardized X and the standardized Y is called the correlation coefficient
-  between
+summary: 將共變異數除以兩個標準差的乘積，得到無單位的線性相關指標。
 blocks:
 - kind: definition
   origin: source
@@ -20,7 +19,7 @@ blocks:
     $$
     \rho=\frac{\operatorname{Cov}(X,Y)}{\sigma_X\sigma_Y},\qquad 0<\sigma_X^2,\sigma_Y^2<\infty
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-10
     page: '28'

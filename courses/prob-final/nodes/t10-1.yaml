@@ -9,7 +9,7 @@ verification: unverified
 references:
 - source: slides-10
   page: '3'
-summary: For random variables $X_1,\ldots,X_n$ defined on the same sample space, and for real numbers $\alpha_1,\ldots,
+summary: 有限線性組合可以逐項取期望，係數保留在期望外。
 blocks:
 - kind: statement
   origin: source
@@ -19,7 +19,7 @@ blocks:
     $$
     E\left(\sum_{i=1}^n\alpha_i X_i\right)=\sum_{i=1}^n\alpha_i E(X_i)
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-10
     page: '3'
@@ -28,6 +28,14 @@ blocks:
   body: 各項可積時，將有限和放進共同機率空間的積分，再由積分線性逐項取出常數。若有聯合密度，套用 Theorem 9.4，積掉其餘座標即得各自期望。全程無須獨立。
   title: 證明與條件
   collapsed: false
+- kind: assessment
+  origin: derivation
+  body: 擲公平骰 15 次的總點數期望？二項計數的均值？
+  title: 例題 · 骰子和與二項平均
+  answer: 單次平均 7/2，故總點數期望 105/2。二項計數拆成 n 個成功指標，每項期望 p，得到 np。
+  references:
+  - source: slides-10
+    page: 4–5
 relations:
 - type: requires
   target: t9-4

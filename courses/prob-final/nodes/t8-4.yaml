@@ -9,8 +9,7 @@ verification: unverified
 references:
 - source: slides-8
   page: '30'
-summary: Let X and Y be two discrete random variables defined on the same sample space. If $p(x,y)$ is the joint
-  probab
+summary: 離散情形要在所有取值組合檢查乘法公式，包括機率為零的格子。
 blocks:
 - kind: statement
   origin: source
@@ -20,7 +19,7 @@ blocks:
     $$
     p(x,y)=p_X(x)p_Y(y)
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-8
     page: '30'
@@ -29,6 +28,14 @@ blocks:
   body: 必要性取單點事件。充分性在 $A\times B$ 上加總，右側可拆成兩個邊際和。也要檢查零機率格，若兩邊際皆正而聯合為零，就不獨立。
   title: 證明與條件
   collapsed: false
+- kind: assessment
+  origin: derivation
+  body: 每件獨立，需修整機率 0.04。前 13 件有 2 件且前 20 件有 3 件需修整的機率？
+  title: 例題 · 瑕疵品分段計數
+  answer: 前 13 件與前 20 件重疊。改成前 13 件有 2 件，接著 7 件有 1 件，才可相乘。答案 $\binom{13}2\binom71(0.04)^3(0.96)^{17}\approx0.0175$。
+  references:
+  - source: slides-8
+    page: 31–33
 relations:
 - type: requires
   target: d8-2

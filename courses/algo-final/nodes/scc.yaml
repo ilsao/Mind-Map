@@ -1,8 +1,8 @@
 version: 1
 id: scc
 title: Strongly Connected Components
-parent: traversal
-order: 4
+parent: applications
+order: 5
 type: algorithm
 summary: 先在原圖算完成順序，再在轉置圖按完成時間遞減走訪。
 status: complete
@@ -11,20 +11,6 @@ references:
 - source: pdf-9
   page: 10–13
 blocks:
-- kind: explanation
-  origin: source
-  body: |-
-    A strongly connected component (SCC) is a maximal vertex subset 𝐶 ⊆ 𝑉 such that for any 𝑢, 𝑣 ∈ 𝐶, vertices 𝑢 and 𝑣 are reachable from each other.
-
-    A. Call DFS 𝐺, and use a queue to maintain the vertices in decreasing order of their finish times.
-
-    B. Call DFS 𝐺ᵀ, but in the main loop of the algorithm, consider the vertices in decreasing order of their finish times.
-
-    C. Report each tree in the DFS forest created by DFS 𝐺ᵀ as an SCC.
-  references:
-  - source: pdf-9
-    page: 10–13
-  title: Slides · 原文
 - kind: pseudocode
   origin: explanation
   body: |-
@@ -52,8 +38,21 @@ blocks:
   origin: explanation
   body: a↔b，b→c，c↔d 有幾個 SCC？
   answer: 兩個，{a,b} 與 {c,d}。單向的 b→c 無法讓後者回到前者。
+- kind: explanation
+  origin: source
+  body: |-
+    A strongly connected component (SCC) is a maximal vertex subset 𝐶 ⊆ 𝑉 such that for any 𝑢, 𝑣 ∈ 𝐶, vertices 𝑢 and 𝑣 are reachable from each other.
+
+    A. Call DFS 𝐺, and use a queue to maintain the vertices in decreasing order of their finish times.
+
+    B. Call DFS 𝐺ᵀ, but in the main loop of the algorithm, consider the vertices in decreasing order of their finish times.
+
+    C. Report each tree in the DFS forest created by DFS 𝐺ᵀ as an SCC.
+  references:
+  - source: pdf-9
+    page: 10–13
+  title: Slides · 原文
+  collapsed: true
 relations:
 - type: requires
-  target: dfs
-- type: requires
-  target: topological
+  target: condensation

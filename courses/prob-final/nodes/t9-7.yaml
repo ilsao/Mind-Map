@@ -9,7 +9,7 @@ verification: unverified
 references:
 - source: slides-9
   page: '43'
-summary: Let $X_{(1)},\ldots,X_{(n)}$ be the order statistics of the independent and identically distributed continuous
+summary: 連續獨立同分布樣本的每種排列都對應同一組排序結果。
 blocks:
 - kind: statement
   origin: source
@@ -19,7 +19,7 @@ blocks:
     $$
     f_{1\cdots n}(\mathbf x)=\begin{cases}n!\prod_{i=1}^nf(x_i)&x_1<\cdots<x_n\\0&\text{otherwise}\end{cases}
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-9
     page: '43'
@@ -28,6 +28,14 @@ blocks:
   body: 連續獨立使平手集合機率為零。嚴格遞增向量的每一種排列都會排序成同一結果。共 n! 個互斥原像，iid 使密度相同，排列的 Jacobian 絕對值為 1，相加得到結論。
   title: 證明與條件
   collapsed: false
+- kind: assessment
+  origin: derivation
+  body: 30 英里路上獨立均勻設三站，任兩站至少隔 10 英里的機率？
+  title: 例題 · 三座加油站
+  answer: 排序後令 $u=x_1,v=x_2-10,w=x_3-20$，則 $0<u<v<w<10$，邊界不影響機率。區域體積為 $10^3/6$，乘排序密度 $6/30^3$ 得 1/27。
+  references:
+  - source: slides-9
+    page: 44–45
 relations:
 - type: requires
   target: d9-6

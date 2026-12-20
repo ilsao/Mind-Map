@@ -1,0 +1,29 @@
+version: 1
+id: white-path
+title: White-Path Theorem
+type: theorem
+parent: traversal
+order: 9
+status: complete
+verification: unverified
+references:
+- source: pdf-3
+  page: 5–6
+summary: 在發現 u 的瞬間，從 u 有一條通往 v 的路徑，其上除 u 以外的點皆白，恰當 v 是 u 的後代。
+blocks:
+- kind: statement
+  origin: explanation
+  body: 在發現 u 的瞬間，從 u 有一條通往 v 的路徑，其上除 u 以外的點皆白，恰當 v 是 u 的後代。
+  title: Theorem · White-Path Theorem
+  references:
+  - source: pdf-3
+    page: 5–6
+- kind: proof
+  origin: derivation
+  body: 正向取樹上後代路徑。其餘點在 u 入棧後才被發現，所以當時皆白。反向沿白路徑取第一個未進 u 子樹的 y，其前驅 x 仍在子樹內。x 掃描 y 時 u 尚未返回。若 y 白就被遞迴訪問，否則它在 u 活躍期間已由別處發現。兩情形都迫使
+    y 為後代。強調判斷時間是 d[u]，不是檢查到每條邊當下。
+  title: 正確性證明
+  collapsed: false
+relations:
+- type: requires
+  target: active

@@ -9,8 +9,7 @@ verification: unverified
 references:
 - source: slides-9
   page: '21'
-summary: If h is a function of n variables from $\mathbb R^n$ to $\mathbb R$, then $Y=h(X_1,\ldots,X_n)$ is a
-  random va
+summary: 在多維支撐區域上積分，直接求隨機向量之函數的期望。
 blocks:
 - kind: statement
   origin: source
@@ -20,7 +19,7 @@ blocks:
     $$
     E(Y)=\int_{\mathbb R^n} h(\mathbf x)f(\mathbf x)\,d\mathbf x
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-9
     page: '21'

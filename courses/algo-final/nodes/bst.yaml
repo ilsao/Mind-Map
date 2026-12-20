@@ -2,7 +2,7 @@ version: 1
 id: bst
 title: Optimal BST
 parent: dp
-order: 5
+order: 7
 type: algorithm
 summary: 給定搜尋成功和落在間隙的機率，最小化期望比較次數。
 status: complete
@@ -10,14 +10,9 @@ verification: unverified
 references:
 - source: pdf-1
   page: 46–47
+- source: pdf-1
+  page: 39–47
 blocks:
-- kind: explanation
-  origin: source
-  body: For any 𝑖, 𝑗 with 1 ≤ 𝑖 ≤ 𝑗 ≤ 𝑛, let E(i, j) be the expected cost of the optimal BST for 𝑘𝑖, …, 𝑘𝑗.
-  references:
-  - source: pdf-1
-    page: 46–47
-  title: Slides · 原文
 - kind: pseudocode
   origin: explanation
   body: |-
@@ -43,3 +38,41 @@ blocks:
   origin: explanation
   body: 只有一個鍵時為何成本為 1？
   answer: 成功與兩側失敗機率加總為 1，且每個查詢只做一次比較。
+- kind: insight
+  origin: explanation
+  body: p 是查到鍵的機率，q 是查到間隙的機率。空區間成本為零。前綴和可在常數時間算出區間權重，記錄根 r 即可重建左右子樹。
+  title: 回推實際解
+- kind: explanation
+  origin: source
+  body: For any 𝑖, 𝑗 with 1 ≤ 𝑖 ≤ 𝑗 ≤ 𝑛, let E(i, j) be the expected cost of the optimal BST for 𝑘𝑖, …, 𝑘𝑗.
+  references:
+  - source: pdf-1
+    page: 46–47
+  title: Slides · 原文
+  collapsed: true
+- kind: statement
+  origin: source
+  body: |-
+    $$
+    E(i,j)=\sum_{k=i}^jp_k+\sum_{k=i}^{j+1}q_k+\min_{i\le r\le j}\{E(i,r-1)+E(r+1,j)\}
+    $$
+  title: Recurrence · 公式重排
+  references:
+  - source: pdf-1
+    page: 46–47
+  collapsed: true
+- kind: insight
+  origin: explanation
+  body: |-
+    五個鍵的成功機率為 (0.15, 0.10, 0.05, 0.10, 0.20)，由左至右六個間隙的失敗機率為 (0.05, 0.10, 0.05, 0.05, 0.05, 0.10)。圖上間隙從 0 編號，區間 i 到 j 對應 $q_{i-1},\ldots,q_j$。本節虛擬碼依第 47 頁改由 1 編號，對應 $q_i,\ldots,q_{j+1}$。
+
+    第 42 頁以第 2 鍵為根，左子為第 1 鍵，右子為第 4 鍵，後者的孩子為第 3、5 鍵。成功成本 $0.30+0.10+0.15+0.20+0.60=1.35$。若失敗也計最後造訪的空節點，另加 $3(0.15)+4(0.25)=1.45$，總成本 2.80。第 43 頁把第 5 鍵提為右子，第 4、3 鍵依序成為左子，成功成本 1.30，失敗成本 $3(0.25)+4(0.05)+5(0.10)=1.45$，總計 2.75。
+
+    第 47 頁空樹成本為零，只計實際鍵比較。每次失敗少算一步，故兩樹分別為 2.40、2.35。差額恆為全部失敗機率 0.40，不改變最佳樹。
+  title: 例題與遞迴式的成本差異
+  references:
+  - source: pdf-1
+    page: 39–47
+relations:
+- type: requires
+  target: dp-formulas

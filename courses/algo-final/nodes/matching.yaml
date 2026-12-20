@@ -1,0 +1,31 @@
+version: 1
+id: matching
+title: 二分圖可匹配端點的 Matroid
+type: theorem
+parent: matroids
+order: 7
+status: complete
+verification: unverified
+references:
+- source: pdf-0
+  page: '36'
+summary: 以能否匹配至不同右側頂點定義左側頂點的獨立性。
+blocks:
+- kind: statement
+  origin: explanation
+  body: 二分圖 $(U,V,E)$ 的 matching 是沒有共用端點的邊集。以左側 U 為地集，所有可被 matching 同時覆蓋的左端點集合形成 matroid。
+  title: Theorem · 二分圖可匹配端點的 Matroid
+  references:
+  - source: pdf-0
+    page: '36'
+- kind: proof
+  origin: derivation
+  body: |-
+    空 matching 與刪邊給出前兩公理。若 $|A|>|B|$，取恰覆蓋 A、B 的兩個 matching。對稱差分解成交替路徑和偶環。至少一條路徑中 A 邊多一條，其兩端均未受 B 匹配，且一端在左側。沿路翻轉 B 的匹配狀態，內部頂點仍被匹配，左側新增一個 A 的元素。
+
+    地集必須是 U。若把 matching 的邊本身當獨立元素，四頂點路徑的中間一條邊無法用兩端邊增廣。
+  title: 正確性證明
+  collapsed: false
+relations:
+- type: requires
+  target: independence

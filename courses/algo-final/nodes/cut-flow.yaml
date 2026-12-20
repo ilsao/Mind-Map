@@ -1,0 +1,28 @@
+version: 1
+id: cut-flow
+title: Flow Across a Cut Lemma
+type: lemma
+parent: flow
+order: 2
+status: complete
+verification: unverified
+references:
+- source: pdf-13
+  page: 1–2
+summary: 跨割的淨流量等於源點送出的流值。
+blocks:
+- kind: statement
+  origin: explanation
+  body: s–t 割把頂點分成 S、T，s 在 S，t 在 T。令 f(S,T) 只計原圖從 S 指向 T 的流。任意可行流滿足 $|f|=f(S,T)-f(T,S)$。
+  title: Lemma · Flow Across a Cut Lemma
+  references:
+  - source: pdf-13
+    page: 1–2
+- kind: proof
+  origin: derivation
+  body: 對 S 內各點的流出減流入求和。兩端都在 S 的邊互消，只剩正向跨割量減反向跨割量。依守恆，點的總和也只剩來源，因此恰等於流值。
+  title: 正確性證明
+  collapsed: false
+relations:
+- type: requires
+  target: network

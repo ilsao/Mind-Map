@@ -8,8 +8,17 @@ verification: unverified
 references:
 - source: slides-9
   page: 32–48
-summary: 9.2 次序統計量與多項分布
+summary: 本節涵蓋Random Sample、Order Statistics、第 k 小的 CDF 與 PDF、兩個排名的聯合密度、全部排名的聯合密度、Multinomial Distribution、多項分布的邊際。
 blocks:
 - kind: explanation
   origin: explanation
-  body: 把「第 k 小」改述為「至少 k 個觀測值落在門檻以下」。求兩個排名的聯合密度時，分別數出左右兩側和中間的人數。
+  body: |-
+    把「第 k 小」改述為「至少 k 個觀測值落在門檻以下」。求兩個排名的聯合密度時，分別數出左右兩側和中間的人數。
+
+    1. [Definition 9.5 · Random Sample](#d9-5)
+    2. [Definition 9.6 · Order Statistics](#d9-6)
+    3. [Theorem 9.5 · 第 k 小的 CDF 與 PDF](#t9-5)
+    4. [Theorem 9.6 · 兩個排名的聯合密度](#t9-6)
+    5. [Theorem 9.7 · 全部排名的聯合密度](#t9-7)
+    6. [Multinomial Distribution](#x-multinomial)
+    7. [Remark 9.4 · 多項分布的邊際](#c-marginal)

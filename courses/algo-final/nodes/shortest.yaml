@@ -1,0 +1,21 @@
+version: 1
+id: shortest
+title: Dijkstra 與 Floyd–Warshall
+order: 8
+type: topic
+status: complete
+verification: unverified
+summary: 比較已確定集合與允許中繼點集合。哪一種能處理負邊？何時可以回推路徑？
+blocks:
+- kind: explanation
+  origin: explanation
+  body: |-
+    比較已確定集合與允許中繼點集合。哪一種能處理負邊？何時可以回推路徑？
+
+    1. [Extract-Min Lemma](#extract-min)
+    2. [Dijkstra’s Algorithm](#dijkstra)
+    3. [Dijkstra 前驅樹](#settled-tree)
+    4. [Floyd–Warshall 第 k 階段不變量](#floyd-stage)
+    5. [Floyd–Warshall](#floyd)
+    6. [全點對路徑還原與負環](#reconstruct)
+  title: 本章讀法與內容

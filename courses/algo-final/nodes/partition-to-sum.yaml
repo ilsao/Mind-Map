@@ -1,0 +1,28 @@
+version: 1
+id: partition-to-sum
+title: Partition → Subset Sum
+type: lemma
+parent: numeric
+order: 3
+status: complete
+verification: unverified
+references:
+- source: pdf-15
+  page: '3'
+summary: 將均分問題轉為總和一半的子集和問題，並處理奇數總和。
+blocks:
+- kind: statement
+  origin: explanation
+  body: 設 $S=\sum_i a_i$。若 S 為偶數，直接詢問 Subset Sum 的目標 S/2；若奇數則輸出固定 NO 實例 [2]、目標 1。
+  title: Lemma · Partition → Subset Sum
+  references:
+  - source: pdf-15
+    page: '3'
+- kind: proof
+  origin: derivation
+  body: 兩組等和時每組和必為 S/2。反向若一組和是 S/2，其補集也為 S/2。奇數不可能分成兩個相等整數。轉換只需一次加總和一次奇偶判斷。
+  title: 正確性證明
+  collapsed: false
+relations:
+- type: requires
+  target: numbers

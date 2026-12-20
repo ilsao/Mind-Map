@@ -1,0 +1,25 @@
+version: 1
+id: greedy-choice
+title: Greedy Choice 與最佳子結構
+type: definition
+parent: greedy
+order: 1
+status: complete
+verification: unverified
+references:
+- source: pdf-0
+  page: 11–14
+summary: 比較貪心選擇性質與最佳子結構，分辨兩個證明步驟。
+blocks:
+- kind: definition
+  origin: explanation
+  body: '**Greedy-choice property**：每一步至少存在一個最佳解與目前的所有選擇相容。**Optimal substructure**：固定選擇後，剩餘部分可以由對應子問題的最佳解完成。'
+  title: Definition · Greedy Choice 與最佳子結構
+  references:
+  - source: pdf-0
+    page: 11–14
+- kind: insight
+  origin: derivation
+  body: 局部選擇的證明通常取任一最佳解，替換其中一個選擇而不損失目標值。接著證明子問題最佳解拼回去仍合法。只有最佳子結構不能保證貪心，例如 0/1 背包。
+  title: 解讀與例子
+  collapsed: false

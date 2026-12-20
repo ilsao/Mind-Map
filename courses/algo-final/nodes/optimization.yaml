@@ -1,0 +1,31 @@
+version: 1
+id: optimization
+title: 決策與最佳化
+type: lemma
+parent: np
+order: 9
+status: complete
+verification: unverified
+references:
+- source: pdf-14
+  page: '6'
+summary: 能算出最大 clique 或最小點覆蓋的大小，就能解對應門檻決策題。因此這些最佳化問題為 NP-hard。
+blocks:
+- kind: statement
+  origin: explanation
+  body: 能算出最大 clique 或最小點覆蓋的大小，就能解對應門檻決策題。因此這些最佳化問題為 NP-hard。
+  title: Lemma · 決策與最佳化
+  references:
+  - source: pdf-14
+    page: '6'
+- kind: proof
+  origin: derivation
+  body: 最佳值與門檻直接比較即可。反過來若有決策 oracle，clique 可行門檻向下封閉，cover 可行門檻向上封閉，可在 0 至 n 二分找臨界值，使用 O(log(n+1)) 次呼叫。這是多次查詢的程序，與單次
+    many-one 歸約要區分。NP-complete 的標籤用於決策版本。
+  title: 正確性證明
+  collapsed: false
+relations:
+- type: requires
+  target: graph-decision
+- type: requires
+  target: reduction

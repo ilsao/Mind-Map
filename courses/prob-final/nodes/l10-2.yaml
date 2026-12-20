@@ -9,7 +9,7 @@ verification: unverified
 references:
 - source: slides-10
   page: '29'
-summary: For random variables X and Y with correlation coefficient $\rho(X,Y)$,
+summary: 兩個標準化變數的和與差的變異數，分別由相關係數決定。
 blocks:
 - kind: statement
   origin: source
@@ -19,7 +19,7 @@ blocks:
     $$
     \operatorname{Var}\left(\frac{X}{\sigma_X}\pm\frac{Y}{\sigma_Y}\right)=2\pm2\rho(X,Y)
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-10
     page: '29'

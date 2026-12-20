@@ -9,8 +9,7 @@ verification: unverified
 references:
 - source: slides-8
   page: 13–15
-summary: 'Two random variables X and Y, defined on the same sample space, have a continuous joint distribution
-  if there '
+summary: 連續情形用區域上的密度積分計算機率，密度值本身可以超過一。
 blocks:
 - kind: definition
   origin: source
@@ -20,7 +19,7 @@ blocks:
     $$
     P((X,Y)\in R)=\iint_R f(x,y)\,dx\,dy
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-8
     page: 13–15

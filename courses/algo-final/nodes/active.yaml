@@ -1,0 +1,28 @@
+version: 1
+id: active
+title: Active-call Lemma · 遞迴堆疊
+type: lemma
+parent: traversal
+order: 6
+status: complete
+verification: unverified
+references:
+- source: pdf-3
+  page: 1–3
+summary: 灰點恰為目前未返回的呼叫鏈。若在 u 已發現但未完成時發現 v，則 v 是 u 的後代。
+blocks:
+- kind: statement
+  origin: explanation
+  body: 灰點恰為目前未返回的呼叫鏈。若在 u 已發現但未完成時發現 v，則 v 是 u 的後代。
+  title: Lemma · Active-call Lemma · 遞迴堆疊
+  references:
+  - source: pdf-3
+    page: 1–3
+- kind: proof
+  origin: derivation
+  body: 遞迴只從當前呼叫進入一個白色鄰點。新呼叫把父指標設為堆疊頂，返回只彈出最後一個。由歸納堆疊始終是一條祖先鏈。外層迴圈只有在堆疊清空才會產生新根。
+  title: 正確性證明
+  collapsed: false
+relations:
+- type: requires
+  target: graph

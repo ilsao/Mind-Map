@@ -1,0 +1,28 @@
+version: 1
+id: parenthesis
+title: Parenthesis Theorem
+type: theorem
+parent: traversal
+order: 8
+status: complete
+verification: unverified
+references:
+- source: pdf-3
+  page: '4'
+summary: DFS 的兩個探索區間只可能互相包含或分離。
+blocks:
+- kind: statement
+  origin: explanation
+  body: 不同頂點的區間 $[d[u],f[u]]$ 與 $[d[v],f[v]]$ 必分離或嚴格包含。v 是 u 的真後代等價於 $d[u]<d[v]<f[v]<f[u]$。
+  title: Theorem · Parenthesis Theorem
+  references:
+  - source: pdf-3
+    page: '4'
+- kind: proof
+  origin: derivation
+  body: 不失一般性先發現 u。若 u 先於 v 被發現前完成，區間分離。否則 v 在 u 活躍時被發現，依 active-call lemma 是後代。遞迴後進先出，v 一定先返回。反向沿父鏈每層都先進後出，故嚴格包含。部分交錯的時戳不可能出現。
+  title: 正確性證明
+  collapsed: false
+relations:
+- type: requires
+  target: active

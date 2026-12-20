@@ -1,0 +1,28 @@
+version: 1
+id: sat
+title: Literal、Clause、CNF 與 3-SAT
+type: definition
+parent: np
+order: 3
+status: complete
+verification: unverified
+references:
+- source: pdf-14
+  page: '2'
+summary: Literal 是布林變數或其否定。Clause 是若干 literal 的 OR。CNF 是若干 clause 的 AND。SAT 問是否存在使整式為真的賦值。此處 3-SAT 每句恰有三個文字出現位置，允許重複。
+blocks:
+- kind: definition
+  origin: explanation
+  body: Literal 是布林變數或其否定。Clause 是若干 literal 的 OR。CNF 是若干 clause 的 AND。SAT 問是否存在使整式為真的賦值。此處 3-SAT 每句恰有三個文字出現位置，允許重複。
+  title: Definition · Literal、Clause、CNF 與 3-SAT
+  references:
+  - source: pdf-14
+    page: '2'
+- kind: insight
+  origin: derivation
+  body: 檢查一組賦值只需逐句掃描。課堂以 Cook–Levin 的 CNF-SAT 為 NP 完全作為起點，講義不證明該基礎定理。
+  title: 解讀與例子
+  collapsed: false
+relations:
+- type: requires
+  target: complexity-classes

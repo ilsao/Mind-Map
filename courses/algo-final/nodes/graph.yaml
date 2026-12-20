@@ -1,0 +1,25 @@
+version: 1
+id: graph
+title: 圖、走訪與路徑
+type: definition
+parent: traversal
+order: 1
+status: complete
+verification: unverified
+references:
+- source: pdf-2
+  page: '1'
+summary: 區分有向與無向圖、走法與路徑，並比較圖的儲存方式。
+blocks:
+- kind: definition
+  origin: explanation
+  body: 圖 $G=(V,E)$ 中，有向邊只允許指定方向，無向邊可雙向走。walk 可重複頂點；簡單路徑不重複頂點。可達代表至少有一條路徑，包含長度零的自己。單位權距離 $\delta(s,v)$ 是最少邊數，不可達為無限大。
+  title: Definition · 圖、走訪與路徑
+  references:
+  - source: pdf-2
+    page: '1'
+- kind: insight
+  origin: derivation
+  body: 鄰接串列以 O(V+E) 空間列出所有鄰點，矩陣用 O(V²) 空間換取常數時間查邊。白色尚未發現，灰色已發現但未完成，黑色已完成。前驅記錄哪條邊把新點帶進搜尋樹。
+  title: 解讀與例子
+  collapsed: false

@@ -1,8 +1,8 @@
 version: 1
 id: topological
 title: Topological Sort
-parent: traversal
-order: 3
+parent: applications
+order: 2
 type: algorithm
 summary: 完成即插入串列前端，偵測灰邊時終止。
 status: complete
@@ -11,17 +11,6 @@ references:
 - source: pdf-4
   page: 1–3
 blocks:
-- kind: explanation
-  origin: source
-  body: Theorem (Back-edge characterization). A directed graph is acyclic if and only if a DFS of the graph
-    produces no back edge. A back edge (u, v) goes from a vertex to one of its ancestors in the DFS forest.
-    If such an edge exists, the tree path from v down to u, together with (u, v), forms a directed cycle. Conversely,
-    if a directed cycle exists, the first vertex of that cycle discovered by DFS eventually yields a back edge
-    before its recursive call finishes.
-  references:
-  - source: pdf-4
-    page: 1–3
-  title: Handout · 原文
 - kind: pseudocode
   origin: source
   body: |-
@@ -54,6 +43,30 @@ blocks:
   - source: pdf-4
     page: 1–3
 - kind: proof
+  origin: derivation
+  body: 對每條有向邊 u→v，掃描時若 v 白，遞迴使 v 先完成；若 v 黑，它已完成；若 v 灰，則 v 是活躍祖先，構成有向環，不能排序。因此在 DAG 裡 f[u]>f[v]，依完成時間遞減排列就符合每條邊。
+  title: 正確性證明 · 中文推導
+  collapsed: false
+- kind: complexity
+  origin: explanation
+  body: 在完成時插入表頭只需常數時間，總時間 O(V+E)，額外空間 O(V)。
+- kind: assessment
+  origin: explanation
+  body: 若完成順序為 F,D,B,E,C,A，拓撲序為何？
+  answer: A,C,E,B,D,F。反轉完成順序即可。
+- kind: explanation
+  origin: source
+  body: Theorem (Back-edge characterization). A directed graph is acyclic if and only if a DFS of the graph produces
+    no back edge. A back edge (u, v) goes from a vertex to one of its ancestors in the DFS forest. If such an
+    edge exists, the tree path from v down to u, together with (u, v), forms a directed cycle. Conversely, if
+    a directed cycle exists, the first vertex of that cycle discovered by DFS eventually yields a back edge before
+    its recursive call finishes.
+  references:
+  - source: pdf-4
+    page: 1–3
+  title: Handout · 原文
+  collapsed: true
+- kind: proof
   origin: source
   body: |-
     Edge/finish-time theorem for DAGs. If G is a DAG and (u, v) ∈ E, then f[u] > f[v]. Proof. Consider the moment DFS explores edge (u, v).
@@ -66,19 +79,10 @@ blocks:
   references:
   - source: pdf-4
     page: 1–3
-  title: Correctness proof · 講義原文
-- kind: proof
-  origin: derivation
-  body: 對每條有向邊 u→v，掃描時若 v 白，遞迴使 v 先完成；若 v 黑，它已完成；若 v 灰，則 v 是活躍祖先，構成有向環，不能排序。因此在 DAG 裡 f[u]>f[v]，依完成時間遞減排列就符合每條邊。
-  title: 正確性證明 · 中文推導
-  collapsed: false
-- kind: complexity
-  origin: explanation
-  body: 在完成時插入表頭只需常數時間，總時間 O(V+E)，額外空間 O(V)。
-- kind: assessment
-  origin: explanation
-  body: 若完成順序為 F,D,B,E,C,A，拓撲序為何？
-  answer: A,C,E,B,D,F。反轉完成順序即可。
+  title: 附錄 · 講義證明
+  collapsed: true
 relations:
 - type: requires
-  target: dfs
+  target: dag
+- type: requires
+  target: parenthesis

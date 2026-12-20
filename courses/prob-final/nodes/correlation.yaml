@@ -8,8 +8,13 @@ verification: unverified
 references:
 - source: slides-10
   page: 27–33
-summary: 10.2 相關係數
+summary: 本節涵蓋Correlation Coefficient、標準化和差的變異數、相關係數界限與等號。
 blocks:
 - kind: explanation
   origin: explanation
-  body: 共變異數會受單位影響。先除以各自標準差，再研究標準化兩變數的和與差，可以同時得到界限和等號條件。
+  body: |-
+    共變異數會受單位影響。先除以各自標準差，再研究標準化兩變數的和與差，可以同時得到界限和等號條件。
+
+    1. [Definition 10.2 · Correlation Coefficient](#d10-2)
+    2. [Lemma 10.2 · 標準化和差的變異數](#l10-2)
+    3. [Theorem 10.5 · 相關係數界限與等號](#t10-5)

@@ -9,8 +9,7 @@ verification: unverified
 references:
 - source: slides-9
   page: '27'
-summary: 'Let S be a subset of the three-dimensional Euclidean space with volume $\mathrm{Vol}(S)\ne0$. A point
-  is said '
+summary: 均勻分布在有界空間區域內時，機率取決於體積占比。
 blocks:
 - kind: definition
   origin: source
@@ -20,7 +19,7 @@ blocks:
     $$
     f(x,y,z)=\frac{\mathbf1_S(x,y,z)}{\mathrm{Vol}(S)}
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-9
     page: '27'

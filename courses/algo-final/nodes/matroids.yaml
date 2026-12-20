@@ -1,0 +1,24 @@
+version: 1
+id: matroids
+title: Matroid 與排程
+order: 2
+type: topic
+status: complete
+verification: unverified
+summary: 分清極大與最大，再從三套公理理解加權貪心的充分性和必要性。
+blocks:
+- kind: explanation
+  origin: explanation
+  body: |-
+    分清極大與最大，再從三套公理理解加權貪心的充分性和必要性。
+
+    1. [Definition 1 · Matroid 三公理](#independence)
+    2. [Definition 2 · 基底公理](#bases)
+    3. [Definition 3 · Circuit 消去公理](#circuit)
+    4. [Lemma 2 · 基底的大小與秩](#rank)
+    5. [森林構成 Graphic Matroid](#graphic)
+    6. [Theorem 1 · 生成樹交換性](#exchange)
+    7. [二分圖可匹配端點的 Matroid](#matching)
+    8. [Matroid Theorem](#matroid)
+    9. [單位工作與逾期罰金](#deadline)
+  title: 本章讀法與內容

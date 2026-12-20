@@ -8,8 +8,21 @@ verification: unverified
 references:
 - source: slides-9
   page: 3–31
-summary: 9.1 多變量分布
+summary: 本節涵蓋多變量聯合 PMF、多變量超幾何分布、獨立隨機變數族、多變量 PMF 分解、多變量離散期望、多變量聯合密度、多變量密度分解、多變量連續期望、獨立指數分布的最小值、空間均勻選點、條件密度連鎖法則。
 blocks:
 - kind: explanation
   origin: explanation
-  body: 固定想保留的變數，消去其餘座標即可求邊際。計算聯合密度時，獨立可拆成邊際乘積；有相依時改用條件密度的連鎖法則。
+  body: |-
+    固定想保留的變數，消去其餘座標即可求邊際。計算聯合密度時，獨立可拆成邊際乘積；有相依時改用條件密度的連鎖法則。
+
+    1. [Definition 9.1 · 多變量聯合 PMF](#d9-1)
+    2. [Remark 9.1 · 多變量超幾何分布](#x-hyper)
+    3. [Definition 9.2 · 獨立隨機變數族](#d9-2)
+    4. [Theorem 9.1 · 多變量 PMF 分解](#t9-1)
+    5. [Theorem 9.2 · 多變量離散期望](#t9-2)
+    6. [Definition 9.3 · 多變量聯合密度](#d9-3)
+    7. [Theorem 9.3 · 多變量密度分解](#t9-3)
+    8. [Theorem 9.4 · 多變量連續期望](#t9-4)
+    9. [Remark 9.2 · 獨立指數分布的最小值](#c-exponential)
+    10. [Definition 9.4 · 空間均勻選點](#d9-4)
+    11. [條件密度連鎖法則](#x-chain)

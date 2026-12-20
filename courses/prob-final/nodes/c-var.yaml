@@ -9,7 +9,7 @@ verification: unverified
 references:
 - source: slides-10
   page: 23–24
-summary: If the random variables are pairwise independent or, more generally, pairwise uncorrelated, then
+summary: 多項和的變異數須計入每對變數的共變異數。
 blocks:
 - kind: statement
   origin: source
@@ -19,7 +19,7 @@ blocks:
     $$
     \operatorname{Var}\left(\sum_i a_iX_i\right)=\sum_i a_i^2\operatorname{Var}(X_i)
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-10
     page: 23–24
@@ -28,6 +28,14 @@ blocks:
   body: 由雙線性，總變異數為 $\sum_{i,j}a_i a_j\operatorname{Cov}(X_i,X_j)$。對角為平方係數乘變異數，其餘配成兩倍的 i<j 項。兩兩不相關使後者消失。
   title: 證明與條件
   collapsed: false
+- kind: assessment
+  origin: derivation
+  body: 如何從 Bernoulli 指標得到二項變異數？
+  title: 例題 · 二項變異數
+  answer: 每項平方等於自身，故變異數為 $p-p^2$。不同次試驗獨立令協方差項歸零，總和為 $np(1-p)$。
+  references:
+  - source: slides-10
+    page: '25'
 relations:
 - type: requires
   target: t10-4

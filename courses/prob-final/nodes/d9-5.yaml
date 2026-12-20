@@ -9,8 +9,7 @@ verification: unverified
 references:
 - source: slides-9
   page: '32'
-summary: We say that n random variables $X_1,\ldots,X_n$ form a random sample of size n, from a (continuous or
-  discrete
+summary: 來自同一母體的隨機樣本須同時滿足獨立與同分布。
 blocks:
 - kind: definition
   origin: source
@@ -20,7 +19,7 @@ blocks:
     $$
     \bar X=\frac{X_1+\cdots+X_n}{n}
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-9
     page: '32'

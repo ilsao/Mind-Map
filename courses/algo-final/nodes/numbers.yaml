@@ -1,0 +1,28 @@
+version: 1
+id: numbers
+title: 三個數值決策問題
+type: definition
+parent: numeric
+order: 1
+status: complete
+verification: unverified
+references:
+- source: pdf-15
+  page: '1'
+summary: Partition 要把正整數序列的索引分成兩組等和。Subset Sum 要求某個索引子集的和恰為 T。0/1 Knapsack 要求某個子集的重量至多 W 且收益至少 K。所有數值使用二進位編碼。
+blocks:
+- kind: definition
+  origin: explanation
+  body: Partition 要把正整數序列的索引分成兩組等和。Subset Sum 要求某個索引子集的和恰為 T。0/1 Knapsack 要求某個子集的重量至多 W 且收益至少 K。所有數值使用二進位編碼。
+  title: Definition · 三個數值決策問題
+  references:
+  - source: pdf-15
+    page: '1'
+- kind: insight
+  origin: derivation
+  body: 同值不同索引各可使用一次。三題的證書都是 n 位選取向量。至多加 n 個數只額外需要對數位數，故驗證成本為輸入長度的多項式。
+  title: 解讀與例子
+  collapsed: false
+relations:
+- type: requires
+  target: complexity-classes

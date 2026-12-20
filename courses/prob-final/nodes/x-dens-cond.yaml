@@ -9,7 +9,9 @@ verification: unverified
 references:
 - source: slides-8
   page: 49–54
-summary: 'Conditional Distributions: Continuous Case'
+- source: slides-8
+  page: 49–54
+summary: 固定已知變數的值，在對應切面上以邊際密度正規化。
 blocks:
 - kind: definition
   origin: source
@@ -19,13 +21,36 @@ blocks:
     $$
     f_{X\mid Y}(x\mid y)=\frac{f(x,y)}{f_Y(y)},\quad E[X\mid Y=y]=\int x f_{X\mid Y}(x\mid y)\,dx
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-8
     page: 49–54
 - kind: insight
   origin: explanation
   body: 在邊際密度正的切面上計算。連續時單點事件機率為零，不可直接除以 $P(Y=y)$。若密度在 $0<y<x<1$ 為 2，則給定 y 後 X 在 $(y,1)$ 均勻，條件均值為 $(1+y)/2$。
+- kind: assessment
+  origin: derivation
+  body: 在單位方形有 $f=\tfrac32(x^2+y^2)$ 時求條件密度。若改為 $0<x<1,y>0$ 上 $e^{-y}$，求給定 y=2 的 X 均值。
+  title: 例題 · 兩種條件密度
+  answer: 第一題 $f_Y(y)=(1+3y^2)/2$，相除得 $3(x^2+y^2)/(1+3y^2)$。第二題邊際就是 $e^{-y}$，所以條件密度在 (0,1) 為 1，均值 1/2。
+  references:
+  - source: slides-8
+    page: 51–54
+- kind: insight
+  origin: explanation
+  body: |-
+    連續的 Y 通常滿足 $P(Y=y)=0$，不能直接用點事件作分母。可在密度連續且 $f_Y(y)>0$ 處，先條件於 $y<Y\le y+h$，將分子分母同除 h，再令 h 降至零。
+
+    $$
+    F_{X\mid Y}(t\mid y)=\int_{-\infty}^{t}f_{X\mid Y}(x\mid y)\,dx,\qquad
+    F_X(t)=\int_{\mathbb R} F_{X\mid Y}(t\mid y)f_Y(y)\,dy.
+    $$
+
+    代入條件密度後，第二式就是將聯合密度在 $x\le t$ 上積分。同理，將指示函數換成可積函數 g 就得到條件期望的積分公式。
+  title: 條件分布與全機率
+  references:
+  - source: slides-8
+    page: 49–54
 relations:
 - type: requires
   target: d8-4

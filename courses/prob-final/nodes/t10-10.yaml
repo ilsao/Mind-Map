@@ -9,8 +9,7 @@ verification: unverified
 references:
 - source: slides-10
   page: '45'
-summary: Let B be an event of a sample space with $P(B)>0$ and $P(B^c)>0$. Let X be a random variable defined
-  on the sa
+summary: 將樣本空間分成事件發生和未發生兩部分，加權合併兩個條件平均。
 blocks:
 - kind: statement
   origin: source
@@ -20,7 +19,7 @@ blocks:
     $$
     E(X)=E(X\mid B)P(B)+E(X\mid B^c)P(B^c)
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-10
     page: '45'

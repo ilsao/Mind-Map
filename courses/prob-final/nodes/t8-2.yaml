@@ -9,8 +9,7 @@ verification: unverified
 references:
 - source: slides-8
   page: '25'
-summary: 'Let $f(x,y)$ be the joint probability density function of random variables X and Y. If h is a function
-  of two '
+summary: 用函數值乘上聯合密度，在整個支撐區域積分。
 blocks:
 - kind: statement
   origin: source
@@ -20,7 +19,7 @@ blocks:
     $$
     E[h(X,Y)]=\int_{\mathbb R}\int_{\mathbb R}h(x,y)f(x,y)\,dx\,dy
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-8
     page: '25'
@@ -29,6 +28,14 @@ blocks:
   body: 對區域指示函數這就是 Definition 8.3。有限非負線性組合由線性成立。以簡單函數單調逼近非負可測 h，再分正負部。絕對可積確保相減有意義。
   title: 證明與條件
   collapsed: false
+- kind: assessment
+  origin: derivation
+  body: 單位正方形密度為 $\tfrac32(x^2+y^2)$，求 $E(X^2+Y^2)$。
+  title: 例題 · 單位方形積分
+  answer: 展開平方。兩個四次項各積出 1/5，交叉項積出 2/9，乘回係數得 $\frac32(2/5+2/9)=14/15$。
+  references:
+  - source: slides-8
+    page: '27'
 relations:
 - type: requires
   target: d8-3

@@ -9,7 +9,7 @@ verification: unverified
 references:
 - source: slides-9
   page: 5–6
-summary: If n marbles are drawn at random and $X_i$ is the number of the marbles of type i drawn, the joint probability
+summary: 不放回抽樣時，用各類別的選法數除以所有等可能的抽樣數。
 blocks:
 - kind: definition
   origin: source
@@ -19,13 +19,22 @@ blocks:
     $$
     p(\mathbf x)=\frac{\prod_{i=1}^r\binom{n_i}{x_i}}{\binom{\sum_i n_i}{n}},\quad \sum_i x_i=n
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-9
     page: 5–6
 - kind: insight
   origin: explanation
   body: 不放回抽樣。分母為所有等可能的 n 元子集數，分子依種類分開挑選。各類數目不能超過庫存。
+- kind: assessment
+  origin: derivation
+  body: 三色球各有 5、10、8 顆，抽 7 顆。求第一色數量的邊際。
+  title: 例題 · 合併顏色
+  answer: 固定第一色 x 顆，其餘兩色從合計 18 顆選 7−x 顆。依 Vandermonde 恆等式，$p_X(x)=\binom5x\binom{18}{7-x}/\binom{23}7$，x 為 0 至
+    5。
+  references:
+  - source: slides-9
+    page: 5–6
 relations:
 - type: requires
   target: d9-1

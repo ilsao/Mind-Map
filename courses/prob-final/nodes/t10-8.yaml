@@ -9,8 +9,7 @@ verification: unverified
 references:
 - source: slides-10
   page: '40'
-summary: Let $X_1,X_2,\ldots$ be an independent and identically distributed sequence of random variables with
-  finite me
+summary: 總量的變異來自每項的波動，也來自項數的波動。
 blocks:
 - kind: statement
   origin: source
@@ -20,7 +19,7 @@ blocks:
     $$
     \operatorname{Var}\left(\sum_{i=1}^N X_i\right)=E(N)\operatorname{Var}(X)+[E(X)]^2\operatorname{Var}(N)
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-10
     page: '40'

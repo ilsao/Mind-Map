@@ -9,7 +9,7 @@ verification: unverified
 references:
 - source: slides-9
   page: '46'
-summary: Multinomial distribution is a generalization of a binomial. Suppose that, whenever an experiment is performed,
+summary: 重複獨立進行類別機率固定的試驗，記錄各類別出現的次數。
 blocks:
 - kind: definition
   origin: source
@@ -19,7 +19,7 @@ blocks:
     $$
     p(\mathbf x)=\frac{n!}{\prod_i x_i!}\prod_i p_i^{x_i},\quad\sum_i x_i=n
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-9
     page: '46'

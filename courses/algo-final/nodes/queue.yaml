@@ -1,0 +1,28 @@
+version: 1
+id: queue
+title: Lemma 2 · FIFO 佇列不變量
+type: lemma
+parent: traversal
+order: 3
+status: complete
+verification: unverified
+references:
+- source: pdf-2
+  page: '3'
+summary: BFS 佇列中的距離不遞減，最遠只比最前方多一層。
+blocks:
+- kind: statement
+  origin: explanation
+  body: 若非空佇列依序存放距離 $d_1,\ldots,d_k$，則 $d_1\le\cdots\le d_k\le d_1+1$。減去隊首距離後是單調的 0–1 序列。
+  title: Lemma · Lemma 2 · FIFO 佇列不變量
+  references:
+  - source: pdf-2
+    page: '3'
+- kind: proof
+  origin: derivation
+  body: 初始只有 s。假設出列前成立，記原首為 r。移除後剩下 r 或 r+1，仍排序。這次新發現的每點距離都是 r+1 且加於尾端。若新的隊首是 r+1，隊內全相同；若仍為 r，差至多一。空佇列情形不需比較。故逐輪成立，出列距離永不下降。
+  title: 正確性證明
+  collapsed: false
+relations:
+- type: requires
+  target: layers

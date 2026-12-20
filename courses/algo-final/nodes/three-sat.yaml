@@ -1,0 +1,33 @@
+version: 1
+id: three-sat
+title: CNF-SAT → 3-SAT
+type: theorem
+parent: np
+order: 4
+status: complete
+verification: unverified
+references:
+- source: pdf-14
+  page: '2'
+summary: 每個 CNF 都能在多項式時間變成一個與原式等可滿足的 3-CNF。
+blocks:
+- kind: statement
+  origin: explanation
+  body: 每個 CNF 都能在多項式時間變成一個與原式等可滿足的 3-CNF。
+  title: Theorem · CNF-SAT → 3-SAT
+  references:
+  - source: pdf-14
+    page: '2'
+- kind: proof
+  origin: derivation
+  body: |-
+    空子句代表不可滿足，輸出 $(x\vee x\vee x)\land(\neg x\vee\neg x\vee\neg x)$。一或二文字用重複補滿。長度 r≥4 時每句獨立引入 r−3 個新變數。開頭 $(\ell_1\vee\ell_2\vee y_1)$，中間依次 $(\neg y_i\vee\ell_{i+2}\vee y_{i+1})$，$1\le i\le r-4$，末尾 $(\neg y_{r-3}\vee\ell_{r-1}\vee\ell_r)$。
+
+    若原句皆假，從頭強迫所有 y 為真，末尾必假。若原句有真文字，令 $y_i$ 為真恰當前 i+1 個文字皆假，每句均成立。轉換大小線性。3-SAT 可驗賦值，故為 NP 完全。
+  title: 正確性證明
+  collapsed: false
+relations:
+- type: requires
+  target: sat
+- type: requires
+  target: reduction

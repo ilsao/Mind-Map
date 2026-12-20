@@ -2,7 +2,7 @@ version: 1
 id: knapsack
 title: 0/1 Knapsack · 價值狀態
 parent: dp
-order: 3
+order: 5
 type: algorithm
 summary: A(i,p) 是只用前 i 件，恰好得到價值 p 的最小尺寸。
 status: complete
@@ -11,30 +11,6 @@ references:
 - source: pdf-1
   page: 24–28
 blocks:
-- kind: explanation
-  origin: source
-  body: For any 0 ≤ 𝑖 ≤ 𝑛 and 𝑝 ≥ 0, let 𝐴(𝑖, 𝑝) denote the minimum total size it requires to get a total value
-    of 𝒑 using only the first 𝒊 items. – 𝐴(𝑖, 𝑝) is defined to be ∞ if no such combination exists.
-  references:
-  - source: pdf-1
-    page: 24–28
-  title: Slides · 原文
-- kind: statement
-  origin: source
-  title: Recurrence · 遞迴式
-  references:
-  - source: pdf-1
-    page: 27
-  body: |-
-    $$
-    A(i,p)=
-    \begin{cases}
-    0 & i=0,\ p=0\\
-    \infty & i=0,\ p\ne0\\
-    \infty & i>0,\ p<0\\
-    \min\{A(i-1,p), A(i-1,p-b_i)+a_i\} & i>0,\ p\ge0
-    \end{cases}
-    $$
 - kind: pseudocode
   origin: explanation
   body: |-
@@ -61,3 +37,55 @@ blocks:
   origin: explanation
   body: 容量 4，物品 (尺寸,價值) 為 (3,5)、(2,4)、(2,4)，最佳值？
   answer: 後兩件恰好達 8。A(3,8)=4，A(3,9)=5 超出容量。
+- kind: insight
+  origin: explanation
+  body: 若本列與上列同值可略過，否則選第 i 件並回到 p−bᵢ。
+  title: 回推實際解
+- kind: example
+  origin: explanation
+  body: 另一種定義是 $B(i,w)$ 表示恰好用掉大小 w 的最大價值。空集合只有 $B(0,0)=0$，其他不可達或負下標為 $-\infty$。轉移為 $B(i,w)=\max\{B(i-1,w),B(i-1,w-a_i)+b_i\}$。答案是
+    w 從 0 到容量上限的最大值，不能只看剛好裝滿的那格。
+  title: 課堂例題與延伸分析
+  references:
+  - source: pdf-1
+    page: '29'
+- kind: explanation
+  origin: source
+  body: For any 0 ≤ 𝑖 ≤ 𝑛 and 𝑝 ≥ 0, let 𝐴(𝑖, 𝑝) denote the minimum total size it requires to get a total value
+    of 𝒑 using only the first 𝒊 items. – 𝐴(𝑖, 𝑝) is defined to be ∞ if no such combination exists.
+  references:
+  - source: pdf-1
+    page: 24–28
+  title: Slides · 原文
+  collapsed: true
+- kind: statement
+  origin: source
+  title: Recurrence · 遞迴式
+  references:
+  - source: pdf-1
+    page: 27
+  body: |-
+    $$
+    A(i,p)=
+    \begin{cases}
+    0 & i=0,\ p=0\\
+    \infty & i=0,\ p\ne0\\
+    \infty & i>0,\ p<0\\
+    \min\{A(i-1,p), A(i-1,p-b_i)+a_i\} & i>0,\ p\ge0
+    \end{cases}
+    $$
+  collapsed: true
+- kind: statement
+  origin: source
+  body: |-
+    $$
+    A(i,p)=\min\{A(i-1,p),A(i-1,p-b_i)+a_i\}
+    $$
+  title: Recurrence · 公式重排
+  references:
+  - source: pdf-1
+    page: 24–29
+  collapsed: true
+relations:
+- type: requires
+  target: dp-formulas

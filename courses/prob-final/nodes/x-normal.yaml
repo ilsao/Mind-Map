@@ -9,15 +9,14 @@ verification: unverified
 references:
 - source: slides-10
   page: 49–50
-summary: The distribution function of X is normal. The conditional distribution of Y, given that $X=x$, is normal
-  for e
+summary: 線性組合仍為常態。以條件平均與條件變異數看相關係數的影響。
 blocks:
 - kind: definition
   origin: source
   body: The distribution function of X is normal. The conditional distribution of Y, given that $X=x$, is normal
     for each x. The conditional expectation of Y, given that $X=x$, is a linear function of x. The conditional
     variance of Y, given that $X=x$, is constant.
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-10
     page: 49–50

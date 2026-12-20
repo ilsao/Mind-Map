@@ -1,0 +1,28 @@
+version: 1
+id: weak-duality
+title: Weak Duality · 弱對偶
+type: theorem
+parent: flow
+order: 3
+status: complete
+verification: unverified
+references:
+- source: pdf-13
+  page: '2'
+summary: 任意流值至多為任意割的容量，因此最大流不超過最小割。
+blocks:
+- kind: statement
+  origin: explanation
+  body: 任意流值至多為任意割的容量，因此最大流不超過最小割。
+  title: Theorem · Weak Duality · 弱對偶
+  references:
+  - source: pdf-13
+    page: '2'
+- kind: proof
+  origin: derivation
+  body: 割容量只加總原圖 S 到 T 的容量。由割流恆等式，先丟掉非負的反向流量，再以容量取代正向流量，兩步只會增加上界。等號恰在所有正向跨割原邊飽和、反向跨割原邊皆零時成立。任意一對達等號的流與割同時是最佳解。
+  title: 正確性證明
+  collapsed: false
+relations:
+- type: requires
+  target: cut-flow

@@ -8,8 +8,13 @@ verification: unverified
 references:
 - source: slides-8
   page: 55–64
-summary: 8.3 變數變換與摺積
+summary: 本節涵蓋一對一變換與 Jacobian、摺積、Convolution Theorem。
 blocks:
 - kind: explanation
   origin: explanation
-  body: 先求反函數與新支撐集，再計算反向 Jacobian 的絕對值。若只需要一個變數，最後把另一個積掉。
+  body: |-
+    先求反函數與新支撐集，再計算反向 Jacobian 的絕對值。若只需要一個變數，最後把另一個積掉。
+
+    1. [Theorem 8.8 · 一對一變換與 Jacobian](#t8-8)
+    2. [Definition 8.6 · Convolution · 摺積](#d8-6)
+    3. [Theorem 8.9 · Convolution Theorem](#t8-9)

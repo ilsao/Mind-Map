@@ -1,0 +1,29 @@
+version: 1
+id: bases
+title: Definition 2 · 基底公理
+type: definition
+parent: matroids
+order: 2
+status: complete
+verification: unverified
+references:
+- source: pdf-0
+  page: 37–39
+summary: 用基底交換描述同一擬陣的極大獨立集。
+blocks:
+- kind: definition
+  origin: explanation
+  body: 基底族 $\mathcal B$ 非空。若 A、B 為相異基底，對每個 $a\in A\setminus B$ 都有 $b\in B\setminus A$ 使 $(A-\{a\})\cup\{b\}\in\mathcal
+    B$。
+  title: Definition · Definition 2 · 基底公理
+  references:
+  - source: pdf-0
+    page: 37–39
+- kind: insight
+  origin: derivation
+  body: 由獨立集改用基底描述時，取所有極大獨立集。反過來取所有基底的子集即可恢復獨立集，因為有限獨立集可逐一增廣至極大。生成樹的交換定理是圖上的實例。
+  title: 解讀與例子
+  collapsed: false
+relations:
+- type: requires
+  target: independence

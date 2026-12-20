@@ -9,7 +9,7 @@ verification: unverified
 references:
 - source: slides-10
   page: '15'
-summary: Let a and b be real numbers. For random variables X and Y,
+summary: 展開兩項線性組合的變異數時，交叉項由共變異數決定。
 blocks:
 - kind: statement
   origin: source
@@ -19,7 +19,7 @@ blocks:
     $$
     \operatorname{Var}(aX+bY)=a^2\operatorname{Var}(X)+b^2\operatorname{Var}(Y)+2ab\operatorname{Cov}(X,Y)
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-10
     page: '15'

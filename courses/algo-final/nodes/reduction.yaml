@@ -1,0 +1,29 @@
+version: 1
+id: reduction
+title: Many-one Reduction、NP-hard 與 NP-complete
+type: definition
+parent: np
+order: 2
+status: complete
+verification: unverified
+references:
+- source: pdf-14
+  page: 1–2
+summary: 多項式歸約必須保留是與否兩種答案，方向決定能推出誰的困難性。
+blocks:
+- kind: definition
+  origin: explanation
+  body: $A\le_p B$ 表示存在多項式時間可算的 f，對所有 x 滿足 $x\in A\iff f(x)\in B$。每個 NP 問題都能如此歸約至 B 時，B 是 NP-hard。再有 B 屬 NP，才是
+    NP-complete。
+  title: Definition · Many-one Reduction、NP-hard 與 NP-complete
+  references:
+  - source: pdf-14
+    page: 1–2
+- kind: insight
+  origin: derivation
+  body: 若 B 屬 P，先轉換再求解就能在多項式時間內解 A。兩次歸約可合成，因第一次輸出長度至多是其執行時間。證明新問題 B 困難時，必須從已知困難問題 A 出發，而非反過來。
+  title: 解讀與例子
+  collapsed: false
+relations:
+- type: requires
+  target: complexity-classes

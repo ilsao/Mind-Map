@@ -1,0 +1,28 @@
+version: 1
+id: child-cut
+title: Lemma 2 · 非根割點與橋
+type: lemma
+parent: applications
+order: 8
+status: complete
+verification: unverified
+references:
+- source: pdf-5
+  page: '2'
+summary: 用子樹能回到的最早祖先區分割點和橋。
+blocks:
+- kind: statement
+  origin: explanation
+  body: 非根 u 是割點恰當有孩子 v 使 $low[v]\ge d[u]$。樹邊 (u,v) 是橋則要求 $low[v]>d[u]$。
+  title: Lemma · Lemma 2 · 非根割點與橋
+  references:
+  - source: pdf-5
+    page: '2'
+- kind: proof
+  origin: derivation
+  body: 若大於或等於，v 子樹沒有繞開 u 到達嚴格祖先的邊，刪 u 就會分離它。若每個孩子均能回到嚴格祖先，刪 u 後各子樹仍和上方連通。等號時子樹可經另一條邊回到 u，能避開樹邊卻避不開 u 本身，這正是兩種判定的差異。
+  title: 正確性證明
+  collapsed: false
+relations:
+- type: requires
+  target: low

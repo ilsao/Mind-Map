@@ -1,27 +1,21 @@
 version: 1
 id: paths
-title: 加權最短路徑
+title: 加權圖與 Bellman–Ford
+order: 7
 type: topic
-order: 4
-summary: 比較負權限制、鬆弛不變量與全點對 DP
 status: complete
 verification: unverified
-references:
-- source: pdf-10
-  page: '1'
+summary: 由合法走法見證建立上界，再以最短前綴證明每輪鬆弛的進度。
 blocks:
 - kind: explanation
-  origin: source
-  body: Bellman–Ford gives finite shortest-path distances when no negative-weight cycle is reachable from s.
-    A reachable negative cycle makes the distance to every vertex reachable from that cycle unbounded below.
-  references:
-  - source: pdf-10
-    page: '1'
-- kind: insight
   origin: explanation
   body: |-
-    | 問題 | 選擇 | 證明核心 |
-    |---|---|---|
-    | 單源、允許負邊 | Bellman–Ford | 路徑邊數 |
-    | 單源、非負邊 | Dijkstra | 最小估計值 |
-    | 任兩點 | Floyd–Warshall | 可用中繼點 |
+    由合法走法見證建立上界，再以最短前綴證明每輪鬆弛的進度。
+
+    1. [加權圖](#weighted)
+    2. [三角不等式](#triangle)
+    3. [鬆弛操作](#relaxation)
+    4. [Path-relaxation Lemma](#path-relax)
+    5. [可達負環判準](#negative)
+    6. [Bellman–Ford](#bellman)
+  title: 本章讀法與內容

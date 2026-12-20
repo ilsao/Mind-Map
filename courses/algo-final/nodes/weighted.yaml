@@ -1,0 +1,37 @@
+version: 1
+id: weighted
+title: 加權圖
+type: definition
+parent: paths
+order: 1
+status: complete
+verification: unverified
+references:
+- source: pdf-10
+  page: '1'
+summary: 加權圖為每條邊指定實數代價。路徑權重等於各邊權相加，空路徑權重為零。最短距離取所有可行走法權重的下確界。
+blocks:
+- kind: definition
+  origin: explanation
+  body: 加權圖為每條邊指定實數代價。路徑權重等於各邊權相加，空路徑權重為零。最短距離取所有可行走法權重的下確界。
+  title: Definition · 加權圖
+  references:
+  - source: pdf-10
+    page: '1'
+- kind: insight
+  origin: derivation
+  body: 不可達時距離為正無窮。若 s 可達負環且可從該環到 v，繞行任意多次可讓權重無下界，距離為負無窮。負邊本身不等於負環。
+  title: 解讀與例子
+  collapsed: false
+- kind: code
+  origin: explanation
+  body: |-
+    ~~~python
+    adj = {"s": [("a", 4), ("b", 1)], "b": [("a", 2)]}
+    for v, weight in adj["s"]:
+        print(v, weight)
+    ~~~
+  title: 鄰接串列
+relations:
+- type: requires
+  target: graph

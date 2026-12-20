@@ -9,8 +9,9 @@ verification: unverified
 references:
 - source: slides-9
   page: 16–18
-summary: 'We say that $X_1,\ldots,X_n$ have a continuous joint distribution if there exists a nonnegative function
-  of n '
+- source: slides-9
+  page: '20'
+summary: 多維區域的機率由聯合密度積分給出，消去座標可求邊際密度。
 blocks:
 - kind: definition
   origin: source
@@ -20,13 +21,36 @@ blocks:
     $$
     P(\mathbf X\in R)=\int_R f(\mathbf x)\,dx_1\cdots dx_n
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-9
     page: 16–18
 - kind: insight
   origin: explanation
   body: 全空間積分為 1。對未保留的變數積分即得邊際密度。聯合 CDF 在各座標下半直線上積分得到；令不需要的座標上界趨向正無窮，即得邊際 CDF。
+- kind: assessment
+  origin: derivation
+  body: 在 $0<t\le z\le y\le x\le1$ 上給定 $1/(xyz)$。檢查正規化並積掉 x。
+  title: 例題 · 四重積分
+  answer: 依 t、z、y、x 積分，上界依次為 z、y、x、1，每一步消去一個分母，最後得 1。固定其餘三變數，x 從 y 到 1，故邊際為 $-\log(y)/(yz)$，支撐外為零。
+  references:
+  - source: slides-9
+    page: 25–26
+- kind: insight
+  origin: explanation
+  body: |-
+    將密度在每個座標從負無窮積到對應門檻，得到聯合分布函數。對連續密度逐次套用微積分基本定理。
+
+    $$
+    F(\mathbf t)=\int_{-\infty}^{t_n}\!\cdots\!\int_{-\infty}^{t_1} f(\mathbf x)\,dx_1\cdots dx_n,\qquad
+    f(\mathbf t)=\frac{\partial^n F}{\partial t_n\cdots\partial t_1}.
+    $$
+
+    若沒有聯合密度便不能直接微分。例如令 X 均勻於單位區間，Y=X。兩個邊際都有密度，但所有質量都集中在面積為零的對角線上。
+  title: 從密度到 CDF 再回到密度
+  references:
+  - source: slides-9
+    page: '20'
 relations:
 - type: requires
   target: d8-3

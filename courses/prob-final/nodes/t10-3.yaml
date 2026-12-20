@@ -9,7 +9,7 @@ verification: unverified
 references:
 - source: slides-10
   page: 9–10
-summary: For random variables X and Y with finite variances,
+summary: 以二階矩控制乘積期望的絕對值，等號對應線性相依。
 blocks:
 - kind: statement
   origin: source
@@ -19,7 +19,7 @@ blocks:
     $$
     |E(XY)|\le\sqrt{E(X^2)E(Y^2)}
     $$
-  title: Slides · 原文與公式
+  title: 投影片命題與公式 · 英文整理
   references:
   - source: slides-10
     page: 9–10
