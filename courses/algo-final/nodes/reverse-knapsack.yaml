@@ -28,6 +28,30 @@ blocks:
     反向每個物品欄恰為 1，故 p、q 恰選一個。補數非負迫使重量不超過 W，未選收益不超過 R，故所選收益至少 K。共 $2n+O(\log(W+1)+\log(R+1))$ 個數，每個長 $O((n+2)\log B)$ 位元，故為多項式歸約。
   title: 正確性證明
   collapsed: false
+- kind: assessment
+  origin: derivation
+  body: 為何兩種數位歸約都要避免進位？
+  title: 講義自測 1
+  answer: 要從總和等於目標逐欄推回原限制。若一欄溢出可替下一欄補缺，反向推理便不成立。
+  references:
+  - source: pdf-15
+    page: '5'
+- kind: assessment
+  origin: derivation
+  body: 為何使用未選收益？
+  title: 講義自測 2
+  answer: 總收益 P 減去所選收益就是未選收益。至少賺 K 等價於未選收益至多 P−K，和重量上限一樣能加非負補數到達目標。
+  references:
+  - source: pdf-15
+    page: '5'
+- kind: assessment
+  origin: derivation
+  body: 如何處理 Subset Sum 到 Partition 的兩個邊界？
+  title: 講義自測 3
+  answer: 若 T 大於總和 S，直接輸出固定無解例 {1,2}。若 2T=S，不加入零。其餘情況加入兩側差額的絕對值，原解可將差額補到較小側，反向移除它便有一側和為 T。
+  references:
+  - source: pdf-15
+    page: '5'
 relations:
 - type: requires
   target: numbers

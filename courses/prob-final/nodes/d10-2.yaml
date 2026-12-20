@@ -9,6 +9,8 @@ verification: unverified
 references:
 - source: slides-10
   page: '28'
+- source: slides-10
+  page: '27'
 summary: 將共變異數除以兩個標準差的乘積，得到無單位的線性相關指標。
 blocks:
 - kind: definition
@@ -26,6 +28,13 @@ blocks:
 - kind: insight
   origin: explanation
   body: 相關係數衡量線性關聯。任一變數為常數，標準差為零，相關係數未定義。零相關也不必然獨立。
+- kind: insight
+  origin: explanation
+  body: 設 $X^*=(X-E[X])/\sigma_X$，對 Y 同樣處理。由雙線性，$\operatorname{Cov}(X^*,Y^*)=\operatorname{Cov}(X,Y)/(\sigma_X\sigma_Y)$。正比例換單位不改變標準化後的變數。若只把其中一個變數乘負數，標準差按絕對值放大，相關係數則反號。
+  title: 為何要標準化
+  references:
+  - source: slides-10
+    page: '27'
 relations:
 - type: requires
   target: d10-1

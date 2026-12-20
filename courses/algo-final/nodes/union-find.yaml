@@ -10,6 +10,8 @@ verification: unverified
 references:
 - source: pdf-7
   page: 1–5
+- source: pdf-7
+  page: 5–6
 blocks:
 - kind: pseudocode
   origin: explanation
@@ -86,6 +88,46 @@ blocks:
   - source: pdf-7
     page: 5
   collapsed: true
+- kind: insight
+  origin: explanation
+  body: 初始各自成樹。依序合併 (1,2)、(3,4)，還有三個集合。假設平手讓第一個根保留，合併 (1,3) 後，4→3→1。Find(4) 會將 4 直接接到 1，集合仍為 {1,2,3,4} 與 {5}。最後合併
+    (4,5) 時先找代表元 1 和 5，只剩一個集合。
+  title: 五個元素的操作追蹤
+  references:
+  - source: pdf-7
+    page: 5–6
+- kind: assessment
+  origin: derivation
+  body: 父指標向上為何秩嚴格增加？
+  title: 講義自測 1
+  answer: 低秩樹接到高秩樹，平手就將勝者升一秩。壓縮改接更上層祖先，仍嚴格遞增。
+  references:
+  - source: pdf-7
+    page: '6'
+- kind: assessment
+  origin: derivation
+  body: 何時要升秩？
+  title: 講義自測 2
+  answer: 只有等秩根合併時，較低秩的樹接到較高者不會超過原高度上界。
+  references:
+  - source: pdf-7
+    page: '6'
+- kind: assessment
+  origin: derivation
+  body: 秩為何不超過 log₂ n？
+  title: 講義自測 3
+  answer: 秩 r 需要至少 2ʳ 個元素，全部只有 n 個。
+  references:
+  - source: pdf-7
+    page: '6'
+- kind: assessment
+  origin: derivation
+  body: 壓縮後集合為何相同？
+  title: 講義自測 4
+  answer: 只把祖先鏈上的點接到原本的根，所有代表元保持不變。
+  references:
+  - source: pdf-7
+    page: '6'
 relations:
 - type: requires
   target: size-rank

@@ -111,6 +111,38 @@ blocks:
     page: 1–4
   title: 附錄 · 講義證明
   collapsed: true
+- kind: assessment
+  origin: derivation
+  body: 定案代表什麼？
+  title: 講義自測 1
+  answer: 估計等於最短距離，之後不必再降低。
+  references:
+  - source: pdf-11
+    page: '4'
+- kind: assessment
+  origin: derivation
+  body: 非負性用在哪裡？
+  title: 講義自測 2
+  answer: 沿最短路取第一個未定案點，從它走到終點的後綴長度非負，因此前綴不比整條路長。
+  references:
+  - source: pdf-11
+    page: '4'
+- kind: assessment
+  origin: derivation
+  body: 零權邊會讓前驅成環嗎？
+  title: 講義自測 3
+  answer: 只由定案點嚴格改善未定案點，沿前驅回走時定案次序嚴格變早，即使距離相等也不成環。
+  references:
+  - source: pdf-11
+    page: '4'
+- kind: assessment
+  origin: derivation
+  body: 二元堆的時間成本？
+  title: 講義自測 4
+  answer: 最多 V 次取最小和 E 次降鍵，每次至多對數時間，合計 O((V+E) log V)。
+  references:
+  - source: pdf-11
+    page: '4'
 relations:
 - type: requires
   target: extract-min

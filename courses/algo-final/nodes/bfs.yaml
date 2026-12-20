@@ -10,6 +10,8 @@ verification: unverified
 references:
 - source: pdf-2
   page: 1–5
+- source: pdf-8
+  page: 5–30
 blocks:
 - kind: pseudocode
   origin: source
@@ -76,6 +78,67 @@ blocks:
     page: 1–5
   title: 附錄 · 講義證明
   collapsed: true
+- kind: insight
+  origin: explanation
+  body: |-
+    左端為隊首。起始只有 s，跟著投影片的鄰點順序記錄。
+
+    |取出|新發現|剩餘佇列|
+    |---|---|---|
+    |s|w, r|w, r|
+    |w|t, x|r, t, x|
+    |r|v|t, x, v|
+    |t|u|x, v, u|
+    |x|y|v, u, y|
+    |v|無|u, y|
+    |u|無|y|
+    |y|無|空|
+
+    距離依序分成 {s}、{w,r}、{t,x,v}、{u,y}。由新發現欄讀出前驅，例如 y 由 x 發現，沿前驅倒讀得到 s→w→x→y。
+  title: 課堂追蹤 · 每次掃描後的佇列
+  references:
+  - source: pdf-8
+    page: 5–30
+- kind: assessment
+  origin: derivation
+  body: 用堆疊取代 FIFO 會失去哪個保證？
+  title: 講義自測 1
+  answer: 堆疊可能先走完深分支，讓更長的路徑先標記頂點。FIFO 會先取出所有較淺層頂點。
+  references:
+  - source: pdf-2
+    page: '6'
+- kind: assessment
+  origin: derivation
+  body: 同距離頂點能交換順序嗎？
+  title: 講義自測 2
+  answer: 可以。保持整層先於下一層處理，距離就不變，但有多條最短路時前驅可能改變。
+  references:
+  - source: pdf-2
+    page: '6'
+- kind: assessment
+  origin: derivation
+  body: 為何第一次發現便可標記？
+  title: 講義自測 3
+  answer: 若存在更短路，它的倒數第二點在更早一層，早應發現此點，矛盾。
+  references:
+  - source: pdf-2
+    page: '6'
+- kind: assessment
+  origin: derivation
+  body: 前驅會成環嗎？
+  title: 講義自測 4
+  answer: 沿前驅每次距離減一，有限步後必達零，不可能回到原值。
+  references:
+  - source: pdf-2
+    page: '6'
+- kind: assessment
+  origin: derivation
+  body: 邊權皆正但不同時哪一步失效？
+  title: 講義自測 5
+  answer: 分層只按邊數。直接邊成本 10，兩條成本 1 的邊相接只需 2，首次發現不再保證最小成本。
+  references:
+  - source: pdf-2
+    page: '6'
 relations:
 - type: requires
   target: queue

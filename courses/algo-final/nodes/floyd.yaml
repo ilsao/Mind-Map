@@ -92,6 +92,46 @@ blocks:
     page: 1–5
   title: 附錄 · 講義證明
   collapsed: true
+- kind: assessment
+  origin: derivation
+  body: 第 k 層矩陣記錄什麼？
+  title: 講義自測 1
+  answer: 端點不限，中繼點只准使用編號 1 到 k 的最短距離。
+  references:
+  - source: pdf-12
+    page: '5'
+- kind: assessment
+  origin: derivation
+  body: 為何最外層是 k？
+  title: 講義自測 2
+  answer: 更新一層要使用上一層已經完成的所有點對資料，任意交換迴圈可能漏掉尚未更新的子路徑。
+  references:
+  - source: pdf-12
+    page: '5'
+- kind: assessment
+  origin: derivation
+  body: 為何能在 k 處切開？
+  title: 講義自測 3
+  answer: 無負環時可選簡單最短路。若經過 k，它只作中繼一次，兩段都只用更早的中繼點，且任一段可改善就與最短性矛盾。
+  references:
+  - source: pdf-12
+    page: '5'
+- kind: assessment
+  origin: derivation
+  body: 如何看出負環？
+  title: 講義自測 4
+  answer: 有負對角元素等價於有負閉合走法，分解後至少含一個負環。
+  references:
+  - source: pdf-12
+    page: '5'
+- kind: assessment
+  origin: derivation
+  body: 時間和空間成本？
+  title: 講義自測 5
+  answer: n 輪各更新 n² 個點對。無負環時第 k 列與欄在當輪不變，可原地更新，時間 O(n³)，空間 O(n²)。
+  references:
+  - source: pdf-12
+    page: '5'
 relations:
 - type: requires
   target: floyd-stage

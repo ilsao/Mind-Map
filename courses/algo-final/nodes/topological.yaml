@@ -10,6 +10,8 @@ verification: unverified
 references:
 - source: pdf-4
   page: 1–3
+- source: pdf-9
+  page: 5–8
 blocks:
 - kind: pseudocode
   origin: source
@@ -81,6 +83,22 @@ blocks:
     page: 1–3
   title: 附錄 · 講義證明
   collapsed: true
+- kind: insight
+  origin: explanation
+  body: 對每條邊 $(u,v)$，樹邊由巢狀區間得到 $f[v]<f[u]$。前向邊與交叉邊在掃描時指向已完成的黑點，也滿足同一不等式。回邊會和祖先到後代的樹路徑構成環，在 DAG 不可能存在。所以按完成時間遞減排列得到一對一的名次函數
+    $\pi:V\to\{1,\ldots,|V|\}$，每條邊都滿足 $\pi(u)<\pi(v)$。
+  title: 逐類檢查有向邊
+  references:
+  - source: pdf-9
+    page: 5–8
+- kind: assessment
+  origin: derivation
+  body: 拓撲序為何可能不唯一？
+  title: 講義自測 1
+  answer: 若 a、b 都只指向 c，abc 與 bac 都使每條邊由早指向晚，a 和 b 沒有先後限制。
+  references:
+  - source: pdf-4
+    page: '3'
 relations:
 - type: requires
   target: dag

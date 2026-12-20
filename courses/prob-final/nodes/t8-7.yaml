@@ -9,6 +9,8 @@ verification: unverified
 references:
 - source: slides-8
   page: '38'
+- source: slides-8
+  page: '37'
 summary: 聯合密度幾乎處處等於邊際密度的乘積，等價於獨立。
 blocks:
 - kind: statement
@@ -36,6 +38,13 @@ blocks:
   references:
   - source: slides-8
     page: 39–41
+- kind: insight
+  origin: explanation
+  body: 由獨立得 $F(x,y)=F_X(x)F_Y(y)$。先對 x 微分得 $F_x(x,y)=f_X(x)F_Y(y)$，再對 y 微分得 $F_{xy}(x,y)=f_X(x)f_Y(y)$。在密度連續處，左式就是聯合密度。一般情況只要求密度幾乎處處相等。
+  title: 另一個證法 · 依序微分
+  references:
+  - source: slides-8
+    page: '37'
 relations:
 - type: requires
   target: d8-4

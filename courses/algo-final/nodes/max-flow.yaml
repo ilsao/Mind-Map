@@ -89,6 +89,54 @@ blocks:
     page: 3–7
   title: 附錄 · 講義證明
   collapsed: true
+- kind: assessment
+  origin: derivation
+  body: 跨割為何計淨流量？
+  title: 講義自測 1
+  answer: 把來源側各點的流出減流入加總，同側邊互消，中間點守恆，從另一側流回的量必須扣除。
+  references:
+  - source: pdf-13
+    page: '8'
+- kind: assessment
+  origin: derivation
+  body: 每條原圖路徑都有飽和邊，是否已達最大流？
+  title: 講義自測 2
+  answer: 未必。上題先送一單位後原圖每條路都有飽和邊，卻仍可用反向弧撤回重配。必須檢查殘餘圖是否沒有增廣路。
+  references:
+  - source: pdf-13
+    page: '8'
+- kind: assessment
+  origin: derivation
+  body: 終止割的反向原邊為何流量為零？
+  title: 講義自測 3
+  answer: 否則它的反向殘餘弧會從可達側通到不可達側，矛盾。
+  references:
+  - source: pdf-13
+    page: '8'
+- kind: assessment
+  origin: derivation
+  body: 最大流的正確性依賴整數容量嗎？
+  title: 講義自測 4
+  answer: 沒有增廣路即最優的證明不需要整數性。從零流開始每次至少增一的終止與輪數保證才用到它。
+  references:
+  - source: pdf-13
+    page: '8'
+- kind: assessment
+  origin: derivation
+  body: 整數容量是否保證每個最佳解都是整數？
+  title: 講義自測 5
+  answer: 只保證存在整數最佳解。例如容量 1 的共同入口後接兩條單位容量支路，各送一半就達入口上界。
+  references:
+  - source: pdf-13
+    page: '8'
+- kind: assessment
+  origin: derivation
+  body: Edmonds–Karp 和 Dinic 如何利用 BFS？
+  title: 講義自測 6
+  answer: 前者每次取最短增廣路，以同一弧再次成為瓶頸前的層數增加限制次數。後者建分層圖並送阻塞流，每輪使匯點層數嚴格增加。兩者都按圖的大小限制工作量，無須按流值計輪數。
+  references:
+  - source: pdf-13
+    page: '8'
 relations:
 - type: requires
   target: augmentation

@@ -65,6 +65,38 @@ blocks:
     page: '3'
   title: 附錄 · 講義證明
   collapsed: true
+- kind: assessment
+  origin: derivation
+  body: 已知 A 為 NP 完全，將 B 歸約到 A 能證明 B 為 NP 困難嗎？
+  title: 講義自測 1
+  answer: 不能。這只給 B 一個借助 A 的解法。要把困難性傳給 B，須從 A 歸約到 B。
+  references:
+  - source: pdf-14
+    page: '6'
+- kind: assessment
+  origin: derivation
+  body: 建邊時少掉任一條件有何反例？
+  title: 講義自測 2
+  answer: 取兩句 (x∨x∨x) 和 (¬x∨¬x∨¬x)，公式不可滿足。若允許句內邊，同一句兩個出現位置就成大小 2 的團。若允許互補邊，跨句也會錯得大小 2 的團。
+  references:
+  - source: pdf-14
+    page: '6'
+- kind: assessment
+  origin: derivation
+  body: 最大團最佳化版為何 NP 困難？
+  title: 講義自測 3
+  answer: 求出最大團的大小再和 k 比較，就解出 NP 完全的決策版。最佳化版輸出數值或集合，通常只把決策問題稱為 NP 完全。
+  references:
+  - source: pdf-14
+    page: '6'
+- kind: assessment
+  origin: derivation
+  body: 子集和的兩個補數能都取 1 嗎？
+  title: 講義自測 4
+  answer: 不能。某句只有一個真文字時，最多補到 3，達不到目標 4。
+  references:
+  - source: pdf-14
+    page: '6'
 relations:
 - type: requires
   target: three-sat

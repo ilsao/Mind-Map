@@ -103,6 +103,14 @@ blocks:
   references:
   - source: pdf-9
     page: 15–20
+- kind: assessment
+  origin: derivation
+  body: 割點判斷為何包含等號？
+  title: 講義自測 1
+  answer: 等號代表子樹可繞回非根 u，無法繞到 u 以上。刪除 u 仍會斷開。此時樹邊在環上，不是橋。
+  references:
+  - source: pdf-5
+    page: '4'
 relations:
 - type: requires
   target: root-cut

@@ -9,6 +9,8 @@ verification: unverified
 references:
 - source: slides-8
   page: '17'
+- source: slides-8
+  page: '16'
 summary: 對另一座標積分時，上下限取決於聯合密度的支撐區域。
 blocks:
 - kind: definition
@@ -35,6 +37,20 @@ blocks:
   references:
   - source: slides-8
     page: 21–22
+- kind: insight
+  origin: explanation
+  body: |-
+    對任意可測集合 B，兩種算法必須給出相同機率。
+
+    $$
+    \int_B f_Y(y)\,dy=P(Y\in B)=\int_B\left(\int_{\mathbb R} f(x,y)\,dx\right)dy.
+    $$
+
+    若兩個被積函數在正測度集合上不同，取其中一方嚴格較大的集合為 B 即矛盾，所以兩者幾乎處處相等。
+  title: 由事件推回密度的理由
+  references:
+  - source: slides-8
+    page: '16'
 relations:
 - type: requires
   target: d8-3

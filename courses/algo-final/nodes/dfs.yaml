@@ -10,6 +10,10 @@ verification: unverified
 references:
 - source: pdf-3
   page: 1–6
+- source: pdf-8
+  page: 31–53
+- source: pdf-3
+  page: '7'
 blocks:
 - kind: pseudocode
   origin: source
@@ -98,6 +102,53 @@ blocks:
 
     - If xi is no longer WHITE, then xi must have been discovered sometime after u was discovered, because it was WHITE at time d[u]. Since xi−1 is a descendant of u, the call for u is still active when this edge is examined. Any vertex discovered while the call for u is active becomes a descendant of u by the active-call lemma. Again we get a contradiction. Thus no such first non-descendant xi can exist. Therefore every vertex on the path, including v, is a descendant of u. This proves the theorem.
   collapsed: true
+- kind: insight
+  origin: explanation
+  body: 第一個遞迴分支依序發現 u′、v′、y、x，再依相反順序完成。時間區間依次為 [1,8]、[2,7]、[3,6]、[4,5]。此時 w 尚白，外層迴圈從 w 開始第二棵樹。w 的區間為 [9,12]，z
+    為 [10,11]。時間 6 時 y 已完成，v′ 和 u′ 尚在堆疊中。
+  title: 課堂追蹤 · 兩棵 DFS 樹
+  references:
+  - source: pdf-8
+    page: 31–53
+- kind: insight
+  origin: explanation
+  body: 由括號定理，含自己在內的祖先判準是 $d[u]\le d[v]$ 且 $f[v]\le f[u]$。要測嚴格祖先時，兩邊都改為嚴格不等號。預處理一次 DFS 後，每次查詢只用兩次比較。
+  title: 常數時間的祖先測試
+  references:
+  - source: pdf-3
+    page: '7'
+- kind: assessment
+  origin: derivation
+  body: 兩個區間可以先後開始、交錯結束嗎？
+  title: 講義自測 1
+  answer: 不行。後進入的呼叫必須先返回，外層才能結束。
+  references:
+  - source: pdf-3
+    page: '8'
+- kind: assessment
+  origin: derivation
+  body: 若 v 的區間嚴格包含於 u 的區間呢？
+  title: 講義自測 2
+  answer: v 是 u 的嚴格後代，不一定是直接孩子。
+  references:
+  - source: pdf-3
+    page: '8'
+- kind: assessment
+  origin: derivation
+  body: 白路徑為何要看發現 u 的瞬間？
+  title: 講義自測 3
+  answer: 已黑的中繼點不會再展開。例如先完成孤立出邊為空的 v，再由 u 掃到 v，雖然可達卻沒有祖先關係。
+  references:
+  - source: pdf-3
+    page: '8'
+- kind: assessment
+  origin: derivation
+  body: 如何用時間分辨回邊與交叉邊？
+  title: 講義自測 4
+  answer: 回邊指向祖先，終點區間包含起點區間，自環兩者相等。交叉邊兩區間分離，終點在起點被發現前就已完成。
+  references:
+  - source: pdf-3
+    page: '8'
 relations:
 - type: requires
   target: active

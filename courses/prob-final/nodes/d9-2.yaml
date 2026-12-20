@@ -9,6 +9,8 @@ verification: unverified
 references:
 - source: slides-9
   page: '11'
+- source: slides-9
+  page: 9–10
 summary: 相互獨立要求任意聯合事件都能分解，僅檢查兩兩獨立並不足夠。
 blocks:
 - kind: definition
@@ -26,6 +28,20 @@ blocks:
 - kind: insight
   origin: explanation
   body: 兩兩獨立不夠。兩公平獨立位元 A、B 與其 XOR 兩兩獨立，但三者同為 0 的機率為 1/4，並非 1/8。取各自可測函數仍獨立，理由是對每個事件取原像。
+- kind: insight
+  origin: explanation
+  body: |-
+    在定義中令某些集合等於整條實線，這些座標的事件必然發生，乘積中對應因子為 1。故相互獨立會傳給任意子族。若每個集合都取 $(-\infty,t_i]$，便得到
+
+    $$
+    F(t_1,\ldots,t_n)=\prod_i F_{X_i}(t_i).
+    $$
+
+    反過來，若所有門檻都滿足此式，聯合分布和邊際的乘積分布有相同 CDF，因此相等。對離散變數改取各單點便得到式 (9.4)。
+  title: 子族與多維分布函數判準
+  references:
+  - source: slides-9
+    page: 9–10
 relations:
 - type: requires
   target: x-independent

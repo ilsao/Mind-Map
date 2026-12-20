@@ -87,3 +87,34 @@ test('both finals trace each lesson to a page and cover every source and chapter
     assert.deepEqual(sources, new Set(index.sources?.map((s) => s.id)))
   }
 })
+
+test('probability lessons cite the teaching pages beyond chapter introductions', () => {
+  const { units } = courses.find((c) => c.index.id === 'prob-final')!
+  for (const [source, last] of Object.entries({ 'slides-8': 64, 'slides-9': 48, 'slides-10': 50 })) {
+    const cited = new Set<number>()
+    for (const lesson of units.filter((n) => n.type !== 'topic')) {
+      for (const part of [lesson, ...(lesson.blocks ?? [])]) {
+        for (const ref of part.references ?? []) {
+          if (ref.source !== source) continue
+          const [a, b = a] = String(ref.page).split('–').map(Number)
+          for (let page = a; page <= b; page++) cited.add(page)
+        }
+      }
+    }
+    for (let page = 3; page <= last; page++) assert.ok(cited.has(page), source + ' page ' + page)
+  }
+})
+
+test('handout review questions have individual answers and a source page', () => {
+  const { units } = courses.find((c) => c.index.id === 'algo-final')!
+  const questions = units.flatMap((u) => u.blocks ?? []).filter((b) => b.title?.startsWith('講義自測'))
+  const expected = [5, 4, 1, 1, 3, 4, 0, 0, 4, 4, 5, 6, 4, 3]
+  for (const [i, count] of expected.entries()) {
+    const group = questions.filter((b) => b.references?.[0].source === 'pdf-' + (i + 2))
+    assert.equal(group.length, count)
+    for (const block of group) {
+      assert.equal(block.kind, 'assessment')
+      assert.ok(block.answer && block.references?.[0].page)
+    }
+  }
+})

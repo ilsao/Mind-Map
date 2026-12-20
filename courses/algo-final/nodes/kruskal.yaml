@@ -80,6 +80,30 @@ blocks:
     page: 1–4
   title: 附錄 · 講義證明
   collapsed: true
+- kind: assessment
+  origin: derivation
+  body: 環為何必須再跨割一次？
+  title: 講義自測 1
+  answer: 從一側出發跨到另一側後，閉合前必須回來。
+  references:
+  - source: pdf-6
+    page: '5'
+- kind: assessment
+  origin: derivation
+  body: 為何用當前連通分量作割？
+  title: 講義自測 2
+  answer: 已選邊都在分量內，割尊重森林。更輕的跨割邊若早已處理，當時也不成環，早應被選中。
+  references:
+  - source: pdf-6
+    page: '5'
+- kind: assessment
+  origin: derivation
+  body: 同權邊如何交換？
+  title: 講義自測 3
+  answer: 換入後成本不增，仍為最佳解。只需存在包含當前選擇的最佳樹，不必唯一。
+  references:
+  - source: pdf-6
+    page: '5'
 relations:
 - type: requires
   target: safe-edge
