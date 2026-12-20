@@ -1,3 +1,4 @@
+import { Library } from './Library.tsx'
 import icon from './atlas.svg?inline'
 import { useEffect, useRef, useState } from 'react'
 import {
@@ -58,7 +59,8 @@ export function App() {
         </p>
       </section>
     )
-  const selected = catalog.find((c) => c.id === courseId) ?? catalog[0]
+  const selected = catalog.find((c) => c.id === courseId)
+  if (!selected) return <Library catalog={catalog} />
   return (
     <Workspace
       key={selected.id}

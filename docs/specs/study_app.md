@@ -5,3 +5,5 @@
 - UI-3　考試範圍切換後，顯示對應目標、未涵蓋項目與範圍外先修。資料載入失敗須顯示診斷。
 
 驗收用 `tests/core.test.ts`（UI-1）和 `tests/browser.spec.ts`（UI-1 至 3）。例如搜尋 Dijkstra，展開證明，設定書籤，再重載並切換閱讀檢視，確認內容與進度一致。
+
+- UI-4　首頁列出教材，可搜尋教材、開啟心智圖、展開章節進入閱讀。索引中的根節點為章，其餘按原順序列為小節，既有深層連結仍可直接使用。驗收見 tests/library.spec.ts 與 tests/authoring.spec.ts。
