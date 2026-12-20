@@ -19,6 +19,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run check
+      - run: cp offline/index.html dist/study.html
       - uses: actions/upload-artifact@v4
         with:
           name: site
@@ -58,3 +59,22 @@ jobs:
             git push origin HEAD:gh-pages
           fi
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Verify the public shelf and standalone page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          site=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url)
+          for attempt in {1..20}; do
+            if [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" != "$GITHUB_SHA" ]]; then
+              exit 0
+            fi
+            if curl -fsS --max-time 15 "${site%/}/?v=$GITHUB_SHA-$attempt" | cmp -s - index.html &&
+               curl -fsS --max-time 20 "${site%/}/study.html?v=$GITHUB_SHA-$attempt" | cmp -s - study.html; then
+              echo "::notice::Verified both public HTML files against the tested build"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Public Pages files did not match the tested build"
+          exit 1

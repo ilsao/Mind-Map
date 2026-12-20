@@ -29,3 +29,28 @@ test('UI-4 final exam opens cited BFS handout and proof from its chapter', async
   await expect(lesson).toContainText('BFS shortest-path theorem')
   await expect(lesson).toContainText('真實距離')
 })
+
+test('UI-4 a stale catalog cannot hide the final exam on the shelf or deep links', async ({ page }) => {
+  await page.route('**/knowledge/catalog.json', (route) =>
+    route.fulfill({ json: [{ id: 'algorithms', title: '最短路徑演算法' }] }),
+  )
+  await page.goto('/')
+  await expect(page.getByRole('link', { name: '演算法期末', exact: true })).toBeVisible()
+  await page.goto('/#/algo-final/map')
+  await page.reload()
+  await expect(page.getByRole('button', { name: '切換課程，演算法期末' })).toBeVisible()
+})
+
+test('SITE-2 the standalone URL opens the final exam without any JSON requests', async ({ page }) => {
+  const requests: string[] = []
+  page.on('request', (request) => {
+    if (request.url().includes('/knowledge/')) requests.push(request.url())
+  })
+  await page.route('**/study.html', (route) =>
+    route.fulfill({ path: 'offline/index.html', contentType: 'text/html' }),
+  )
+  await page.goto('/study.html#/algo-final/read/bfs')
+  await expect(page.locator('.lesson')).toContainText('BFS · Breadth-First Search')
+  await expect(page.locator('.lesson')).toContainText('真實距離')
+  expect(requests).toEqual([])
+})

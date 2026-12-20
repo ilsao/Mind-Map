@@ -1,5 +1,7 @@
 # MindAtlas 知識地圖
 
+[演算法期末 · 直接閱讀](https://ilsao.github.io/Mind-Map/study.html#/algo-final/read/greedy) · [期末心智圖](https://ilsao.github.io/Mind-Map/study.html#/algo-final/map)
+
 [開啟 MindAtlas 線上版](https://ilsao.github.io/Mind-Map/) · [GitHub Pages 發布紀錄](docs/decisions/GitHubPages_decision.md)
 
 將教材寫入獨立的 YAML 節點，即可產生繁體中文的互動心智圖、依賴圖、線性閱讀和考試範圍。內容使用 Markdown、KaTeX、程式碼與圖解。網站為靜態檔案，無需後端、帳戶、資料庫或模型金鑰。

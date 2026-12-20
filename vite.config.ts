@@ -40,7 +40,7 @@ function knowledge(portable: boolean): Plugin {
         }
       })
     },
-    transformIndexHtml() {
+    transformIndexHtml(_html, context) {
       const packages = [
         'react',
         'react-dom',
@@ -66,6 +66,11 @@ function knowledge(portable: boolean): Plugin {
       }
       const tags = [embed('third-party-notices', notices)]
       if (portable) tags.push(embed('embedded-courses', Object.fromEntries(compile())))
+      else if (context.bundle) {
+        const catalog = context.bundle['knowledge/catalog.json']
+        if (catalog?.type !== 'asset') throw new Error('Missing compiled course catalog')
+        tags.push(embed('course-catalog', JSON.parse(catalog.source.toString())))
+      }
       return tags
     },
     generateBundle() {

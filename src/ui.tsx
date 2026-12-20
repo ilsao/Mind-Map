@@ -118,19 +118,27 @@ export function useMedia(query: string) {
 }
 // Optional offline builds embed the same output files as the static site.
 const embedded = document.getElementById('embedded-courses')?.textContent
+const catalog = document.getElementById('course-catalog')?.textContent
 const offline: Record<string, string> | undefined = embedded ? JSON.parse(embedded) : undefined
 
 export function useArtifact<T>(path: string): { data?: T; error?: string } {
   const [result, setResult] = useState<{ path: string; data?: T; error?: string }>()
   useEffect(() => {
     if (!path) return
+    if (path === 'catalog' && catalog) {
+      setResult({ path, data: JSON.parse(catalog) })
+      return
+    }
     if (offline) {
       const raw = offline[path + '.json']
       setResult(raw ? { path, data: JSON.parse(raw) } : { path, error: '找不到離線教材' })
       return
     }
     const controller = new AbortController()
-    fetch(import.meta.env.BASE_URL + 'knowledge/' + path + '.json', { signal: controller.signal })
+    fetch(import.meta.env.BASE_URL + 'knowledge/' + path + '.json', {
+      signal: controller.signal,
+      cache: 'no-cache',
+    })
       .then(async (res) => {
         const data = await res.json()
         if (!res.ok) throw new Error(data.error ?? res.statusText)
