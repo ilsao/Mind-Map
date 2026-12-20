@@ -1,0 +1,1 @@
+[{"kind":"statement","title":"Lemma · 五種 DP 的狀態與轉移","origin":"explanation","references":[{"source":"pdf-1","page":"4–47"}],"html":"<p>固定最後一個決策後，若每個剩餘子解可獨立替換且成本可加，就能在該決策下使用最優子解。</p>"},{"kind":"proof","title":"正確性證明","origin":"derivation","collapsed":false,"html":"<p>若某子解仍能改善，替換後不改變邊界和決策，卻改善全域成本，與最優矛盾。反向枚舉全部最後決策並合併其最優子解，每一候選均可行，故得到最優值。</p>"}]

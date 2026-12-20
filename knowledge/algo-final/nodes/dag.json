@@ -1,0 +1,1 @@
+[{"kind":"statement","title":"Theorem · DAG 與回邊的充要條件","origin":"explanation","references":[{"source":"pdf-4","page":"1–3"}],"html":"<p>DAG 是無有向環的有向圖。拓撲序要求每條邊的起點排在終點前。有向圖無環當且僅當 DFS 沒有回邊。</p>"},{"kind":"proof","title":"正確性證明","origin":"derivation","collapsed":false,"html":"<p>若有回邊，樹上祖先至後代的路徑接回祖先即為環。反向取環上最早被發現的 u。其餘點當時皆白，依白路徑定理，環上 u 的前一點會在其子樹內。掃描回到 u 的邊時 u 尚灰，構成回邊。自環也直接構成回邊。</p>"}]

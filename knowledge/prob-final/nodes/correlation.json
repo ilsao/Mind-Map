@@ -1,0 +1,1 @@
+[{"kind":"explanation","origin":"explanation","html":"<p>共變異數會受單位影響。先除以各自標準差，再研究標準化兩變數的和與差，可以同時得到界限和等號條件。</p>\n<ol>\n<li><a href=\"#d10-2\" data-node=\"d10-2\">Definition 10.2 · Correlation Coefficient</a></li>\n<li><a href=\"#l10-2\" data-node=\"l10-2\">Lemma 10.2 · 標準化和差的變異數</a></li>\n<li><a href=\"#t10-5\" data-node=\"t10-5\">Theorem 10.5 · 相關係數界限與等號</a></li>\n</ol>"}]

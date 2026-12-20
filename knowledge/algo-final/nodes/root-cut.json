@@ -1,0 +1,1 @@
+[{"kind":"statement","title":"Lemma · Lemma 1 · DFS 根的割點條件","origin":"explanation","references":[{"source":"pdf-5","page":"2"}],"html":"<p>根為割點恰當它有至少兩個 DFS 孩子。</p>"},{"kind":"proof","title":"正確性證明","origin":"derivation","collapsed":false,"html":"<p>無向 DFS 不同孩子子樹間沒有交叉邊。因此有兩個以上孩子時刪根會分開它們。若只有一個孩子，其子樹仍連通；若無孩子就是孤點，刪除不會增加分量數。</p>"}]

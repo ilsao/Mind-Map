@@ -1,0 +1,1 @@
+[{"kind":"explanation","origin":"explanation","html":"<p>先求反函數與新支撐集，再計算反向 Jacobian 的絕對值。若只需要一個變數，最後把另一個積掉。</p>\n<ol>\n<li><a href=\"#t8-8\" data-node=\"t8-8\">Theorem 8.8 · 一對一變換與 Jacobian</a></li>\n<li><a href=\"#d8-6\" data-node=\"d8-6\">Definition 8.6 · Convolution · 摺積</a></li>\n<li><a href=\"#t8-9\" data-node=\"t8-9\">Theorem 8.9 · Convolution Theorem</a></li>\n</ol>"}]

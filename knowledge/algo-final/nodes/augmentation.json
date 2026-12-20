@@ -1,0 +1,1 @@
+[{"kind":"statement","title":"Lemma · Augmentation Lemma","origin":"explanation","references":[{"source":"pdf-13","page":"3"}],"html":"<p>沿增廣路的正向原邊加 Δ、反向原邊減 Δ 後仍是可行流，且流值增加 Δ。</p>"},{"kind":"proof","title":"正確性證明","origin":"derivation","collapsed":false,"html":"<p>正向時 Δ 不超過剩餘容量；反向時不超過原流量，因此都守住上下界。兩種更新從殘餘弧方向看都等價於多送 Δ。路上每個內點多收也多送，守恆不變。來源多送，匯點多收。其他邊與點均不受影響。</p>"}]
