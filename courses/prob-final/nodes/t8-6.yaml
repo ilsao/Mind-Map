@@ -1,0 +1,36 @@
+version: 1
+id: t8-6
+parent: independence
+title: Theorem 8.6 · 獨立時乘積的期望
+order: 5
+type: theorem
+status: complete
+verification: unverified
+references:
+- source: slides-8
+  page: 35–36
+summary: Let X and Y be independent random variables. Then for all real-valued functions g and h, where, as usual,
+  we a
+blocks:
+- kind: statement
+  origin: source
+  body: |-
+    Let X and Y be independent random variables. Then for all real-valued functions g and h, where, as usual, we assume that $E[g(X)]$ and $E[h(Y)]$ are finite,
+
+    $$
+    E[g(X)h(Y)]=E[g(X)]E[h(Y)]
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-8
+    page: 35–36
+- kind: proof
+  origin: derivation
+  body: 把聯合 PMF 代換為邊際乘積，先對 y 加總，得到 $E[h(Y)]$；再對 x 加總，得到另一因子。一般情形以乘積測度做同樣積分。絕對值的積分等於兩個有限絕對期望之積，故可交換次序。
+  title: 證明與條件
+  collapsed: false
+relations:
+- type: requires
+  target: t8-4
+- type: requires
+  target: t8-5

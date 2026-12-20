@@ -1,0 +1,34 @@
+version: 1
+id: t8-8
+parent: transform
+title: Theorem 8.8 · 一對一變換與 Jacobian
+order: 1
+type: theorem
+status: complete
+verification: unverified
+references:
+- source: slides-8
+  page: 55–56
+summary: Let X and Y be continuous random variables with joint probability density function $f(x,y)$. Let $h_1$
+  and $h_
+blocks:
+- kind: statement
+  origin: source
+  body: |-
+    Let X and Y be continuous random variables with joint probability density function $f(x,y)$. Let $h_1$ and $h_2$ be real-valued functions of two variables, $U=h_1(X,Y)$ and $V=h_2(X,Y)$. Suppose that the transformation is one-to-one from R onto Q, with unique inverse $x=w_1(u,v),y=w_2(u,v)$. The functions $w_1$ and $w_2$ have continuous partial derivatives, and the Jacobian is nonzero at all points in Q.
+
+    $$
+    g(u,v)=\begin{cases} f(w_1,w_2)\left|\frac{\partial(x,y)}{\partial(u,v)}\right| &(u,v)\in Q\\0&\text{elsewhere}\end{cases}
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-8
+    page: 55–56
+- kind: proof
+  origin: derivation
+  body: 對 Q 內任意可測區域 C，其機率等於原密度在逆像上的積分。套用二重積分變數代換，面積元素變為 $|w_{1u}w_{2v}-w_{1v}w_{2u}|\,du\,dv$。因對所有 C 成立，積分核就是聯合密度。若非一對一，須分支後加總。
+  title: 證明與條件
+  collapsed: false
+relations:
+- type: requires
+  target: d8-3

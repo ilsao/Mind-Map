@@ -1,0 +1,15 @@
+version: 1
+id: multi
+title: 9.1 多變量分布
+type: topic
+order: 4
+status: complete
+verification: unverified
+references:
+- source: slides-9
+  page: 3–31
+summary: 9.1 多變量分布
+blocks:
+- kind: explanation
+  origin: explanation
+  body: 固定想保留的變數，消去其餘座標即可求邊際。計算聯合密度時，獨立可拆成邊際乘積；有相依時改用條件密度的連鎖法則。

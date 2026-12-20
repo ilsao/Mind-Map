@@ -1,0 +1,33 @@
+version: 1
+id: c-exponential
+parent: multi
+title: Remark 9.2 · 獨立指數分布的最小值
+order: 9
+type: theorem
+status: complete
+verification: unverified
+references:
+- source: slides-9
+  page: 22–24
+summary: If $X_1,\ldots,X_n$ are n independent exponential random variables with parameters $\lambda_1,\ldots,\lambda_n
+blocks:
+- kind: statement
+  origin: source
+  body: |-
+    If $X_1,\ldots,X_n$ are n independent exponential random variables with parameters $\lambda_1,\ldots,\lambda_n$, respectively, then their minimum is an exponential random variable with parameter $\lambda_1+\cdots+\lambda_n$.
+
+    $$
+    E[\min_i X_i]=1/\sum_i\lambda_i
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-9
+    page: 22–24
+- kind: proof
+  origin: derivation
+  body: 對 $t\ge0$，全部壽命超過 t 的機率是 $\prod_i e^{-\lambda_it}=e^{-t\sum_i\lambda_i}$。最小值的存活函數因此是指數型，積分得到均值。此處速率可不同。
+  title: 證明與條件
+  collapsed: false
+relations:
+- type: requires
+  target: d9-2

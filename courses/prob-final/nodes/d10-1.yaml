@@ -1,0 +1,32 @@
+version: 1
+id: d10-1
+parent: moments
+title: Definition 10.1 · Covariance
+order: 6
+type: definition
+status: complete
+verification: unverified
+references:
+- source: slides-10
+  page: 13–18
+summary: Let X and Y be jointly distributed random variables. The covariance of X and Y is defined by
+blocks:
+- kind: definition
+  origin: source
+  body: |-
+    Let X and Y be jointly distributed random variables. The covariance of X and Y is defined by
+
+    $$
+    \operatorname{Cov}(X,Y)=E[(X-E(X))(Y-E(Y))]
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-10
+    page: 13–18
+- kind: insight
+  origin: explanation
+  body: 展開得 $E(XY)-E(X)E(Y)$。共變異數對稱、雙線性，加常數不變，且 $\operatorname{Cov}(X,X)=\operatorname{Var}(X)$。若 X 均勻於 (−1,1)，取
+    $Y=X^2$，由奇函數積分為零可知兩者不相關，但 Y 已由 X 決定。
+relations:
+- type: requires
+  target: t10-3

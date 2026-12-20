@@ -1,0 +1,34 @@
+version: 1
+id: t10-3
+parent: moments
+title: Theorem 10.3 · Cauchy–Schwarz Inequality
+order: 4
+type: theorem
+status: complete
+verification: unverified
+references:
+- source: slides-10
+  page: 9–10
+summary: For random variables X and Y with finite variances,
+blocks:
+- kind: statement
+  origin: source
+  body: |-
+    For random variables X and Y with finite variances,
+
+    $$
+    |E(XY)|\le\sqrt{E(X^2)E(Y^2)}
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-10
+    page: 9–10
+- kind: proof
+  origin: derivation
+  body: 由 $2|XY|\le X^2+Y^2$ 確保 XY 可積。對任意 t，有 $E[(X-tY)^2]=E(Y^2)t^2-2E(XY)t+E(X^2)\ge0$。若二次項係數正，判別式不得為正，移項開根即得。若係數為零，Y
+    幾乎必為 0，兩邊皆零。
+  title: 證明與條件
+  collapsed: false
+relations:
+- type: requires
+  target: t10-1

@@ -1,0 +1,15 @@
+version: 1
+id: transform
+title: 8.3 變數變換與摺積
+type: topic
+order: 3
+status: complete
+verification: unverified
+references:
+- source: slides-8
+  page: 55–64
+summary: 8.3 變數變換與摺積
+blocks:
+- kind: explanation
+  origin: explanation
+  body: 先求反函數與新支撐集，再計算反向 Jacobian 的絕對值。若只需要一個變數，最後把另一個積掉。

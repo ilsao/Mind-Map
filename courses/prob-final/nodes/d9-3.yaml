@@ -1,0 +1,32 @@
+version: 1
+id: d9-3
+parent: multi
+title: Definition 9.3 · 多變量聯合密度
+order: 6
+type: definition
+status: complete
+verification: unverified
+references:
+- source: slides-9
+  page: 16–18
+summary: 'We say that $X_1,\ldots,X_n$ have a continuous joint distribution if there exists a nonnegative function
+  of n '
+blocks:
+- kind: definition
+  origin: source
+  body: |-
+    We say that $X_1,\ldots,X_n$ have a continuous joint distribution if there exists a nonnegative function of n variables on $\mathbb R^n$ such that for any region R that can be formed from n-dimensional rectangles by a countable number of set operations,
+
+    $$
+    P(\mathbf X\in R)=\int_R f(\mathbf x)\,dx_1\cdots dx_n
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-9
+    page: 16–18
+- kind: insight
+  origin: explanation
+  body: 全空間積分為 1。對未保留的變數積分即得邊際密度。聯合 CDF 在各座標下半直線上積分得到；令不需要的座標上界趨向正無窮，即得邊際 CDF。
+relations:
+- type: requires
+  target: d8-3

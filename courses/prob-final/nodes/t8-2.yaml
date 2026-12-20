@@ -1,0 +1,34 @@
+version: 1
+id: t8-2
+parent: bivariate
+title: Theorem 8.2 · 連續函數的期望
+order: 8
+type: theorem
+status: complete
+verification: unverified
+references:
+- source: slides-8
+  page: '25'
+summary: 'Let $f(x,y)$ be the joint probability density function of random variables X and Y. If h is a function
+  of two '
+blocks:
+- kind: statement
+  origin: source
+  body: |-
+    Let $f(x,y)$ be the joint probability density function of random variables X and Y. If h is a function of two variables from $\mathbb R^2$ to $\mathbb R$, then $h(X,Y)$ is a random variable with the expected value given by the following formula, provided that the integral is absolutely convergent.
+
+    $$
+    E[h(X,Y)]=\int_{\mathbb R}\int_{\mathbb R}h(x,y)f(x,y)\,dx\,dy
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-8
+    page: '25'
+- kind: proof
+  origin: derivation
+  body: 對區域指示函數這就是 Definition 8.3。有限非負線性組合由線性成立。以簡單函數單調逼近非負可測 h，再分正負部。絕對可積確保相減有意義。
+  title: 證明與條件
+  collapsed: false
+relations:
+- type: requires
+  target: d8-3

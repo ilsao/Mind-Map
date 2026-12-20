@@ -1,0 +1,15 @@
+version: 1
+id: correlation
+title: 10.2 相關係數
+type: topic
+order: 7
+status: complete
+verification: unverified
+references:
+- source: slides-10
+  page: 27–33
+summary: 10.2 相關係數
+blocks:
+- kind: explanation
+  origin: explanation
+  body: 共變異數會受單位影響。先除以各自標準差，再研究標準化兩變數的和與差，可以同時得到界限和等號條件。

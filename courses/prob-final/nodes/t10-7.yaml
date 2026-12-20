@@ -1,0 +1,37 @@
+version: 1
+id: t10-7
+parent: conditional
+title: Theorem 10.7 · Wald’s Equation
+order: 3
+type: theorem
+status: complete
+verification: unverified
+references:
+- source: slides-10
+  page: '39'
+summary: 'Let $X_1,X_2,\ldots$ be independent and identically distributed random variables with the finite mean
+  $E(X)$. '
+blocks:
+- kind: statement
+  origin: source
+  body: |-
+    Let $X_1,X_2,\ldots$ be independent and identically distributed random variables with the finite mean $E(X)$. Let $N>0$ be an integer-valued random variable, independent of the sequence, with $E(N)<\infty$. Then
+
+    $$
+    E\left(\sum_{i=1}^N X_i\right)=E(N)E(X)
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-10
+    page: '39'
+- kind: proof
+  origin: derivation
+  body: 條件在 N=n，總和成為固定 n 項。由 N 與序列獨立，條件平均仍為 $nE(X)$。以 $P(N=n)$ 加權求和即得。對絕對值同樣計算得到 $E(N)E|X|<\infty$，故加權合法。本頁版本要求
+    N 與序列獨立。
+  title: 證明與條件
+  collapsed: false
+relations:
+- type: requires
+  target: t10-6
+- type: requires
+  target: t10-1

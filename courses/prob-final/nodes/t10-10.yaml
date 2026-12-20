@@ -1,0 +1,34 @@
+version: 1
+id: t10-10
+parent: conditional
+title: Theorem 10.10 · 事件及補事件的期望分解
+order: 6
+type: theorem
+status: complete
+verification: unverified
+references:
+- source: slides-10
+  page: '45'
+summary: Let B be an event of a sample space with $P(B)>0$ and $P(B^c)>0$. Let X be a random variable defined
+  on the sa
+blocks:
+- kind: statement
+  origin: source
+  body: |-
+    Let B be an event of a sample space with $P(B)>0$ and $P(B^c)>0$. Let X be a random variable defined on the same sample space. Then
+
+    $$
+    E(X)=E(X\mid B)P(B)+E(X\mid B^c)P(B^c)
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-10
+    page: '45'
+- kind: proof
+  origin: derivation
+  body: 定義 N 在 B 為 0，在補事件為 1。將 Theorem 10.6 套到 $E[E(X\mid N)]$，外層只有兩項，分別代回兩個事件的條件均值與權重。
+  title: 證明與條件
+  collapsed: false
+relations:
+- type: requires
+  target: t10-6

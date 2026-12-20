@@ -1,0 +1,36 @@
+version: 1
+id: t8-7
+parent: independence
+title: Theorem 8.7 · 密度的獨立判準
+order: 6
+type: theorem
+status: complete
+verification: unverified
+references:
+- source: slides-8
+  page: '38'
+summary: Let X and Y be jointly continuous random variables with joint probability density function $f(x,y)$.
+  Then X an
+blocks:
+- kind: statement
+  origin: source
+  body: |-
+    Let X and Y be jointly continuous random variables with joint probability density function $f(x,y)$. Then X and Y are independent if and only if $f(x,y)$ is the product of their marginal densities $f_X(x)$ and $f_Y(y)$.
+
+    $$
+    f(x,y)=f_X(x)f_Y(y)
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-8
+    page: '38'
+- kind: proof
+  origin: derivation
+  body: 乘積密度在任意矩形上的積分可分離，得到 CDF 判準。反之獨立使聯合測度為乘積測度，其密度由唯一性幾乎處處等於邊際乘積。必須把支撐集的限制一起檢查。
+  title: 證明與條件
+  collapsed: false
+relations:
+- type: requires
+  target: d8-4
+- type: requires
+  target: t8-3

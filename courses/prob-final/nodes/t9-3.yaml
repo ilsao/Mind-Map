@@ -1,0 +1,36 @@
+version: 1
+id: t9-3
+parent: multi
+title: Theorem 9.3 · 多變量密度分解
+order: 7
+type: theorem
+status: complete
+verification: unverified
+references:
+- source: slides-9
+  page: '19'
+summary: Let $X_1,\ldots,X_n$ be jointly continuous random variables with the joint probability density function
+  f. The
+blocks:
+- kind: statement
+  origin: source
+  body: |-
+    Let $X_1,\ldots,X_n$ be jointly continuous random variables with the joint probability density function f. Then they are independent if and only if f is the product of their marginal densities.
+
+    $$
+    f(\mathbf x)=\prod_{i=1}^n f_{X_i}(x_i)
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-9
+    page: '19'
+- kind: proof
+  origin: derivation
+  body: 若密度可分，對任意直積集合做 n 重積分，得到各座標事件機率的乘積。反向由獨立性，聯合測度與邊際乘積測度在全部矩形一致，故相等，密度幾乎處處一致。
+  title: 證明與條件
+  collapsed: false
+relations:
+- type: requires
+  target: d9-2
+- type: requires
+  target: d9-3

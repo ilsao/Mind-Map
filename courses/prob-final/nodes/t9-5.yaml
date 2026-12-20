@@ -1,0 +1,38 @@
+version: 1
+id: t9-5
+parent: order
+title: Theorem 9.5 · 第 k 小的 CDF 與 PDF
+order: 3
+type: theorem
+status: complete
+verification: unverified
+references:
+- source: slides-9
+  page: 37–40
+summary: Let $X_{(1)},\ldots,X_{(n)}$ be the order statistics of the independent and identically distributed continuous
+blocks:
+- kind: statement
+  origin: source
+  body: |-
+    Let $X_{(1)},\ldots,X_{(n)}$ be the order statistics of the independent and identically distributed continuous random variables with the common distribution and probability density functions F and f, respectively. Then $F_k$ and $f_k$, the distribution and probability density functions of $X_{(k)}$, respectively, are given by
+
+    $$
+    \begin{aligned} F_k(x)&=\sum_{i=k}^n\binom ni F(x)^i[1-F(x)]^{n-i}\\ f_k(x)&=\frac{n!f(x)F(x)^{k-1}[1-F(x)]^{n-k}}{(k-1)!(n-k)!}\end{aligned}
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-9
+    page: 37–40
+- kind: proof
+  origin: derivation
+  body: |-
+    令 $N_x=\sum_i\mathbf1_{\{X_i\le x\}}$，由 iid 得 $N_x\sim\mathrm{Bin}(n,F(x))$。事件 $X_{(k)}\le x$ 等價於 $N_x\ge k$，求尾和得 CDF。
+
+    逐項微分，設 $u=F(x)$，以 $i\binom ni=n\binom{n-1}{i-1}$ 和 $(n-i)\binom ni=n\binom{n-1}i$ 化簡。第 i 項的負項與下一項的正項抵消，只留下 k 的正項，再乘 $f(x)$。
+
+    Remark 9.3 取 k=1 和 n 分別得最小值 CDF $1-(1-F)^n$ 和最大值 CDF $F^n$。
+  title: 證明與條件
+  collapsed: false
+relations:
+- type: requires
+  target: d9-6

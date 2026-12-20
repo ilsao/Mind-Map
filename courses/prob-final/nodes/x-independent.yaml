@@ -1,0 +1,31 @@
+version: 1
+id: x-independent
+parent: independence
+title: 獨立的事件定義
+order: 1
+type: definition
+status: complete
+verification: unverified
+references:
+- source: slides-8
+  page: '28'
+summary: Two random variables X and Y are called independent if, for any two sets A and B of real numbers,
+blocks:
+- kind: definition
+  origin: source
+  body: |-
+    Two random variables X and Y are called independent if, for any two sets A and B of real numbers,
+
+    $$
+    P(X\in A,Y\in B)=P(X\in A)P(Y\in B)
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-8
+    page: '28'
+- kind: insight
+  origin: explanation
+  body: A、B 取可測集合。只檢查一組事件不足以證明獨立，但找到一個不成立的例子即可否定。
+relations:
+- type: requires
+  target: x-cdf

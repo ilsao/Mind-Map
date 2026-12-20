@@ -1,0 +1,15 @@
+version: 1
+id: conditional
+title: 10.3 條件期望與隨機和
+type: topic
+order: 8
+status: complete
+verification: unverified
+references:
+- source: slides-10
+  page: 34–50
+summary: 10.3 條件期望與隨機和
+blocks:
+- kind: explanation
+  origin: explanation
+  body: 把條件期望視為隨機變數。先固定分組或樣本數，算完組內平均和變異數後，再對分組的機率加權。

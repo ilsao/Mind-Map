@@ -1,0 +1,15 @@
+version: 1
+id: independence
+title: 8.2 獨立與條件分布
+type: topic
+order: 2
+status: complete
+verification: unverified
+references:
+- source: slides-8
+  page: 28–54
+summary: 8.2 獨立與條件分布
+blocks:
+- kind: explanation
+  origin: explanation
+  body: 獨立性決定聯合分布能否拆成邊際的乘積。條件分布則是先限制在給定的切面，再用該切面的總質量重新正規化。

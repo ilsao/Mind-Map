@@ -1,0 +1,33 @@
+version: 1
+id: t10-4
+parent: moments
+title: Theorem 10.4 · 線性組合的變異數
+order: 7
+type: theorem
+status: complete
+verification: unverified
+references:
+- source: slides-10
+  page: '15'
+summary: Let a and b be real numbers. For random variables X and Y,
+blocks:
+- kind: statement
+  origin: source
+  body: |-
+    Let a and b be real numbers. For random variables X and Y,
+
+    $$
+    \operatorname{Var}(aX+bY)=a^2\operatorname{Var}(X)+b^2\operatorname{Var}(Y)+2ab\operatorname{Cov}(X,Y)
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-10
+    page: '15'
+- kind: proof
+  origin: derivation
+  body: 將 $aX+bY$ 減去均值，得到兩個中心化變數的線性組合。平方展開後取期望，兩個平方項是各自變異數，交叉項依定義等於兩倍係數乘共變異數。令 b=−1 時交叉項會改號。
+  title: 證明與條件
+  collapsed: false
+relations:
+- type: requires
+  target: d10-1

@@ -1,0 +1,36 @@
+version: 1
+id: t8-4
+parent: independence
+title: Theorem 8.4 · PMF 的獨立判準
+order: 3
+type: theorem
+status: complete
+verification: unverified
+references:
+- source: slides-8
+  page: '30'
+summary: Let X and Y be two discrete random variables defined on the same sample space. If $p(x,y)$ is the joint
+  probab
+blocks:
+- kind: statement
+  origin: source
+  body: |-
+    Let X and Y be two discrete random variables defined on the same sample space. If $p(x,y)$ is the joint probability mass function of X and Y, then X and Y are independent if and only if for all real numbers x and y,
+
+    $$
+    p(x,y)=p_X(x)p_Y(y)
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-8
+    page: '30'
+- kind: proof
+  origin: derivation
+  body: 必要性取單點事件。充分性在 $A\times B$ 上加總，右側可拆成兩個邊際和。也要檢查零機率格，若兩邊際皆正而聯合為零，就不獨立。
+  title: 證明與條件
+  collapsed: false
+relations:
+- type: requires
+  target: d8-2
+- type: requires
+  target: x-independent

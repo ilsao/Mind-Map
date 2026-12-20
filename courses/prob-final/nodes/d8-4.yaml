@@ -1,0 +1,32 @@
+version: 1
+id: d8-4
+parent: bivariate
+title: Definition 8.4 · 邊際機率密度
+order: 5
+type: definition
+status: complete
+verification: unverified
+references:
+- source: slides-8
+  page: '17'
+summary: Let X and Y have joint probability density function $f(x,y)$. The functions $f_X$ and $f_Y$, given by
+  (8.6) an
+blocks:
+- kind: definition
+  origin: source
+  body: |-
+    Let X and Y have joint probability density function $f(x,y)$. The functions $f_X$ and $f_Y$, given by (8.6) and (8.5), are called, respectively, the marginal probability density functions of X and Y.
+
+    $$
+    f_X(x)=\int_{\mathbb R} f(x,y)\,dy,\quad f_Y(y)=\int_{\mathbb R} f(x,y)\,dx
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-8
+    page: '17'
+- kind: insight
+  origin: explanation
+  body: 對直條 $X\in A$ 積分，再用 Tonelli 交換積分順序，得到 $P(X\in A)=\int_A f_X(x)dx$。同理對橫條求 Y 的密度。
+relations:
+- type: requires
+  target: d8-3

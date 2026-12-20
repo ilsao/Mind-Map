@@ -1,0 +1,32 @@
+version: 1
+id: d10-2
+parent: correlation
+title: Definition 10.2 · Correlation Coefficient
+order: 1
+type: definition
+status: complete
+verification: unverified
+references:
+- source: slides-10
+  page: '28'
+summary: The covariance between the standardized X and the standardized Y is called the correlation coefficient
+  between
+blocks:
+- kind: definition
+  origin: source
+  body: |-
+    The covariance between the standardized X and the standardized Y is called the correlation coefficient between X and Y and is denoted by $\rho=\rho(X,Y)$.
+
+    $$
+    \rho=\frac{\operatorname{Cov}(X,Y)}{\sigma_X\sigma_Y},\qquad 0<\sigma_X^2,\sigma_Y^2<\infty
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-10
+    page: '28'
+- kind: insight
+  origin: explanation
+  body: 相關係數衡量線性關聯。任一變數為常數，標準差為零，相關係數未定義。零相關也不必然獨立。
+relations:
+- type: requires
+  target: d10-1

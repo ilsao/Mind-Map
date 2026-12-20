@@ -1,0 +1,32 @@
+version: 1
+id: d9-5
+parent: order
+title: Definition 9.5 · Random Sample
+order: 1
+type: definition
+status: complete
+verification: unverified
+references:
+- source: slides-9
+  page: '32'
+summary: We say that n random variables $X_1,\ldots,X_n$ form a random sample of size n, from a (continuous or
+  discrete
+blocks:
+- kind: definition
+  origin: source
+  body: |-
+    We say that n random variables $X_1,\ldots,X_n$ form a random sample of size n, from a (continuous or discrete) distribution function F, if they are independent and, for $1\le i\le n$, the distribution function of $X_i$ is F.
+
+    $$
+    \bar X=\frac{X_1+\cdots+X_n}{n}
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-9
+    page: '32'
+- kind: insight
+  origin: explanation
+  body: 隨機樣本同時要求獨立與同分布。重複抄錄一次觀測雖有相同邊際，若原變數非常數，抄錄值並不獨立。
+relations:
+- type: requires
+  target: d9-2

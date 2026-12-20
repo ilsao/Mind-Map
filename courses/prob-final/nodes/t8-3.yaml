@@ -1,0 +1,34 @@
+version: 1
+id: t8-3
+parent: independence
+title: Theorem 8.3 · CDF 的獨立判準
+order: 2
+type: theorem
+status: complete
+verification: unverified
+references:
+- source: slides-8
+  page: '29'
+summary: 'Let X and Y be two random variables defined on the same sample space. If F is the joint distribution
+  function '
+blocks:
+- kind: statement
+  origin: source
+  body: |-
+    Let X and Y be two random variables defined on the same sample space. If F is the joint distribution function of X and Y, then X and Y are independent if and only if for all real numbers t and u,
+
+    $$
+    F(t,u)=F_X(t)F_Y(u)
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-8
+    page: '29'
+- kind: proof
+  origin: derivation
+  body: 必要性取兩個下半直線即可。反向用容斥將下半直線的恆等式擴至半開矩形。這些矩形生成平面 Borel 集，機率測度唯一性使聯合分布等於邊際乘積測度，故所有可測事件均滿足分解。
+  title: 證明與條件
+  collapsed: false
+relations:
+- type: requires
+  target: x-independent

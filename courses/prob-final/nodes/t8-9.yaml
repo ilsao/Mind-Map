@@ -1,0 +1,39 @@
+version: 1
+id: t8-9
+parent: transform
+title: Theorem 8.9 · Convolution Theorem
+order: 3
+type: theorem
+status: complete
+verification: unverified
+references:
+- source: slides-8
+  page: 60–64
+summary: 'Let X and Y be continuous independent random variables with probability density functions $f_1$ and
+  $f_2$ and '
+blocks:
+- kind: statement
+  origin: source
+  body: |-
+    Let X and Y be continuous independent random variables with probability density functions $f_1$ and $f_2$ and distribution functions $F_1$ and $F_2$, respectively. Then g and G, the probability density and distribution functions of $X+Y$, respectively, are given by
+
+    $$
+    g(t)=\int f_1(x)f_2(t-x)\,dx,\quad G(t)=\int f_1(x)F_2(t-x)\,dx
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-8
+    page: 60–64
+- kind: proof
+  origin: derivation
+  body: 令 $U=X,V=X+Y$。反函數 $x=u,y=v-u$ 的行列式為 1，因此聯合密度為 $f_1(u)f_2(v-u)$。積掉 u 得 g。對 v 從負無窮積到 t，再交換次序得 G。離散版則為 $\sum_x
+    p_X(x)p_Y(t-x)$。
+  title: 證明與條件
+  collapsed: false
+relations:
+- type: requires
+  target: d8-6
+- type: requires
+  target: t8-8
+- type: requires
+  target: t8-7

@@ -1,0 +1,32 @@
+version: 1
+id: d8-6
+parent: transform
+title: Definition 8.6 · Convolution · 摺積
+order: 2
+type: definition
+status: complete
+verification: unverified
+references:
+- source: slides-8
+  page: '61'
+summary: Let $f_1$ and $f_2$ be two probability density functions. Then the function g(t) defined below is called
+  the c
+blocks:
+- kind: definition
+  origin: source
+  body: |-
+    Let $f_1$ and $f_2$ be two probability density functions. Then the function g(t) defined below is called the convolution of $f_1$ and $f_2$.
+
+    $$
+    (f_1*f_2)(t)=\int_{-\infty}^{\infty} f_1(x)f_2(t-x)\,dx
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-8
+    page: '61'
+- kind: insight
+  origin: explanation
+  body: 上下限需同時滿足兩個密度的支撐。若兩者在 (0,1) 均勻，積分區間是 $(\max(0,t-1),\min(1,t))$，長度為三角形密度，空區間取零。
+relations:
+- type: requires
+  target: d8-3

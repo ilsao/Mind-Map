@@ -1,0 +1,32 @@
+version: 1
+id: d9-6
+parent: order
+title: Definition 9.6 · Order Statistics
+order: 2
+type: definition
+status: complete
+verification: unverified
+references:
+- source: slides-9
+  page: 33–34
+summary: Let $X_{(1)}$ be the smallest value, $X_{(2)}$ be the second smallest value, and, in general, $X_{(k)}$
+  be the
+blocks:
+- kind: definition
+  origin: source
+  body: |-
+    Let $X_{(1)}$ be the smallest value, $X_{(2)}$ be the second smallest value, and, in general, $X_{(k)}$ be the kth smallest value in the sample. Then $X_{(k)}$ is called the kth order statistic.
+
+    $$
+    X_{(1)}\le X_{(2)}\le\cdots\le X_{(n)}
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-9
+    page: 33–34
+- kind: insight
+  origin: explanation
+  body: 本節取連續 iid 樣本，平手機率為零。括號表示排名，沒有括號表示抽樣次序。例：原序列 8、2、5 中，第二次抽到 2，第二小卻是 5。
+relations:
+- type: requires
+  target: d9-5

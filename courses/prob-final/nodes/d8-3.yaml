@@ -1,0 +1,29 @@
+version: 1
+id: d8-3
+parent: bivariate
+title: Definition 8.3 · 聯合機率密度函數
+order: 4
+type: definition
+status: complete
+verification: unverified
+references:
+- source: slides-8
+  page: 13–15
+summary: 'Two random variables X and Y, defined on the same sample space, have a continuous joint distribution
+  if there '
+blocks:
+- kind: definition
+  origin: source
+  body: |-
+    Two random variables X and Y, defined on the same sample space, have a continuous joint distribution if there exists a nonnegative function of two variables, $f(x,y)$ on $\mathbb R\times\mathbb R$, such that for any region R in the xy-plane that can be formed from rectangles by a countable number of set operations,
+
+    $$
+    P((X,Y)\in R)=\iint_R f(x,y)\,dx\,dy
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-8
+    page: 13–15
+- kind: insight
+  origin: explanation
+  body: 取整個平面得到積分為 1。密度值本身可大於 1。面積為零的集合機率為零，因此矩形邊界是否包含不影響結果。兩邊際連續不足以保證有聯合密度，例如 Y=X。

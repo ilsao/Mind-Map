@@ -1,0 +1,32 @@
+version: 1
+id: d8-5
+parent: bivariate
+title: Definition 8.5 · 平面上的均勻選點
+order: 7
+type: definition
+status: complete
+verification: unverified
+references:
+- source: slides-8
+  page: '23'
+summary: Let S be a subset of the plane with area $A(S)$. A point is said to be randomly selected from S if for
+  any sub
+blocks:
+- kind: definition
+  origin: source
+  body: |-
+    Let S be a subset of the plane with area $A(S)$. A point is said to be randomly selected from S if for any subset R of S with area $A(R)$, the probability that R contains the point is $A(R)/A(S)$.
+
+    $$
+    f(x,y)=\frac{\mathbf1_S(x,y)}{A(S)}
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-8
+    page: '23'
+- kind: insight
+  origin: explanation
+  body: 須有有限正面積。若在單位正方形內均勻選點，兩人到達時間差不超過 a 的機率為 $1-(1-a)^2$，因為補集是兩個直角三角形，其中 $0\le a\le1$。
+relations:
+- type: requires
+  target: d8-3

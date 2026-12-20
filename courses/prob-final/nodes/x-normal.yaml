@@ -1,0 +1,38 @@
+version: 1
+id: x-normal
+parent: conditional
+title: 雙變量常態分布
+order: 10
+type: definition
+status: complete
+verification: unverified
+references:
+- source: slides-10
+  page: 49–50
+summary: The distribution function of X is normal. The conditional distribution of Y, given that $X=x$, is normal
+  for e
+blocks:
+- kind: definition
+  origin: source
+  body: The distribution function of X is normal. The conditional distribution of Y, given that $X=x$, is normal
+    for each x. The conditional expectation of Y, given that $X=x$, is a linear function of x. The conditional
+    variance of Y, given that $X=x$, is constant.
+  title: Slides · 原文與公式
+  references:
+  - source: slides-10
+    page: 49–50
+- kind: insight
+  origin: explanation
+  body: |-
+    令 $u=(x-\mu_X)/\sigma_X$、$v=(y-\mu_Y)/\sigma_Y$。非退化情形 $|\rho|<1$，標準形式是
+
+    $$
+    f(x,y)=\frac{\exp[-(u^2-2\rho uv+v^2)/(2(1-\rho^2))]}{2\pi\sigma_X\sigma_Y\sqrt{1-\rho^2}}.
+    $$
+
+    配方 $u^2-2\rho uv+v^2=(v-\rho u)^2+(1-\rho^2)u^2$，可讀出條件均值 $\mu_Y+\rho\sigma_Yu$ 及條件變異數 $\sigma_Y^2(1-\rho^2)$。第 50 頁公式文字有重疊，這裡由條件密度重建。僅在聯合常態等特定假設下，零相關才保證獨立。
+relations:
+- type: requires
+  target: d10-2
+- type: requires
+  target: x-cond-var

@@ -1,0 +1,38 @@
+version: 1
+id: l10-1
+parent: moments
+title: Lemma 10.1 · 樣本平均的期望與變異數
+order: 9
+type: lemma
+status: complete
+verification: unverified
+references:
+- source: slides-10
+  page: '26'
+summary: If $X_1,\ldots,X_n$ be a random sample of size n from a distribution F with mean $\mu$ and variance $\sigma^2$
+blocks:
+- kind: statement
+  origin: source
+  body: |-
+    If $X_1,\ldots,X_n$ be a random sample of size n from a distribution F with mean $\mu$ and variance $\sigma^2$. Let $\bar X$ be the mean of the random sample. Then
+
+    $$
+    E(\bar X)=\mu,\qquad\operatorname{Var}(\bar X)=\frac{\sigma^2}{n}
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-10
+    page: '26'
+- kind: proof
+  origin: derivation
+  body: 線性給出 $E(\bar X)=n\mu/n$。獨立使交叉項消失，故 $\operatorname{Var}(\bar X)=n\sigma^2/n^2$。注意平均數的標準差是 $\sigma/\sqrt
+    n$，與變異數的縮放不同。
+  title: 證明與條件
+  collapsed: false
+relations:
+- type: requires
+  target: d9-5
+- type: requires
+  target: t10-1
+- type: requires
+  target: c-var

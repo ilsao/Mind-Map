@@ -1,0 +1,34 @@
+version: 1
+id: t10-5
+parent: correlation
+title: Theorem 10.5 · 相關係數界限與等號
+order: 3
+type: theorem
+status: complete
+verification: unverified
+references:
+- source: slides-10
+  page: 30–31
+summary: 'For random variables X and Y with correlation coefficient $\rho(X,Y)$, $-1\le\rho(X,Y)\le1$. With probability '
+blocks:
+- kind: statement
+  origin: source
+  body: |-
+    For random variables X and Y with correlation coefficient $\rho(X,Y)$, $-1\le\rho(X,Y)\le1$. With probability 1, $\rho=1$ if and only if $Y=aX+b$ for some constants a, b, $a>0$. For $\rho=-1$ the corresponding slope is negative.
+
+    $$
+    |\rho|=1\iff Y=aX+b\ \text{a.s.},\quad a\ne0
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-10
+    page: 30–31
+- kind: proof
+  origin: derivation
+  body: Lemma 10.2 給出 $2\pm2\rho\ge0$。當 $\rho=1$，標準化差的變異數為零，故差幾乎必為常數，解得斜率 $\sigma_Y/\sigma_X>0$。當 $\rho=-1$，改用和得負斜率。反向若
+    $Y=aX+b$，共變異數為 $a\sigma_X^2$ 且 $\sigma_Y=|a|\sigma_X$，故相關係數為 a 的正負號。
+  title: 證明與條件
+  collapsed: false
+relations:
+- type: requires
+  target: l10-2

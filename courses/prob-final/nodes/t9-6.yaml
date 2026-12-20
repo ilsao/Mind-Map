@@ -1,0 +1,34 @@
+version: 1
+id: t9-6
+parent: order
+title: Theorem 9.6 · 兩個排名的聯合密度
+order: 4
+type: theorem
+status: complete
+verification: unverified
+references:
+- source: slides-9
+  page: '42'
+summary: For $i<j$ and $x<y$, the joint probability density function of $X_{(i)}$ and $X_{(j)}$ is given by the
+  followi
+blocks:
+- kind: statement
+  origin: source
+  body: |-
+    For $i<j$ and $x<y$, the joint probability density function of $X_{(i)}$ and $X_{(j)}$ is given by the following formula. For $x\ge y$, $f_{ij}(x,y)=0$.
+
+    $$
+    f_{ij}(x,y)=\frac{n!\,f(x)f(y)F(x)^{i-1}[F(y)-F(x)]^{j-i-1}[1-F(y)]^{n-j}}{(i-1)!(j-i-1)!(n-j)!}
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-9
+    page: '42'
+- kind: proof
+  origin: derivation
+  body: 沿用連續 iid 假設。把數線分為 x 左側、x 的小區間、中間、y 的小區間、y 右側，對應計數為 $i-1,1,j-i-1,1,n-j$。有多項係數種分配。獨立性給出五段機率乘積。除以兩個小區間長度的乘積再取極限，多人同落一個小區間的高階項消失，留下兩個密度因子。
+  title: 證明與條件
+  collapsed: false
+relations:
+- type: requires
+  target: t9-5

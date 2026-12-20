@@ -1,0 +1,33 @@
+version: 1
+id: c-square
+parent: moments
+title: Corollary · 二階矩下界
+order: 5
+type: theorem
+status: complete
+verification: unverified
+references:
+- source: slides-10
+  page: '11'
+summary: For a random variable X,
+blocks:
+- kind: statement
+  origin: source
+  body: |-
+    For a random variable X,
+
+    $$
+    [E(X)]^2\le E(X^2)
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-10
+    page: '11'
+- kind: proof
+  origin: derivation
+  body: 把 Cauchy–Schwarz 中的 Y 設為常數 1。此時 $E(Y^2)=1$ 且 $E(XY)=E(X)$，對不等式兩側平方。
+  title: 證明與條件
+  collapsed: false
+relations:
+- type: requires
+  target: t10-3

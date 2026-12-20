@@ -1,0 +1,15 @@
+version: 1
+id: order
+title: 9.2 次序統計量與多項分布
+type: topic
+order: 5
+status: complete
+verification: unverified
+references:
+- source: slides-9
+  page: 32–48
+summary: 9.2 次序統計量與多項分布
+blocks:
+- kind: explanation
+  origin: explanation
+  body: 把「第 k 小」改述為「至少 k 個觀測值落在門檻以下」。求兩個排名的聯合密度時，分別數出左右兩側和中間的人數。

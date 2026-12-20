@@ -1,0 +1,35 @@
+version: 1
+id: t9-1
+parent: multi
+title: Theorem 9.1 · 多變量 PMF 分解
+order: 4
+type: theorem
+status: complete
+verification: unverified
+references:
+- source: slides-9
+  page: '12'
+summary: Let $X_1,\ldots,X_n$ be jointly discrete random variables with the joint probability mass function $p(x_1,\ldo
+blocks:
+- kind: statement
+  origin: source
+  body: |-
+    Let $X_1,\ldots,X_n$ be jointly discrete random variables with the joint probability mass function $p(x_1,\ldots,x_n)$. Then they are independent if and only if p is the product of their marginal probability mass functions.
+
+    $$
+    p(\mathbf x)=\prod_{i=1}^n p_{X_i}(x_i)
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-9
+    page: '12'
+- kind: proof
+  origin: derivation
+  body: 獨立時在每一座標取單點事件得到乘積。反之對任意直積集合逐座標求和，非負項允許交換次序，每次可抽出其餘因子，得到各事件機率的乘積。
+  title: 證明與條件
+  collapsed: false
+relations:
+- type: requires
+  target: d9-1
+- type: requires
+  target: d9-2

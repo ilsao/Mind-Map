@@ -1,0 +1,34 @@
+version: 1
+id: t10-9
+parent: conditional
+title: Theorem 10.9 · 全機率公式
+order: 5
+type: theorem
+status: complete
+verification: unverified
+references:
+- source: slides-10
+  page: '43'
+summary: Let B be an arbitrary event and X be a discrete random variable with possible set of values A. If X is
+  a conti
+blocks:
+- kind: statement
+  origin: source
+  body: |-
+    Let B be an arbitrary event and X be a discrete random variable with possible set of values A. If X is a continuous random variable, the relation analogous to (10.20) is (10.21).
+
+    $$
+    \begin{aligned}P(B)&=\sum_{x\in A}P(B\mid X=x)P(X=x)\\P(B)&=\int_{\mathbb R}P(B\mid X=x)f_X(x)\,dx\end{aligned}
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-10
+    page: '43'
+- kind: proof
+  origin: derivation
+  body: 取事件 B 的指標 I，則 $E(I)=P(B)$ 且 $E(I\mid X=x)=P(B\mid X=x)$。先條件於 X 再取期望，離散時用加總，連續時對 X 的密度積分。兩列公式分屬不同情形。
+  title: 證明與條件
+  collapsed: false
+relations:
+- type: requires
+  target: t10-6

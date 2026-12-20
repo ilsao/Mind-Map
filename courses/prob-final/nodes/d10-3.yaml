@@ -1,0 +1,34 @@
+version: 1
+id: d10-3
+parent: conditional
+title: Definition 10.3 · 條件期望
+order: 1
+type: definition
+status: complete
+verification: unverified
+references:
+- source: slides-10
+  page: 34–35
+summary: Let X and Y be two random variables. By $E(X\mid Y)$ we mean a function of Y that is defined to be $E(X\mid
+  Y=
+blocks:
+- kind: definition
+  origin: source
+  body: |-
+    Let X and Y be two random variables. By $E(X\mid Y)$ we mean a function of Y that is defined to be $E(X\mid Y=y)$ when $Y=y$.
+
+    $$
+    E(X\mid Y)=g(Y),\qquad g(y)=E(X\mid Y=y)
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-10
+    page: 34–35
+- kind: insight
+  origin: explanation
+  body: 給定特定 y 得到一個數；尚未揭露 Y 時，g(Y) 是隨機變數。零機率條件上的版本差異不改變外層期望。
+relations:
+- type: requires
+  target: x-conditional
+- type: requires
+  target: x-dens-cond

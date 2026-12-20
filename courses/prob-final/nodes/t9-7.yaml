@@ -1,0 +1,35 @@
+version: 1
+id: t9-7
+parent: order
+title: Theorem 9.7 · 全部排名的聯合密度
+order: 5
+type: theorem
+status: complete
+verification: unverified
+references:
+- source: slides-9
+  page: '43'
+summary: Let $X_{(1)},\ldots,X_{(n)}$ be the order statistics of the independent and identically distributed continuous
+blocks:
+- kind: statement
+  origin: source
+  body: |-
+    Let $X_{(1)},\ldots,X_{(n)}$ be the order statistics of the independent and identically distributed continuous random variables with the common probability density and distribution functions f and F, respectively.
+
+    $$
+    f_{1\cdots n}(\mathbf x)=\begin{cases}n!\prod_{i=1}^nf(x_i)&x_1<\cdots<x_n\\0&\text{otherwise}\end{cases}
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-9
+    page: '43'
+- kind: proof
+  origin: derivation
+  body: 連續獨立使平手集合機率為零。嚴格遞增向量的每一種排列都會排序成同一結果。共 n! 個互斥原像，iid 使密度相同，排列的 Jacobian 絕對值為 1，相加得到結論。
+  title: 證明與條件
+  collapsed: false
+relations:
+- type: requires
+  target: d9-6
+- type: requires
+  target: t9-3

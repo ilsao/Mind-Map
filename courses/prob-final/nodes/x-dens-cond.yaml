@@ -1,0 +1,31 @@
+version: 1
+id: x-dens-cond
+parent: independence
+title: 條件密度與條件期望
+order: 8
+type: definition
+status: complete
+verification: unverified
+references:
+- source: slides-8
+  page: 49–54
+summary: 'Conditional Distributions: Continuous Case'
+blocks:
+- kind: definition
+  origin: source
+  body: |-
+    Conditional Distributions: Continuous Case
+
+    $$
+    f_{X\mid Y}(x\mid y)=\frac{f(x,y)}{f_Y(y)},\quad E[X\mid Y=y]=\int x f_{X\mid Y}(x\mid y)\,dx
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-8
+    page: 49–54
+- kind: insight
+  origin: explanation
+  body: 在邊際密度正的切面上計算。連續時單點事件機率為零，不可直接除以 $P(Y=y)$。若密度在 $0<y<x<1$ 為 2，則給定 y 後 X 在 $(y,1)$ 均勻，條件均值為 $(1+y)/2$。
+relations:
+- type: requires
+  target: d8-4

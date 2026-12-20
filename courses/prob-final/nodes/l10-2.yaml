@@ -1,0 +1,36 @@
+version: 1
+id: l10-2
+parent: correlation
+title: Lemma 10.2 · 標準化和差的變異數
+order: 2
+type: lemma
+status: complete
+verification: unverified
+references:
+- source: slides-10
+  page: '29'
+summary: For random variables X and Y with correlation coefficient $\rho(X,Y)$,
+blocks:
+- kind: statement
+  origin: source
+  body: |-
+    For random variables X and Y with correlation coefficient $\rho(X,Y)$,
+
+    $$
+    \operatorname{Var}\left(\frac{X}{\sigma_X}\pm\frac{Y}{\sigma_Y}\right)=2\pm2\rho(X,Y)
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-10
+    page: '29'
+- kind: proof
+  origin: derivation
+  body: 在 Theorem 10.4 取 $a=1/\sigma_X$、$b=\pm1/\sigma_Y$。兩個變異數項各為 1，交叉項為 $\pm2\operatorname{Cov}(X,Y)/(\sigma_X\sigma_Y)$。套用
+    Definition 10.2。
+  title: 證明與條件
+  collapsed: false
+relations:
+- type: requires
+  target: t10-4
+- type: requires
+  target: d10-2

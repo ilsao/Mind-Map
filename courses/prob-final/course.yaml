@@ -1,0 +1,12 @@
+version: 1
+id: prob-final
+title: 機率期末
+subtitle: Probability · Final Exam
+description: 第 8–10 章 · 聯合分布、次序統計量、期望與變異數。可搜尋定理編號。
+sources:
+- id: slides-8
+  title: 08-Bivariate Distributions.pdf · Ying-ping Chen, NYCU
+- id: slides-9
+  title: 09-Multivariate Distributions.pdf · Ying-ping Chen, NYCU
+- id: slides-10
+  title: 10-More Expectations and Variances.pdf · Ying-ping Chen, NYCU

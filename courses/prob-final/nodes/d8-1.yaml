@@ -1,0 +1,29 @@
+version: 1
+id: d8-1
+parent: bivariate
+title: Definition 8.1 · 聯合機率質量函數
+order: 1
+type: definition
+status: complete
+verification: unverified
+references:
+- source: slides-8
+  page: '3'
+summary: Let X and Y be two discrete random variables defined on the same sample space. Let the sets of possible
+  values
+blocks:
+- kind: definition
+  origin: source
+  body: |-
+    Let X and Y be two discrete random variables defined on the same sample space. Let the sets of possible values of X and Y be A and B, respectively. The function $p(x,y)=P(X=x,Y=y)$ is called the joint probability mass function of X and Y.
+
+    $$
+    p(x,y)\ge0,\quad\sum_{x\in A}\sum_{y\in B}p(x,y)=1
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-8
+    page: '3'
+- kind: insight
+  origin: explanation
+  body: 每一格是兩事件交集的機率。所有格子互斥且窮盡，區域事件只加總其中的格子。若 x 或 y 不在各自值域，該格機率為零。

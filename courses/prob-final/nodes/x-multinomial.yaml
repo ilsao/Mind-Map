@@ -1,0 +1,31 @@
+version: 1
+id: x-multinomial
+parent: order
+title: Multinomial Distribution
+order: 6
+type: definition
+status: complete
+verification: unverified
+references:
+- source: slides-9
+  page: '46'
+summary: Multinomial distribution is a generalization of a binomial. Suppose that, whenever an experiment is performed,
+blocks:
+- kind: definition
+  origin: source
+  body: |-
+    Multinomial distribution is a generalization of a binomial. Suppose that, whenever an experiment is performed, one of the disjoint outcomes $A_1,\ldots,A_r$ will occur.
+
+    $$
+    p(\mathbf x)=\frac{n!}{\prod_i x_i!}\prod_i p_i^{x_i},\quad\sum_i x_i=n
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-9
+    page: '46'
+- kind: insight
+  origin: explanation
+  body: 做 n 次獨立且類別機率固定的試驗。每種指定排列的機率相同，排列數等於多項係數。總數固定令各類別計數通常有相依性。
+relations:
+- type: requires
+  target: d9-1

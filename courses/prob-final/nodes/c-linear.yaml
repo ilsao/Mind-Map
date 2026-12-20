@@ -1,0 +1,35 @@
+version: 1
+id: c-linear
+parent: bivariate
+title: Corollary · 期望可加性
+order: 9
+type: theorem
+status: complete
+verification: unverified
+references:
+- source: slides-8
+  page: '26'
+summary: For random variables X and Y,
+blocks:
+- kind: statement
+  origin: source
+  body: |-
+    For random variables X and Y,
+
+    $$
+    E(X+Y)=E(X)+E(Y)
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-8
+    page: '26'
+- kind: proof
+  origin: derivation
+  body: 令 $h(x,y)=x+y$。積分拆為兩項，第一項先積掉 y 得 $\int xf_X(x)dx$，第二項同理。離散版將積分換成加總。只需兩者可積，無須獨立。
+  title: 證明與條件
+  collapsed: false
+relations:
+- type: requires
+  target: t8-2
+- type: requires
+  target: t8-1

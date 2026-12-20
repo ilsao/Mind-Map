@@ -1,0 +1,37 @@
+version: 1
+id: t9-2
+parent: multi
+title: Theorem 9.2 · 多變量離散期望
+order: 5
+type: theorem
+status: complete
+verification: unverified
+references:
+- source: slides-9
+  page: '13'
+summary: 'If h is a function of n variables from $\mathbb R^n$ to $\mathbb R$, then $Y=h(X_1,\ldots,X_n)$ is a
+  discrete '
+blocks:
+- kind: statement
+  origin: source
+  body: |-
+    If h is a function of n variables from $\mathbb R^n$ to $\mathbb R$, then $Y=h(X_1,\ldots,X_n)$ is a discrete random variable with expected value given by the following formula, provided that the sum is finite.
+
+    $$
+    E(Y)=\sum_{x_1\in A_1}\cdots\sum_{x_n\in A_n}h(\mathbf x)p(\mathbf x)
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-9
+    page: '13'
+- kind: proof
+  origin: derivation
+  body: 先按 h 的值分組，得到 $P(Y=y)=\sum_{\mathbf x:h(\mathbf x)=y}p(\mathbf x)$。乘 y 加總，可積性允許展開為 n 重和。若 h 是各座標的乘積且變數獨立，再以
+    Theorem 9.1 拆成期望乘積。
+  title: 證明與條件
+  collapsed: false
+relations:
+- type: requires
+  target: d9-1
+- type: requires
+  target: t8-1

@@ -1,0 +1,34 @@
+version: 1
+id: t10-11
+parent: conditional
+title: Theorem 10.11 · 有限分割下的期望
+order: 7
+type: theorem
+status: complete
+verification: unverified
+references:
+- source: slides-10
+  page: '46'
+summary: Let $B_1,\ldots,B_n$ be a partition of the sample space of an experiment with $P(B_i)>0$. Let X be a
+  random va
+blocks:
+- kind: statement
+  origin: source
+  body: |-
+    Let $B_1,\ldots,B_n$ be a partition of the sample space of an experiment with $P(B_i)>0$. Let X be a random variable defined on the same sample space. Then
+
+    $$
+    E(X)=\sum_{i=1}^n E(X\mid B_i)P(B_i)
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-10
+    page: '46'
+- kind: proof
+  origin: derivation
+  body: 分割互斥且完備，故可定義唯一組別 $J=i$ 當且僅當 $B_i$ 發生。以 J 為條件取全期望，逐項代換。投影片條件列從 0 起算，但列出的分割與求和均由 1 起算，此處統一為 1 至 n。
+  title: 證明與條件
+  collapsed: false
+relations:
+- type: requires
+  target: t10-6

@@ -1,0 +1,15 @@
+version: 1
+id: moments
+title: 10.1 期望與共變異數
+type: topic
+order: 6
+status: complete
+verification: unverified
+references:
+- source: slides-10
+  page: 3–26
+summary: 10.1 期望與共變異數
+blocks:
+- kind: explanation
+  origin: explanation
+  body: 先判斷是期望還是變異數。期望可以直接用線性；變異數則需檢查交叉項。抽樣平均數的變異數會縮小，關鍵在於不同觀測值之間的共變異數為零。

@@ -1,0 +1,31 @@
+version: 1
+id: x-conditional
+parent: independence
+title: 條件 PMF 與條件期望
+order: 7
+type: definition
+status: complete
+verification: unverified
+references:
+- source: slides-8
+  page: 42–48
+summary: Conditional Distributions
+blocks:
+- kind: definition
+  origin: source
+  body: |-
+    Conditional Distributions
+
+    $$
+    p_{X\mid Y}(x\mid y)=\frac{p(x,y)}{p_Y(y)},\quad E[X\mid Y=y]=\sum_x x p_{X\mid Y}(x\mid y)
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-8
+    page: 42–48
+- kind: insight
+  origin: explanation
+  body: 分母須正。將每格除以該欄的總和後整欄和為 1。若獨立，消去邊際後得到原本的 $p_X$。反向用條件 PMF 乘邊際可重建聯合分布。
+relations:
+- type: requires
+  target: d8-2

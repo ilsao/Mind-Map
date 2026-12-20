@@ -1,0 +1,34 @@
+version: 1
+id: c-marginal
+parent: order
+title: Remark 9.4 · 多項分布的邊際
+order: 7
+type: theorem
+status: complete
+verification: unverified
+references:
+- source: slides-9
+  page: 47–48
+summary: Let the joint distribution of the random variables $X_1,\ldots,X_r$ be multinomial with parameters n
+  and $p_1,
+blocks:
+- kind: statement
+  origin: source
+  body: |-
+    Let the joint distribution of the random variables $X_1,\ldots,X_r$ be multinomial with parameters n and $p_1,\ldots,p_r$. The joint probability mass function marginalized over a subset is multinomial.
+
+    $$
+    \left(n,p_{i_1},\ldots,p_{i_k},1-\sum_{j=1}^kp_{i_j}\right)
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-9
+    page: 47–48
+- kind: proof
+  origin: derivation
+  body: 把所有未保留的結果視為同一類。互斥性使此類機率為剩餘機率總和，合併不改變每次試驗的獨立性。保留單一類便得到二項分布。
+  title: 證明與條件
+  collapsed: false
+relations:
+- type: requires
+  target: x-multinomial

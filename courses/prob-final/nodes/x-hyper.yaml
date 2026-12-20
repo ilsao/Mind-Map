@@ -1,0 +1,31 @@
+version: 1
+id: x-hyper
+parent: multi
+title: Remark 9.1 · 多變量超幾何分布
+order: 2
+type: definition
+status: complete
+verification: unverified
+references:
+- source: slides-9
+  page: 5–6
+summary: If n marbles are drawn at random and $X_i$ is the number of the marbles of type i drawn, the joint probability
+blocks:
+- kind: definition
+  origin: source
+  body: |-
+    If n marbles are drawn at random and $X_i$ is the number of the marbles of type i drawn, the joint probability mass function is called multivariate hypergeometric.
+
+    $$
+    p(\mathbf x)=\frac{\prod_{i=1}^r\binom{n_i}{x_i}}{\binom{\sum_i n_i}{n}},\quad \sum_i x_i=n
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-9
+    page: 5–6
+- kind: insight
+  origin: explanation
+  body: 不放回抽樣。分母為所有等可能的 n 元子集數，分子依種類分開挑選。各類數目不能超過庫存。
+relations:
+- type: requires
+  target: d9-1

@@ -1,0 +1,38 @@
+version: 1
+id: t10-12
+parent: conditional
+title: Theorem 10.12 · 全變異數定理
+order: 9
+type: theorem
+status: complete
+verification: unverified
+references:
+- source: slides-10
+  page: '48'
+summary: Theorem 10.12
+blocks:
+- kind: statement
+  origin: source
+  body: |-
+    Theorem 10.12
+
+    $$
+    \operatorname{Var}(X)=E[\operatorname{Var}(X\mid Y)]+\operatorname{Var}(E[X\mid Y])
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-10
+    page: '48'
+- kind: proof
+  origin: derivation
+  body: 令 $M=E[X\mid Y]$，假設 $E[X^2]<\infty$。
+  title: 利用二階矩 · 證明
+  steps:
+  - 由式 (10.22) 和全期望定理，$E[\operatorname{Var}(X\mid Y)]=E[X^2]-E[M^2]$。
+  - 依變異數定義，$\operatorname{Var}(M)=E[M^2]-(E[M])^2=E[M^2]-(E[X])^2$。
+  - 相加後 $E[M^2]$ 抵消，剩下 $E[X^2]-(E[X])^2=\operatorname{Var}(X)$。
+relations:
+- type: requires
+  target: x-cond-var
+- type: requires
+  target: t10-6

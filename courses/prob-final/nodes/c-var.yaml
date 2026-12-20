@@ -1,0 +1,33 @@
+version: 1
+id: c-var
+parent: moments
+title: 多變量變異數公式
+order: 8
+type: theorem
+status: complete
+verification: unverified
+references:
+- source: slides-10
+  page: 23–24
+summary: If the random variables are pairwise independent or, more generally, pairwise uncorrelated, then
+blocks:
+- kind: statement
+  origin: source
+  body: |-
+    If the random variables are pairwise independent or, more generally, pairwise uncorrelated, then
+
+    $$
+    \operatorname{Var}\left(\sum_i a_iX_i\right)=\sum_i a_i^2\operatorname{Var}(X_i)
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-10
+    page: 23–24
+- kind: proof
+  origin: derivation
+  body: 由雙線性，總變異數為 $\sum_{i,j}a_i a_j\operatorname{Cov}(X_i,X_j)$。對角為平方係數乘變異數，其餘配成兩倍的 i<j 項。兩兩不相關使後者消失。
+  title: 證明與條件
+  collapsed: false
+relations:
+- type: requires
+  target: t10-4

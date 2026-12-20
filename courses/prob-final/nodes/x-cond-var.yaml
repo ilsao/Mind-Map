@@ -1,0 +1,32 @@
+version: 1
+id: x-cond-var
+parent: conditional
+title: 條件變異數
+order: 8
+type: definition
+status: complete
+verification: unverified
+references:
+- source: slides-10
+  page: '47'
+summary: Let X and Y be two given random variables. Define the new random variable $\operatorname{Var}(X\mid Y)$
+  by
+blocks:
+- kind: definition
+  origin: source
+  body: |-
+    Let X and Y be two given random variables. Define the new random variable $\operatorname{Var}(X\mid Y)$ by
+
+    $$
+    \operatorname{Var}(X\mid Y)=E[(X-E(X\mid Y))^2\mid Y]
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-10
+    page: '47'
+- kind: insight
+  origin: explanation
+  body: 記 $M=E(X\mid Y)$。條件於 Y 時 M 是已知數，展開平方得 $E(X^2\mid Y)-2M^2+M^2=E(X^2\mid Y)-M^2$。
+relations:
+- type: requires
+  target: d10-3

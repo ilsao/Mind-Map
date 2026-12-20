@@ -1,0 +1,32 @@
+version: 1
+id: d9-4
+parent: multi
+title: Definition 9.4 · 空間均勻選點
+order: 10
+type: definition
+status: complete
+verification: unverified
+references:
+- source: slides-9
+  page: '27'
+summary: 'Let S be a subset of the three-dimensional Euclidean space with volume $\mathrm{Vol}(S)\ne0$. A point
+  is said '
+blocks:
+- kind: definition
+  origin: source
+  body: |-
+    Let S be a subset of the three-dimensional Euclidean space with volume $\mathrm{Vol}(S)\ne0$. A point is said to be randomly selected from S if for any subset $\Omega$ of S with volume $\mathrm{Vol}(\Omega)$, the probability that $\Omega$ contains the point is $\mathrm{Vol}(\Omega)/\mathrm{Vol}(S)$.
+
+    $$
+    f(x,y,z)=\frac{\mathbf1_S(x,y,z)}{\mathrm{Vol}(S)}
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-9
+    page: '27'
+- kind: insight
+  origin: explanation
+  body: 體積須有限且正。球體中均勻選點落在半徑一半的同心球內，機率是體積比 1/8，半徑本身並不均勻。
+relations:
+- type: requires
+  target: d9-3

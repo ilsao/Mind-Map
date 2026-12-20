@@ -1,0 +1,31 @@
+version: 1
+id: t8-5
+parent: independence
+title: Theorem 8.5 · 獨立變數的函數
+order: 4
+type: theorem
+status: complete
+verification: unverified
+references:
+- source: slides-8
+  page: '34'
+summary: 'Let X and Y be independent random variables. Then for the real-valued functions $g:\mathbb R\to\mathbb
+  R$ and '
+blocks:
+- kind: statement
+  origin: source
+  body: Let X and Y be independent random variables. Then for the real-valued functions $g:\mathbb R\to\mathbb
+    R$ and $h:\mathbb R\to\mathbb R$, $g(X)$ and $h(Y)$ are also independent random variables.
+  title: Slides · 原文與公式
+  references:
+  - source: slides-8
+    page: '34'
+- kind: proof
+  origin: derivation
+  body: 假設函數可測。令 $A=\{x:g(x)\le a\}$、$B=\{y:h(y)\le b\}$。聯合事件等同 $X\in A,Y\in B$，其機率等於 $P(X\in A)P(Y\in B)$。套用
+    Theorem 8.3。投影片末行第二因子誤寫 X，應為 Y。
+  title: 證明與條件
+  collapsed: false
+relations:
+- type: requires
+  target: t8-3

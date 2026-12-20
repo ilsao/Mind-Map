@@ -1,0 +1,36 @@
+version: 1
+id: t10-8
+parent: conditional
+title: Theorem 10.8 · 隨機和的變異數
+order: 4
+type: theorem
+status: complete
+verification: unverified
+references:
+- source: slides-10
+  page: '40'
+summary: Let $X_1,X_2,\ldots$ be an independent and identically distributed sequence of random variables with
+  finite me
+blocks:
+- kind: statement
+  origin: source
+  body: |-
+    Let $X_1,X_2,\ldots$ be an independent and identically distributed sequence of random variables with finite mean $E(X)$ and finite variance $\operatorname{Var}(X)$. Let $N>0$ be an integer-valued random variable independent of the sequence with finite mean and variance. Then
+
+    $$
+    \operatorname{Var}\left(\sum_{i=1}^N X_i\right)=E(N)\operatorname{Var}(X)+[E(X)]^2\operatorname{Var}(N)
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-10
+    page: '40'
+- kind: proof
+  origin: derivation
+  body: 令和為 S。條件在 N=n，由獨立知條件平均為 $n\mu$、條件變異數為 $n\sigma^2$。套全變異數定理，組內變異的平均為 $E(N)\sigma^2$，組間平均的變異為 $\mu^2\operatorname{Var}(N)$。即使每項為常數，第二項仍可能存在。
+  title: 證明與條件
+  collapsed: false
+relations:
+- type: requires
+  target: t10-12
+- type: requires
+  target: c-var

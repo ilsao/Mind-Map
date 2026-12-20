@@ -1,0 +1,32 @@
+version: 1
+id: d8-2
+parent: bivariate
+title: Definition 8.2 · 邊際機率質量函數
+order: 2
+type: definition
+status: complete
+verification: unverified
+references:
+- source: slides-8
+  page: '4'
+summary: Let X and Y have joint probability mass function $p(x,y)$. Let A be the set of possible values of X and
+  B be t
+blocks:
+- kind: definition
+  origin: source
+  body: |-
+    Let X and Y have joint probability mass function $p(x,y)$. Let A be the set of possible values of X and B be the set of possible values of Y. Then the functions below are called, respectively, the marginal probability mass functions of X and Y.
+
+    $$
+    p_X(x)=\sum_{y\in B}p(x,y),\qquad p_Y(y)=\sum_{x\in A}p(x,y)
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-8
+    page: '4'
+- kind: insight
+  origin: explanation
+  body: 固定 X 的值，事件 $X=x$ 分割成所有 $X=x,Y=y$。因此要消掉 Y 就沿 Y 方向加總。兩個邊際通常無法反推出聯合分布。
+relations:
+- type: requires
+  target: d8-1

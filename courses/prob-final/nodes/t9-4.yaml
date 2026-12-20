@@ -1,0 +1,36 @@
+version: 1
+id: t9-4
+parent: multi
+title: Theorem 9.4 · 多變量連續期望
+order: 8
+type: theorem
+status: complete
+verification: unverified
+references:
+- source: slides-9
+  page: '21'
+summary: If h is a function of n variables from $\mathbb R^n$ to $\mathbb R$, then $Y=h(X_1,\ldots,X_n)$ is a
+  random va
+blocks:
+- kind: statement
+  origin: source
+  body: |-
+    If h is a function of n variables from $\mathbb R^n$ to $\mathbb R$, then $Y=h(X_1,\ldots,X_n)$ is a random variable with expected value given by the following formula, provided that the integral is absolutely convergent.
+
+    $$
+    E(Y)=\int_{\mathbb R^n} h(\mathbf x)f(\mathbf x)\,d\mathbf x
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-9
+    page: '21'
+- kind: proof
+  origin: derivation
+  body: 先對可測區域指示函數使用 Definition 9.3。再線性延伸至非負簡單函數，用單調收斂推至非負函數。最後分正負部相減。若獨立，乘積型 h 的期望可由 Fubini 拆開。
+  title: 證明與條件
+  collapsed: false
+relations:
+- type: requires
+  target: d9-3
+- type: requires
+  target: t8-2

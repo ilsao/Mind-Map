@@ -1,0 +1,34 @@
+version: 1
+id: t10-6
+parent: conditional
+title: Theorem 10.6 · 全期望定理
+order: 2
+type: theorem
+status: complete
+verification: unverified
+references:
+- source: slides-10
+  page: '36'
+summary: Let X and Y be two random variables. Then
+blocks:
+- kind: statement
+  origin: source
+  body: |-
+    Let X and Y be two random variables. Then
+
+    $$
+    E[E(X\mid Y)]=E(X)
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-10
+    page: '36'
+- kind: proof
+  origin: derivation
+  body: 設 X 可積。離散時把 $\sum_y E(X\mid Y=y)p_Y(y)$ 展成 $\sum_y\sum_x xp(x,y)$，先加總 y 即得 $E(X)$。連續時將 $f_{X\mid Y}(x\mid
+    y)f_Y(y)$ 合成聯合密度，交換積分次序得到 $\int xf_X(x)dx$。
+  title: 證明與條件
+  collapsed: false
+relations:
+- type: requires
+  target: d10-3

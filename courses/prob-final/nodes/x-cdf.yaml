@@ -1,0 +1,28 @@
+version: 1
+id: x-cdf
+parent: bivariate
+title: Joint CDF · 聯合分布函數
+order: 6
+type: definition
+status: complete
+verification: unverified
+references:
+- source: slides-8
+  page: 18–20
+summary: The joint distribution function of X and Y
+blocks:
+- kind: definition
+  origin: source
+  body: |-
+    The joint distribution function of X and Y
+
+    $$
+    F(x,y)=P(X\le x,Y\le y)
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-8
+    page: 18–20
+- kind: insight
+  origin: explanation
+  body: 容斥給出矩形 $(a,b]\times(c,d]$ 機率 $F(b,d)-F(a,d)-F(b,c)+F(a,c)$。令其中一座標趨正無窮得到另一邊際。有聯合密度時取混合偏導可幾乎處處還原密度。

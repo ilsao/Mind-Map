@@ -1,0 +1,32 @@
+version: 1
+id: d9-1
+parent: multi
+title: Definition 9.1 · 多變量聯合 PMF
+order: 1
+type: definition
+status: complete
+verification: unverified
+references:
+- source: slides-9
+  page: 3–4
+summary: Let $X_1,\ldots,X_n$ be discrete random variables defined on the same sample space, with sets of possible
+  valu
+blocks:
+- kind: definition
+  origin: source
+  body: |-
+    Let $X_1,\ldots,X_n$ be discrete random variables defined on the same sample space, with sets of possible values $A_1,\ldots,A_n$, respectively. The function below is called the joint probability mass function of $X_1,\ldots,X_n$.
+
+    $$
+    p(x_1,\ldots,x_n)=P(X_1=x_1,\ldots,X_n=x_n)
+    $$
+  title: Slides · 原文與公式
+  references:
+  - source: slides-9
+    page: 3–4
+- kind: insight
+  origin: explanation
+  body: 所有格子非負且總和為 1，任一座標越界則為零。若只保留第 1、3 個座標，就對其餘所有座標求和。
+relations:
+- type: requires
+  target: d8-1
