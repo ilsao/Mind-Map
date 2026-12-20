@@ -8,7 +8,7 @@
 
 ## 發布方式
 
-後續更新網站時，從乾淨的 `main` 執行 `npm ci` 和 `npm run check`，依 [SITE-2](../specs/delivery.md) 測試子路徑。把通過驗證的 `dist/` 內容及空白 `.nojekyll` 放到 `gh-pages` 根目錄，保留提交歷史並正常推送。核對 Pages 部署版本與結果。只推送 `main` 不會更新網站。
+後續交付以 [自動部署流程](../../.github/workflows/pages.yml) 為準。推送 main 會自動測試並在通過後更新 gh-pages。
 
 ## 首次驗證
 

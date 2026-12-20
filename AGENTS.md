@@ -36,3 +36,7 @@
 - 實驗方法、設定或實作變更後，追查結果、日誌、檢查點、暫存腳本和報告的依賴。只清理已被驗證結果取代、無引用且不再用於重現、比較或回歸的本次產物。保留原始證據、識別碼、必要基線與用途不明的檔案。記錄清理項目、理由與查核證據。
 - 每個可獨立驗證的邏輯單元完成後，檢查 staged diff、執行相關測試並自動提交。分開不同目的的變更，不提交暫存輸出、憑證或他人變更。保留既有歷史。推送、合併及發布限於任務授權範圍。
 - 提交訊息採英文祈使句 `type(scope): description`，可省略括號及 scope。類型為 feat、fix、perf、refactor、test、docs、style、build、ci、chore、revert。必要時在內文解釋動機。結案列出短雜湊、提交訊息、未提交變更與驗證限制。
+
+## main 自動部署
+
+每次推送 main 都由 `.github/workflows/pages.yml` 安裝鎖定依賴與 Chromium、執行 `npm run check`。測試失敗時停止發布，修復後重新推送。僅最新且通過的提交可由 publish 工作同步測過的 dist 至 gh-pages 並要求 Pages 建置。交付時核對 Actions 的提交版本、兩個工作結果與 Pages 部署狀態。不要手動推送產物跳過測試。
