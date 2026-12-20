@@ -1,0 +1,1 @@
+[{"kind":"explanation","origin":"source","references":[{"source":"pdf-13","page":"2"}],"html":"<p>Weak duality. For every feasible flow f and every s–t cut (S, T), |f | ≤ c(S, T). In particular, the maximum-flow value is at most the minimum-cut capacity.</p>"},{"kind":"insight","origin":"explanation","html":"<p>先用流量守恆把割內邊消掉，得到淨流量恒等式，再從殘餘圖找出使不等式取等號的割。這個割也是證明流量已最佳的證書。</p>"}]
