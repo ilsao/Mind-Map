@@ -166,6 +166,9 @@ test('external author: empty library → partial graph → repair → live disco
     await page.getByRole('link', { name: '週期' }).click()
     await expect(page.locator('h1')).toHaveText('週期')
     expect(run('validate').valid).toBe(true)
+    await page.getByRole('button', { name: '考試範圍' }).click()
+    await expect(page.locator('.scope')).toContainText('繪製波形')
+    await expect(page.locator('.scope')).toContainText('尚未對應知識節點')
     expect(frameworkSnapshot()).toEqual(before)
     const metrics = {
       instructions,

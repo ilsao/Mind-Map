@@ -1,6 +1,6 @@
 # MindAtlas 知識地圖
 
-[演算法期末 · 直接閱讀](https://ilsao.github.io/Mind-Map/study.html#/algo-final/read/greedy) · [期末心智圖](https://ilsao.github.io/Mind-Map/study.html#/algo-final/map)
+[演算法期末](https://ilsao.github.io/Mind-Map/study.html#/algo-final/read/greedy) · [機率期末](https://ilsao.github.io/Mind-Map/study.html#/prob-final/read/bivariate) · [章節與來源索引](docs/coverage.md)
 
 [開啟 MindAtlas 線上版](https://ilsao.github.io/Mind-Map/) · [GitHub Pages 發布紀錄](docs/decisions/GitHubPages_decision.md)
 
@@ -45,10 +45,10 @@ node core/cli.ts validate physics
 | 參考資料 | 可觀察的能力 |
 |---|---|
 | [最小範例](examples/minimal) | 只有大綱也能驗證及瀏覽 |
-| [最短路徑演算法](courses/algorithms) | 鬆弛、Dijkstra、Bellman–Ford、DAG、執行追蹤、不變量、圖解、複雜度 |
-| [機率與條件期望](courses/probability) | 可數分割、全期望、全變異數、隨機和、假設與反例 |
+| [演算法期末](courses/algo-final) | 貪心、擬陣、動態規劃、圖走訪、生成樹、最短路徑、網路流與 NP 完全性 |
+| [機率期末](courses/prob-final) | 雙變量與多變量分布、變數變換、次序統計量、共變異數、條件期望與隨機和 |
 
-兩門課為獨立範例，內容標為未核實，供演示和測試。最短路徑刻意保留 `complexity`（部分完成）與 `routing`（待展開），考綱也包含尚無教材的目標。這兩個提示屬於預期結果。請依課堂原始資料查證後再作正式考試準備。
+兩門課保留 PDF 頁碼與補充推導。驗證涵蓋教材結構與呈現，內容仍標為未核實。
 
 ## 建置與測試
 

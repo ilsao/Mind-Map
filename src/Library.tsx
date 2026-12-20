@@ -157,7 +157,7 @@ export function Library({ catalog }: { catalog: Catalog }) {
         <p>選擇教材探索心智圖，或展開章節直接閱讀。</p>
         <div className="shelf">
           {books.map((book) => (
-            <Book book={book} theme={catalog.indexOf(book) % 3} key={book.id} />
+            <Book book={book} theme={[0, 2, 1][catalog.indexOf(book) % 3]} key={book.id} />
           ))}
         </div>
         {!books.length && (

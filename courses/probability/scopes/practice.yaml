@@ -1,8 +1,0 @@
-version: 1
-id: practice
-title: 條件化練習
-objectives:
-  - title: 計算混合分布的均值與變異數
-    nodes: [mixture, mixture-variance]
-  - title: 說明觀察資訊多寡的影響
-    nodes: [tower]
