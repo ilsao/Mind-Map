@@ -1,0 +1,20 @@
+version: 1
+id: dependence
+title: 相依性陷阱
+type: pitfall
+parent: random-sums
+order: 30
+status: complete
+verification: unverified
+summary: 觀察金額後再選擇項數可能引入選擇偏差。
+references: [{source: bt}]
+relations: [{type: contrasts_with, target: random-mean}]
+blocks:
+  - kind: pitfall
+    origin: explanation
+    body: |
+      不能僅因各項獨立同分布，就直接套用[隨機和的期望](#random-mean)。若項數依賴各項，必須另外檢查條件。
+  - kind: counterexample
+    origin: derivation
+    body: |
+      取獨立的公平 Bernoulli 序列 $X_i$，令 $N=X_1$。此時 $S=X_1$，故 $\mathbb E[S]=1/2$，但 $\mathbb E[N]\mathbb E[X_1]=1/4$。出錯的步驟是 $\mathbb E[X_1\mid N=1]=1\ne1/2$。

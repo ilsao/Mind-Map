@@ -1,0 +1,14 @@
+version: 1
+id: analysis
+title: 分析與應用
+type: topic
+order: 40
+status: complete
+verification: unverified
+summary: 從不變量、成本與實際限制三個角度檢查解法。
+references: [{source: clrs, section: "24.5"}]
+blocks:
+  - kind: explanation
+    origin: explanation
+    body: |
+      要把抽象圖問題用到真實系統，先說清楚權重代表什麼，再決定可否採用貪心策略。檢查[上界不變量](#invariant)能找出錯誤更新，接著[比較成本](#complexity)，最後評估資料取得方式與變動頻率。

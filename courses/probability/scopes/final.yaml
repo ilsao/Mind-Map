@@ -1,0 +1,15 @@
+version: 1
+id: final
+title: 期末考
+description: 掌握條件化技巧，能完整推導公式並指出反例。
+objectives:
+  - title: 在離散分割上寫出條件期望與條件變異數
+    nodes: [conditional-expectation, conditional-variance, partition]
+  - title: 證明全期望與全變異數公式
+    nodes: [total-expectation, total-variance]
+  - title: 推導獨立隨機和的均值與變異數
+    nodes: [random-sums, random-mean, random-variance]
+  - title: 判斷獨立性假設是否合理
+    nodes: [dependence]
+  - title: 推廣到一般條件期望的測度論定義
+    nodes: []

@@ -1,0 +1,59 @@
+version: 1
+id: bellman-ford
+title: Bellman–Ford
+type: algorithm
+parent: methods
+order: 20
+status: complete
+verification: unverified
+summary: 重複掃描所有邊，可處理負邊並偵測起點可達的負權重環。
+references: [{source: clrs, section: "24.1"}, {source: mit, section: "Lecture 17"}]
+relations:
+  - {type: requires, target: negative-cycle}
+  - {type: requires, target: relaxation}
+  - {type: applies, target: invariant}
+blocks:
+  - kind: explanation
+    origin: explanation
+    body: |
+      在有限加權有向圖上求單源最短路徑。若有從 $s$ 可達的負環則回報失敗，不把當前的估計值當作答案。每一輪掃描所有邊，至少能沿任一最短路徑再向前確定一步。
+  - kind: pseudocode
+    origin: source
+    body: |
+      ```pseudocode
+      BELLMAN-FORD(G, s):
+          for v in V: d[v] ← ∞, prev[v] ← NIL
+          d[s] ← 0
+          repeat |V| - 1 times:
+              for (u, v, w) in E: RELAX(u, v, w)
+          for (u, v, w) in E:
+              if d[u] < ∞ and d[u] + w < d[v]:
+                  return REACHABLE_NEGATIVE_CYCLE
+          return d, prev
+      ```
+  - kind: example
+    origin: derivation
+    title: 依反向次序掃描
+    body: |
+      每輪依序處理 $b\to a$（$-4$）、$s\to b$（5）、$s\to a$（2）。
+
+      | 輪次 | d[s] | d[b] | d[a] |
+      | --- | ---: | ---: | ---: |
+      | 0 | 0 | ∞ | ∞ |
+      | 1 | 0 | 5 | 2 |
+      | 2 | 0 | 5 | 1 |
+
+      第一輪處理負邊時尚未到達 $b$，第二輪才讓它生效。
+  - kind: proof
+    origin: derivation
+    body: |
+      分為兩種情形。先假設沒有可達負環。一條最短路徑可選成簡單路徑，因此至多有 $|V|-1$ 條邊。
+    steps:
+      - |
+        沿這條路徑歸納。起點初值正確。若前一頂點在第 $i-1$ 輪結束時正確，第 $i$ 輪一定會處理第 $i$ 條邊。由最佳子結構和[上界不變量](#invariant)，其終點此後均正確。不可達點始終無窮大。故最後檢查由三角不等式必會通過。
+      - |
+        若有可達負環，環上每個頂點可由某條簡單路徑到達，至多 $|V|-1$ 輪後估計均有限。若最後沒有邊可再改善，則環上處處有 $d[v]\le d[u]+w(u,v)$。沿環加總，距離項抵消，得到 $0\le w(\text{環})$，與負環矛盾。
+  - kind: complexity
+    origin: derivation
+    body: |
+      初始化 $O(|V|)$，掃描共 $|V|$ 輪，時間 $O(|V|+|V||E|)$，額外空間 $O(|V|)$。若一輪毫無更新，可提前停止，因為下輪輸入完全相同。

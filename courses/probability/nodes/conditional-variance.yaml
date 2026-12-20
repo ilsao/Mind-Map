@@ -1,0 +1,26 @@
+version: 1
+id: conditional-variance
+title: 條件變異數
+type: definition
+parent: total-variance
+order: 10
+status: complete
+verification: unverified
+summary: 固定觀察資訊後，在各組內度量偏離組平均的平方。
+references: [{source: bt}]
+relations: [{type: requires, target: conditional-expectation}]
+blocks:
+  - kind: definition
+    origin: source
+    body: |
+      對平方可積的 $X$ 與可數值的 $Y$，令 $M=\mathbb E[X\mid Y]$。定義
+      $$
+      \operatorname{Var}(X\mid Y)=\mathbb E[(X-M)^2\mid Y].
+      $$
+  - kind: derivation
+    origin: derivation
+    body: |
+      在每個給定 $Y=y$ 的正機率格子中，$M=m(y)$ 為常數。展開平方後，交叉項為 $-2m(y)\mathbb E[X\mid Y=y]=-2m(y)^2$。再加回 $m(y)^2$，得到
+      $$
+      \operatorname{Var}(X\mid Y)=\mathbb E[X^2\mid Y]-M^2.
+      $$

@@ -1,0 +1,33 @@
+version: 1
+id: conditional-expectation
+title: 條件期望
+type: definition
+order: 10
+status: complete
+verification: unverified
+summary: 知道 Y 之後，對 X 的預測會隨觀察結果改變。
+relations: [{type: requires, target: partition}]
+references: [{source: bt, section: Conditional expectation}]
+blocks:
+  - kind: definition
+    origin: source
+    title: 可數條件變數
+    body: |
+      假設 $X$ 為實值隨機變數且 $\mathbb E|X|<\infty$，$Y$ 的值域可數。對每個 $p_y=P(Y=y)>0$，令
+      $$
+      m(y)=\frac{\mathbb E[X\mathbf{1}_{\{Y=y\}}]}{p_y}.
+      $$
+      定義 $\mathbb E[X\mid Y]=m(Y)$。在零機率的取值上，可任意指定有限值，例如零，不影響幾乎處處的結果。
+  - kind: insight
+    origin: explanation
+    body: |
+      $\mathbb E[X\mid Y=y]$ 是給定一個觀察值後的數；$\mathbb E[X\mid Y]$ 是隨機變數。在每個[分割](#partition)的格子上，它都等於該格的平均值。
+  - kind: example
+    origin: derivation
+    body: |
+      擲一顆公正六面骰，$X$ 是點數，$Y$ 為點數是否為偶數。若為偶數，條件期望是 $(2+4+6)/3=4$；若為奇數，則是 $3$。
+  - kind: assessment
+    origin: explanation
+    body: 已知點數為偶數時，事件「點數大於 3」的指示變數之條件期望是多少？
+    answer: |
+      偶數結果中有 4 和 6 兩項符合，答案為 $2/3$。

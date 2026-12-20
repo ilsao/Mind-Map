@@ -1,0 +1,31 @@
+version: 1
+id: tower
+title: 塔式性質
+type: theorem
+parent: total-expectation
+order: 10
+status: complete
+verification: unverified
+summary: 先依細資訊分組，再依粗資訊合併，等同直接依粗資訊分組。
+references: [{source: bt}]
+relations: [{type: generalizes, target: total-expectation}, {type: requires, target: conditional-expectation}]
+blocks:
+  - kind: statement
+    origin: explanation
+    body: |
+      設 $X$ 可積，$Y$ 可數值，$Z=f(Y)$。則幾乎處處
+      $$
+      \mathbb E[\mathbb E[X\mid Y]\mid Z]=\mathbb E[X\mid Z].
+      $$
+  - kind: proof
+    origin: derivation
+    body: |
+      固定 $P(Z=z)>0$。事件 $\{Z=z\}$ 是所有滿足 $f(y)=z$ 的格子之互斥聯集。故
+      $$
+      \begin{aligned}
+      \mathbb E[m(Y)\mathbf1_{\{Z=z\}}]
+      &=\sum_{y:f(y)=z}m(y)p_y\\
+      &=\mathbb E[X\mathbf1_{\{Z=z\}}].
+      \end{aligned}
+      $$
+      各和式因 $X$ 可積而絕對收斂。兩側除以 $P(Z=z)$ 即得。$Z$ 為常數時就得到全期望定理。

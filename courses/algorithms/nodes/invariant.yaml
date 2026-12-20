@@ -1,0 +1,24 @@
+version: 1
+id: invariant
+title: 正確性不變量
+type: theorem
+parent: analysis
+order: 10
+status: complete
+verification: unverified
+summary: 只要從正確初值出發，每個有限估計都對應一條實際走法。
+references: [{source: clrs, section: "24.5"}]
+relations: [{type: requires, target: relaxation}]
+blocks:
+  - kind: statement
+    origin: explanation
+    body: |
+      起點估計為零，其餘為正無窮大。執行任意有限次合法鬆弛後，對每一點 $v$ 都有 $\delta(s,v)\le d[v]$。而且 $d[v]$ 隨時間不增加。
+  - kind: proof
+    origin: derivation
+    body: |
+      初始只有起點的空路徑提供有限估計。假設此前所有有限估計均有實際走法作證。若更新 $d[v]$，便是用某條到 $u$ 的走法接上 $(u,v)$；未更新的頂點保留原證據。故歸納成立。最短距離依定義為所有走法成本的下確界，因而不大於任一估計。取兩者較小值的更新方式也直接保證單調不增。
+  - kind: pitfall
+    origin: explanation
+    body: |
+      上界性質本身不能保證收斂。若從不處理某條必經邊，估計即使保持無窮大也沒有違反上界。

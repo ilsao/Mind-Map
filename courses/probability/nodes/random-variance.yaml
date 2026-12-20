@@ -1,0 +1,20 @@
+version: 1
+id: random-variance
+title: 隨機和的變異數
+type: pattern
+parent: random-sums
+order: 20
+status: complete
+verification: unverified
+summary: 分別估計每筆的波動和筆數的波動。
+references: [{source: bt}]
+relations: [{type: requires, target: random-sums}]
+blocks:
+  - kind: example
+    origin: derivation
+    body: |
+      訂單數 $N\sim\operatorname{Poisson}(4)$ 與獨立同分布的訂單金額序列獨立。金額平均 10 元、標準差 3 元。因 $\mathbb E[N]=\operatorname{Var}(N)=4$，
+      $$
+      \operatorname{Var}(S)=4\cdot 3^2+4\cdot10^2=436.
+      $$
+      若直接把訂單數固定成平均值，會只得到 36，少算了筆數波動帶來的 400。

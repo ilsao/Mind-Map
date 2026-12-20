@@ -1,0 +1,27 @@
+version: 1
+id: triangle
+title: 三角不等式
+type: theorem
+parent: principles
+order: 20
+status: complete
+verification: unverified
+summary: 繞經鄰點的任一合法路線都是到達終點的成本上界。
+references: [{source: clrs, section: "24.5"}]
+relations: [{type: requires, target: path}]
+blocks:
+  - kind: statement
+    origin: source
+    body: |
+      若 $\delta(s,u)$ 與 $\delta(s,v)$ 有限，且 $(u,v)\in E$，則
+      $$
+      \delta(s,v)\leq\delta(s,u)+w(u,v).
+      $$
+  - kind: proof
+    origin: derivation
+    body: |
+      取達到 $\delta(s,u)$ 的路徑，接上一條 $(u,v)$。這是一條到 $v$ 的合法走法，其成本為右式。左式在所有走法中取最小，所以不會更大。
+  - kind: insight
+    origin: derivation
+    body: |
+      若 $(u,v)$ 是到 $v$ 的一條最短路徑的最後一邊，則由[最佳子結構](#optimal-substructure)知上式恰取等號。

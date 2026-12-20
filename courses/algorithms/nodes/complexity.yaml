@@ -1,0 +1,27 @@
+version: 1
+id: complexity
+title: 複雜度比較
+type: comparison
+parent: analysis
+order: 20
+status: partial
+verification: unverified
+summary: 疏密度與可用的額外結構會改變最佳選擇，尚待補上密集圖實測。
+relations:
+  - {type: requires, target: dijkstra}
+  - {type: contrasts_with, target: bellman-ford}
+references: [{source: clrs, section: "24.1–24.3"}]
+blocks:
+  - kind: explanation
+    origin: explanation
+    body: |
+      設 $n=|V|$、$m=|E|$，用鄰接串列。
+
+      | 方法 | 時間上界 | 限制 |
+      | --- | --- | --- |
+      | 拓撲序 | $O(n+m)$ | 有向無環 |
+      | Dijkstra（二元堆） | $O((n+m)\log n)$ | 非負邊 |
+      | Dijkstra（線性找最小值） | $O(n^2+m)$ | 非負邊 |
+      | Bellman–Ford | $O(n+nm)$ | 可偵測可達負環 |
+
+      當 $m$ 與 $n^2$ 同階時，線性找最小值可省去上界中的對數因子。實際時間仍受資料布局與常數影響。

@@ -1,0 +1,26 @@
+version: 1
+id: negative-cycle
+title: 負權重環
+type: pitfall
+parent: graph-basics
+order: 30
+status: complete
+verification: unverified
+summary: 一條負邊與一個能無限降低成本的環有不同影響。
+references: [{source: clrs, section: "24.1"}]
+relations: [{type: requires, target: path}]
+blocks:
+  - kind: pitfall
+    origin: explanation
+    body: |
+      **錯誤推論**：圖中若有負權重環，所有最短距離都不存在。
+
+      對特定的 $(s,t)$，必須能從 $s$ 到達該環，且從環能到達 $t$，它才會使該距離成為 $-\infty$。
+  - kind: counterexample
+    origin: derivation
+    body: |
+      只有三條邊 $s\to t$ 權重 2、$s\to a$ 權重 1 和 $a\to a$ 權重 $-1$。由於 $a$ 無法到達 $t$，$\delta(s,t)=2$；但先走到 $a$ 再繞 $k$ 圈成本為 $1-k$，故 $\delta(s,a)=-\infty$。
+  - kind: assessment
+    origin: explanation
+    body: 若加一條 a 到 t 的正權重邊，結論如何改變？
+    answer: 對任意固定邊權，都可先在 a 繞足夠多圈再前往 t，所以到 t 的成本也無下界。

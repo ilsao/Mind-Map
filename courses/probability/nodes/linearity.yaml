@@ -1,0 +1,23 @@
+version: 1
+id: linearity
+title: 條件線性性
+type: lemma
+parent: conditional-expectation
+order: 20
+status: complete
+verification: unverified
+summary: 給定同一份資訊時，可以逐項計算有限線性組合的條件期望。
+references: [{source: bt}]
+relations: [{type: requires, target: conditional-expectation}]
+blocks:
+  - kind: statement
+    origin: explanation
+    body: |
+      若 $X,Z$ 可積，$a,b$ 是常數，且 $Y$ 可數值，則幾乎處處
+      $$
+      \mathbb E[aX+bZ\mid Y]=a\mathbb E[X\mid Y]+b\mathbb E[Z\mid Y].
+      $$
+  - kind: proof
+    origin: derivation
+    body: |
+      固定 $p_y>0$ 的格子 $A_y$。將 $(aX+bZ)\mathbf1_{A_y}$ 展開，利用普通期望的線性，並把各項除以同一個 $p_y$。每一個正機率格子都成立，故等式幾乎處處成立。不要求 $X$ 與 $Z$ 獨立。

@@ -1,0 +1,23 @@
+version: 1
+id: methods
+title: 經典演算法
+type: comparison
+order: 30
+status: complete
+verification: unverified
+summary: 資料的結構，決定了應當用什麼順序做鬆弛。
+references: [{source: clrs, section: "24.1–24.3"}]
+relations: [{type: requires, target: relaxation}]
+blocks:
+  - kind: explanation
+    origin: explanation
+    body: |
+      | 已知條件 | 採用的更新順序 | 建議 |
+      | --- | --- | --- |
+      | 有向無環 | 拓撲序 | [DAG 最短路徑](#dag) |
+      | 邊權都非負 | 每次取最小估計值 | [Dijkstra](#dijkstra) |
+      | 可能有負邊 | 反覆掃描所有邊，額外一輪偵測負環 | [Bellman–Ford](#bellman-ford) |
+  - kind: assessment
+    origin: explanation
+    body: 如果所有邊權都等於 1，有更簡單的方法嗎？
+    answer: 使用廣度優先搜尋。每向外擴一層都恰多走一條邊，第一次抵達時就得到最小邊數。

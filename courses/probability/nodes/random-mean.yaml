@@ -1,0 +1,24 @@
+version: 1
+id: random-mean
+title: 隨機和的期望
+type: theorem
+parent: random-sums
+order: 10
+status: complete
+verification: unverified
+summary: 在獨立情形，計算平均總額只需一階可積性。
+references: [{source: bt}]
+relations: [{type: requires, target: total-expectation}, {type: applies, target: linearity}]
+blocks:
+  - kind: statement
+    origin: explanation
+    body: |
+      非負整值 $N$ 期望有限，與同分布可積序列 $(X_i)$ 獨立。則 $S=\sum_{i=1}^N X_i$ 滿足
+      $$
+      \mathbb E[S]=\mathbb E[N]\mathbb E[X_1].
+      $$
+      這裡各 $X_i$ 彼此不必獨立。
+  - kind: proof
+    origin: derivation
+    body: |
+      先對非負的 $\sum_{i=1}^N|X_i|$ 按 $N$ 分組。期望為 $\sum_{n\ge0}P(N=n)n\mathbb E|X_1|<\infty$，故 $S$ 可積。固定 $N=n$ 時，由獨立性及線性性得 $\mathbb E[S\mid N=n]=n\mathbb E[X_1]$。再對 $N$ 取平均即得所求。

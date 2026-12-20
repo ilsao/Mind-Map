@@ -1,0 +1,38 @@
+version: 1
+id: total-expectation
+title: 全期望定理
+type: theorem
+order: 20
+status: complete
+verification: unverified
+summary: 先在各群內取期望，再依群組機率加權，得到整體平均。
+relations: [{type: requires, target: conditional-expectation}, {type: derives_from, target: partition}]
+references: [{source: bt, section: Total expectation}]
+blocks:
+  - kind: statement
+    origin: source
+    body: |
+      設 $\mathbb E|X|<\infty$，$Y$ 可數值。令 $p_y=P(Y=y)$，則
+      $$
+      \mathbb E[X]=\mathbb E[\mathbb E[X\mid Y]]
+      =\sum_{y:p_y>0} p_y\,\mathbb E[X\mid Y=y].
+      $$
+  - kind: proof
+    title: 分割與絕對可積性
+    origin: derivation
+    body: |
+      從 $A_y=\{Y=y\}$ 的互斥性出發。取各格的有限部分和時，$\left|\sum_{i=1}^k X\mathbf1_{A_{y_i}}\right|\le|X|$，且部分和逐點收斂到 $X$。
+    steps:
+      - |
+        $|X|$ 可積，故由支配收斂定理
+        $$
+        \mathbb E[X]=\sum_y\mathbb E[X\mathbf1_{A_y}].
+        $$
+        右邊絕對收斂，因為絕對值的總和至多為 $\mathbb E|X|$。
+      - |
+        零機率事件的項為零。對其餘項代入[條件期望](#conditional-expectation)定義，得到 $\sum_y p_y m(y)$。另有 $\sum_y p_y |m(y)|\le\mathbb E|X|$，故這就是可積隨機變數 $m(Y)$ 的期望。
+  - kind: assessment
+    origin: explanation
+    body: 每一群的平均都知道，能否一律取算術平均？
+    answer: |
+      不能。群組機率通常不等，例如[混合分布](#mixture)中，權重不同會改變結果。

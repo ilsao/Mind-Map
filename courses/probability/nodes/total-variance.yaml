@@ -1,0 +1,46 @@
+version: 1
+id: total-variance
+title: 全變異數定理
+type: theorem
+order: 30
+status: complete
+verification: unverified
+summary: 把整體變異拆成群內的平均變異與群間的均值變異。
+references: [{source: bt, section: Total variance}]
+relations:
+  - {type: requires, target: conditional-variance}
+  - {type: requires, target: total-expectation}
+  - {type: derives_from, target: linearity}
+blocks:
+  - kind: statement
+    origin: source
+    body: |
+      設 $\mathbb E[X^2]<\infty$，$Y$ 可數值。則
+      $$
+      \begin{aligned}
+      \operatorname{Var}(X)
+      &=\mathbb E[\operatorname{Var}(X\mid Y)]\\
+      &\quad+\operatorname{Var}(\mathbb E[X\mid Y]).
+      \end{aligned}
+      $$
+  - kind: proof
+    title: 利用二階矩消去共同項
+    origin: derivation
+    body: |
+      寫 $M=\mathbb E[X\mid Y]$。依各格內的平方均值不小於均值平方，$M^2\le\mathbb E[X^2\mid Y]$，故 $M$ 平方可積。
+    steps:
+      - |
+        由[條件變異數](#conditional-variance)公式，套用[全期望定理](#total-expectation)於 $X^2$ 得
+        $$
+        \mathbb E[\operatorname{Var}(X\mid Y)]=\mathbb E[X^2]-\mathbb E[M^2].
+        $$
+      - |
+        對 $X$ 再用一次全期望定理，有 $\mathbb E[M]=\mathbb E[X]$，所以
+        $$
+        \operatorname{Var}(M)=\mathbb E[M^2]-(\mathbb E[X])^2.
+        $$
+        兩式相加消去 $\mathbb E[M^2]$，留下 $\operatorname{Var}(X)$。
+  - kind: insight
+    origin: derivation
+    body: |
+      兩項都非負，因此觀察 $Y$ 後，剩餘變異在**平均意義**下不會增加。這並不保證每個特定群組的變異數都比較小。

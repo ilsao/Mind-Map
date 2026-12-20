@@ -1,0 +1,36 @@
+version: 1
+id: dag
+title: DAG 最短路徑
+type: algorithm
+parent: methods
+order: 30
+status: complete
+verification: unverified
+summary: 有向無環圖能以拓撲序一次處理所有邊，即使邊權為負也適用。
+references: [{source: clrs, section: "24.2"}]
+relations: [{type: requires, target: relaxation}, {type: applies, target: optimal-substructure}]
+blocks:
+  - kind: insight
+    origin: explanation
+    body: |
+      在拓撲序中，每條有向邊的起點都比終點先出現。所有可能改進某點的前驅，都能在該點出場前完成更新。
+  - kind: pseudocode
+    origin: source
+    body: |
+      ```pseudocode
+      DAG-SHORTEST-PATHS(G, s):
+          order ← topological-sort(G)  // reject a cycle
+          for v in V: d[v] ← ∞, prev[v] ← NIL
+          d[s] ← 0
+          for u in order:
+              for (u,v,w) in outgoing(u): RELAX(u,v,w)
+          return d, prev
+      ```
+  - kind: proof
+    origin: derivation
+    body: |
+      依拓撲順序歸納。不可達點保持無窮大，起點不可能有從自己出發再回來的非空路徑，所以保持 0。其餘可達點 $v$ 在一條最短路徑上有前驅 $u$。由歸納假設，$u$ 已以正確距離處理。鬆弛 $(u,v)$ 便得到最短前綴加最後一邊的成本，正是 $\delta(s,v)$。其他候選路徑不會更短，證畢。
+  - kind: complexity
+    origin: derivation
+    body: |
+      用鄰接串列拓撲排序、初始化與單次掃描，時間 $O(|V|+|E|)$，額外空間 $O(|V|)$。

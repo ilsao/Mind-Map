@@ -1,0 +1,25 @@
+version: 1
+id: path
+title: 路徑與權重
+type: definition
+parent: graph-basics
+order: 20
+status: complete
+verification: unverified
+summary: 沿著邊逐段累加，就得到整條路線的成本。
+relations: [{type: requires, target: weighted-graph}]
+references: [{source: clrs, section: "24"}]
+blocks:
+  - kind: definition
+    origin: explanation
+    body: |
+      本課程的路徑容許重複頂點（walk）。若 $p=(v_0,\ldots,v_k)$ 每一對相鄰頂點都有對應的有向邊，則
+      $$
+      w(p)=\sum_{i=1}^{k}w(v_{i-1},v_i),\qquad
+      \delta(s,t)=\inf_{p:s\leadsto t} w(p).
+      $$
+      空路徑成本為 $0$。若沒有路徑，令 $\delta=+\infty$；若成本無下界，令 $\delta=-\infty$。
+  - kind: insight
+    origin: derivation
+    body: |
+      當距離有限時，出現在 $s$ 到 $t$ 走法上的環成本均非負，否則可無限繞行。刪去重複頂點間的環不會增加成本。有限圖只有有限多條簡單路徑，因此最小值可由一條至多 $|V|-1$ 條邊的簡單路徑達到。

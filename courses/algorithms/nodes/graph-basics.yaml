@@ -1,0 +1,30 @@
+version: 1
+id: graph-basics
+title: 圖論基礎
+type: topic
+order: 10
+status: complete
+verification: unverified
+summary: 先釐清圖、邊和路徑的定義，再問最短距離是否存在。
+references: [{source: clrs, section: "24"}]
+blocks:
+  - kind: explanation
+    origin: explanation
+    body: |
+      把交叉路口當成頂點，把通行成本寫在有方向的邊上。從起點 $s$ 出發，我們想知道到每個頂點的最小總成本，並能還原一條達到它的路徑。
+
+      先辨認[加權圖](#weighted-graph)，再練習計算[路徑權重](#path)。若允許負權，就必須檢查[負權重環](#negative-cycle)。
+  - kind: diagram
+    origin: explanation
+    title: 三個頂點的例子
+    body: |
+      ```mermaid
+      graph LR
+        S((s)) -->|4| A((a))
+        S -->|1| B((b))
+        B -->|2| A
+      ```
+  - kind: assessment
+    origin: explanation
+    body: 從 s 到 a，邊數最少的走法也最便宜嗎？
+    answer: 直達成本為 4。繞經 b 的成本只要 3，所以這兩種目標不同。

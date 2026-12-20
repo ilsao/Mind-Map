@@ -1,0 +1,92 @@
+version: 1
+id: dijkstra
+title: Dijkstra 演算法
+type: algorithm
+parent: methods
+order: 10
+status: complete
+verification: unverified
+summary: 在非負邊權的圖上，每次確定目前估計距離最小的未確定頂點。
+references: [{source: clrs, section: "24.3"}, {source: mit, section: "Lecture 16"}]
+relations:
+  - {type: requires, target: relaxation}
+  - {type: requires, target: optimal-substructure}
+  - {type: applies, target: invariant}
+  - {type: contrasts_with, target: bellman-ford}
+blocks:
+  - kind: insight
+    title: 為什麼可以貪心？
+    origin: explanation
+    body: |
+      **條件**：有限有向圖，所有邊權 $w(u,v)\ge 0$。來源為 $s$。目標是求出從 $s$ 到各頂點的距離和前驅。
+
+      從已確定頂點往外延伸時，沿途成本不會下降。只要優先處理最便宜的候選路徑，往後就不可能找到更便宜的繞路。
+  - kind: diagram
+    origin: explanation
+    title: 四個頂點的加權圖
+    body: |
+      ```mermaid
+      graph LR
+        S((s)) -->|4| A((a))
+        S -->|1| B((b))
+        B -->|2| A
+        B -->|6| T((t))
+        A -->|1| T
+      ```
+  - kind: example
+    title: 執行追蹤
+    origin: derivation
+    body: |
+      | 取出 | d[s] | d[a] | d[b] | d[t] |
+      | --- | ---: | ---: | ---: | ---: |
+      | 初始 | 0 | ∞ | ∞ | ∞ |
+      | s | 0 | 4 | 1 | ∞ |
+      | b | 0 | 3 | 1 | 7 |
+      | a | 0 | 3 | 1 | 4 |
+      | t | 0 | 3 | 1 | 4 |
+
+      逆著前驅由 $t$ 回推，得到最短路徑 $s\to b\to a\to t$，成本 $1+2+1=4$。
+  - kind: pseudocode
+    origin: explanation
+    body: |
+      ```pseudocode
+      DIJKSTRA(G, s):
+          for v in V: d[v] ← ∞, prev[v] ← NIL
+          d[s] ← 0
+          Q ← indexed min-heap of V, keyed by d
+          while Q is not empty:
+              u ← extract-min(Q)
+              if d[u] = ∞: break
+              for (u, v) in outgoing(u):
+                  if v in Q and d[u] + w(u,v) < d[v]:
+                      prev[v] ← u
+                      decrease-key(Q, v, d[u] + w(u,v))  // updates d[v]
+          return d, prev
+      ```
+  - kind: proof
+    title: 正確性證明
+    origin: derivation
+    body: |
+      以取出順序歸納。**不變量**：所有已確定的頂點 $x$ 都滿足 $d[x]=\delta(s,x)$。初始集合為空，起點首先以 $0$ 取出且正確。
+    steps:
+      - |
+        對下一個有窮估計的 $u$，取一條從 $s$ 到 $u$ 的最短路徑。令 $y$ 是路上第一個未確定頂點，$x$ 是其前一點。$x$ 已確定，依歸納假設，處理它時已用真實距離[鬆弛](#relaxation)邊 $(x,y)$。
+      - |
+        由[最佳子結構](#optimal-substructure)與[上界不變量](#invariant)，$d[y]=\delta(s,y)$。後段權重非負，且 $u$ 是候選中距離最小者，故
+        $$
+        \delta(s,u)\le d[u]\le d[y]=\delta(s,y)\le\delta(s,u).
+        $$
+        所有不等式都必取等號。
+      - |
+        若最小估計已為無窮大，仍有未確定的可達頂點就會在同樣的路徑上找到有限的 $d[y]$，矛盾。每輪至少移除一個頂點，故過程終止且輸出正確。
+  - kind: complexity
+    origin: explanation
+    body: |
+      鄰接串列加索引二元堆。共至多 $|V|$ 次取最小值、$|E|$ 次降低鍵值。時間 $O((|V|+|E|)\log |V|)$，圖以外的輔助空間 $O(|V|)$。
+  - kind: assessment
+    origin: explanation
+    title: 找出失敗條件
+    body: |
+      若 $s\to a$ 成本 2、$s\to b$ 成本 5、$b\to a$ 成本 $-4$，哪一步會出錯？
+    answer: |
+      $a$ 會以 2 提早確定，但經 $b$ 的成本只有 1。證明中的「後段權重非負」不再成立，應改用 [Bellman–Ford](#bellman-ford) 或拓撲序。
